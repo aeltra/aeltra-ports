@@ -11,7 +11,7 @@
                 are used (libintl-perl, Text::Unidecode), the SWIG
                 interface is not built.
             </li>
-            <li>Build with NLS and package the info files.</li>
+            <li>Drop the info files</li>
             <li>texindex does not call the awk of the tools folder</li>
         </changeset>
     </release>

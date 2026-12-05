@@ -23,7 +23,8 @@ AWK="awk" \
     --libdir="$AELTRA_INSTALL_PREFIX/lib" \
     --libexecdir="$AELTRA_INSTALL_PREFIX/lib" \
     --enable-perl-xs \
-    --disable-rpath
+    --disable-rpath \
+    --disable-nls
 
     ]]>
     </prepare>
@@ -43,7 +44,7 @@ make -j"$AELTRA_PARALLEL_JOBS"
 cd "$AELTRA_BUILD_DIR"
 make DESTDIR="$AELTRA_INSTALL_DIR" install
 
-find "$AELTRA_INSTALL_DIR" -type f -name dir | xargs rm -f
+rm -rf "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/info"
 
 # The .la files refer to libperl, which nothing needs.
 sed -i "/dependency_libs/ s/'.*'/''/" \
