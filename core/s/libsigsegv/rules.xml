@@ -5,7 +5,6 @@
 
 cd "$AELTRA_BUILD_DIR"
 $AELTRA_SOURCE_DIR/configure \
-    --enable-relocatable \
     --enable-shared \
     --prefix="$AELTRA_INSTALL_PREFIX" \
     --build="$AELTRA_HOST_TYPE" \

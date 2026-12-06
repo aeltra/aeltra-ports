@@ -8,6 +8,7 @@
             <li>Drop our two patches. Upstream knows the layout of ucontext_t
             on musl for powerpc, and a native build finds out by itself that
             the POSIX fault handler works</li>
+            <li>Drop --enable-relocatable</li>
         </changeset>
     </release>
     <release version="2.13" revision="1bolt1" upstream-version="2.13-1"
