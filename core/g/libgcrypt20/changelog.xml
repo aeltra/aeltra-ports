@@ -15,6 +15,7 @@
             <li>
                 libgcrypt-config does not call the grep of the tools folder
             </li>
+            <li>Build the assembly implementations, as Debian does</li>
         </changeset>
     </release>
     <release version="1.8.7" revision="2bolt1" upstream-version="1.8.7-2"

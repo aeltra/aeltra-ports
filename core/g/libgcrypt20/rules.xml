@@ -16,7 +16,7 @@ $AELTRA_SOURCE_DIR/configure \
     --build="$AELTRA_HOST_TYPE" \
     --with-libgpg-error-prefix="$AELTRA_INSTALL_PREFIX" \
     --enable-noexecstack \
-    --disable-asm \
+    --enable-ld-version-script \
     --disable-doc \
     --enable-shared \
     --enable-static \
