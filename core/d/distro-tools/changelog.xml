@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.20.1" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-06 20:52:13+03:00">
+        <changeset>
+          <li>New upstream release</li>
+          <li>aeltra-pack leaves out a dependency that a recipe names
+              twice</li>
+        </changeset>
+    </release>
     <release version="1.20.0" revision="1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-11-26 09:31:59+03:00">
