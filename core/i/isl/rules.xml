@@ -3,11 +3,21 @@
     <prepare>
     <![CDATA[
 
+# As in Debian: without the option configure looks at the processor of the
+# machine that builds, in a build that is not a cross build, and adds a
+# -march for it.
+#
+# configure also adds flags of its own behind ours (-O3, -ffast-math and
+# others), unless the flags for the build machine are set. dpkg sets them
+# for Debian's build.
+export CFLAGS_FOR_BUILD="-g -O2"
+
 cd "$AELTRA_BUILD_DIR"
 $AELTRA_SOURCE_DIR/configure \
     --prefix="$AELTRA_INSTALL_PREFIX" \
     --build="$AELTRA_BUILD_TYPE" \
-    --host="$AELTRA_HOST_TYPE"
+    --host="$AELTRA_HOST_TYPE" \
+    --without-gcc-arch
 
     ]]>
     </prepare>

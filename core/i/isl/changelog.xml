@@ -6,6 +6,8 @@
         <changeset>
             <li>Import new version from Debian Forky</li>
             <li>libisl23 has the script for gdb</li>
+            <li>Pass --without-gcc-arch as Debian does, and keep configure
+            from adding compiler flags of its own</li>
         </changeset>
     </release>
     <release version="0.23" revision="1bolt1" upstream-version="0.23-1"
