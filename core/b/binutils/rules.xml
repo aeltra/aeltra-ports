@@ -18,6 +18,19 @@ else
         --program-prefix=${AELTRA_TARGET_TYPE}-"
 fi
 
+# As in Debian: the assembler for riscv64 takes the base instruction set of
+# version 2.2 of the specification when it is not told another one. The
+# instructions of zicsr and zifencei are part of "i" then. GCC names the
+# version it was configured with.
+case "$AELTRA_TARGET_TYPE" in
+    riscv64-*)
+        EXTRA_OPTS="$EXTRA_OPTS --with-isa-spec=2.2"
+        ;;
+esac
+
+# The defaults are the ones of Debian (BINUTILS_BASECONF in its rules.defs),
+# without jansson, which is not packaged, and without the option for gold,
+# which the sources no longer have.
 cd "$AELTRA_BUILD_DIR"
 "$AELTRA_SOURCE_DIR/configure"  \
     --prefix="$AELTRA_INSTALL_PREFIX" \
@@ -28,6 +41,14 @@ cd "$AELTRA_BUILD_DIR"
     --disable-silent-rules \
     --disable-werror \
     --disable-gprofng \
+    --enable-obsolete \
+    --enable-threads \
+    --enable-default-hash-style=gnu \
+    --enable-deterministic-archives \
+    --disable-compressed-debug-sections \
+    --enable-new-dtags \
+    --disable-x86-used-note \
+    --disable-default-execstack \
     --with-system-zlib \
     --with-pkgversion="GNU Binutils for Aeltra OS" \
     --build="$AELTRA_BUILD_TYPE" \
