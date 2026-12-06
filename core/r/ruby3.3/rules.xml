@@ -98,6 +98,16 @@ rm -rf lib/ruby/gems/"$RUBY_API_VERSION"/gems/*/ext
 find lib/ruby/gems/"$RUBY_API_VERSION"/gems \
     '(' -name '*.so' -o -name '*.o' -o -name '*.lock' ')' -exec rm -f '{}' +
 
+# No documentation: the manual pages of bundler ("bundle help" shows its
+# own help without them) and what the bundled gems bring along. Debian
+# ships both.
+rm -rf lib/ruby/"$RUBY_API_VERSION"/bundler/man
+find lib/ruby/gems/"$RUBY_API_VERSION"/gems -mindepth 2 -maxdepth 2 \
+    '(' -name doc -o -name docs -o -name sample -o -name 'README*' \
+    -o -name 'CHANGELOG*' -o -name ChangeLog -o -name 'History*' \
+    -o -name 'NEWS*' -o -name 'TODO*' -o -name 'CONTRIBUTING*' ')' \
+    -exec rm -rf '{}' +
+
 # As in Debian: what programs that embed Ruby don't need.
 sed -i -e 's/^DLDFLAGS=.*/DLDFLAGS=/' -e 's/^LIBPATH=.*/LIBPATH=/' \
     lib/pkgconfig/ruby-3.3.pc

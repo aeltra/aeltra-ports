@@ -11,6 +11,8 @@
             <li>On musl with Alpine's patch for the stack of the main
             thread. The patches from OpenWRT and upstream are gone</li>
             <li>Strip -ffile-prefix-map from rbconfig.rb</li>
+            <li>Drop the manual pages of bundler and the documentation of
+            the bundled gems</li>
         </changeset>
     </release>
     <release version="2.7.2" revision="4bolt2" upstream-version="2.7.2-4"
