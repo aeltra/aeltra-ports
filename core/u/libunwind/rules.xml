@@ -16,6 +16,17 @@ case "$AELTRA_HOST_TYPE" in
         ;;
 esac
 
+# musl has no getcontext and setcontext. libunwind brings its own for most
+# machines, but not for powerpc64le: there they come from libucontext. Alpine
+# links it on every machine.
+EXTRA_LIBS=""
+
+case "$AELTRA_HOST_TYPE" in
+    powerpc64le*-musl*)
+        EXTRA_LIBS="-lucontext"
+        ;;
+esac
+
 cd "$AELTRA_SOURCE_DIR"
 bh_autotools_dev_update
 autoreconf -vfi
@@ -24,6 +35,7 @@ cd "$AELTRA_BUILD_DIR"
 CFLAGS="$CFLAGS $EXTRA_CFLAGS" \
 CXXFLAGS="$CXXFLAGS $EXTRA_CFLAGS" \
 CPPFLAGS="$CPPFLAGS -U_FORTIFY_SOURCE" \
+LIBS="$EXTRA_LIBS" \
 "$AELTRA_SOURCE_DIR/configure" \
     --prefix="$AELTRA_INSTALL_PREFIX" \
     --build="$AELTRA_HOST_TYPE" \

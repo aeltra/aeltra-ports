@@ -19,6 +19,8 @@
     <requires>
         <package name="libunwind8" version="=="/>
         <package name="liblzma-dev"/>
+        <package name="libucontext-dev"
+            if="((target-build and powerpc64le) or (tools-build and tools-powerpc64le)) and musl"/>
     </requires>
 
     <contents subdir="libunwind">

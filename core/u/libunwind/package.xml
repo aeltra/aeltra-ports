@@ -51,6 +51,8 @@
             <package name="autotools-dev" tools-prefix=""/>
             <package name="liblzma-dev"/>
             <package name="libtool"/>
+            <package name="libucontext-dev"
+                if="((target-build and powerpc64le) or (tools-build and tools-powerpc64le)) and musl"/>
         </requires>
 
         <xi:include href="rules.xml"/>
