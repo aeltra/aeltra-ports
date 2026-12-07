@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.20.2" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-07 22:12:37+03:00">
+        <changeset>
+          <li>New upstream release</li>
+          <li>aeltra-pack fails a recipe with a condition that has a word
+              outside the vocabulary</li>
+        </changeset>
+    </release>
     <release version="1.20.1" revision="1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-06 20:52:13+03:00">
