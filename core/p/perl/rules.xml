@@ -15,13 +15,6 @@ SET PERL_SUBVERSION' | gcc -E -DPERL_PATCHLEVEL_H_IMPLICIT -  | sed -n '/^SET/{s
 FULL_VERSION="$MAJOR_MINOR.$PATCHLEVEL"
 
 ###############################################################################
-# Build against system zlib
-###############################################################################
-export BUILD_BZIP2=0
-export BZIP2_INCLUDE="$AELTRA_INSTALL_PREFIX/include"
-export BZIP2_LIB="$AELTRA_INSTALL_PREFIX/lib"
-
-###############################################################################
 # Configure duplicate source trees for shared and static build
 ###############################################################################
 for variant in shared static; do
@@ -96,6 +89,18 @@ FULL_VERSION="$MAJOR_MINOR.$PATCHLEVEL"
 cd "$AELTRA_BUILD_DIR"
 
 ###############################################################################
+# Build against the zlib and the bzip2 of the system, as in Debian. The two
+# modules read these when make runs their Makefile.PL, so they have to be set
+# in this step.
+###############################################################################
+export BUILD_ZLIB=False
+export ZLIB_INCLUDE="$AELTRA_INSTALL_PREFIX/include"
+export ZLIB_LIB="$AELTRA_INSTALL_PREFIX/lib"
+export BUILD_BZIP2=0
+export BZIP2_INCLUDE="$AELTRA_INSTALL_PREFIX/include"
+export BZIP2_LIB="$AELTRA_INSTALL_PREFIX/lib"
+
+###############################################################################
 # Run build
 ###############################################################################
 for variant in shared static; do
@@ -129,6 +134,18 @@ SET PERL_SUBVERSION' | gcc -E -DPERL_PATCHLEVEL_H_IMPLICIT -  | sed -n '/^SET/{s
 FULL_VERSION="$MAJOR_MINOR.$PATCHLEVEL"
 
 cd "$AELTRA_BUILD_DIR/shared"
+
+###############################################################################
+# Build against the zlib and the bzip2 of the system, as in Debian. The two
+# modules read these when make runs their Makefile.PL, so they have to be set
+# in this step too.
+###############################################################################
+export BUILD_ZLIB=False
+export ZLIB_INCLUDE="$AELTRA_INSTALL_PREFIX/include"
+export ZLIB_LIB="$AELTRA_INSTALL_PREFIX/lib"
+export BUILD_BZIP2=0
+export BZIP2_INCLUDE="$AELTRA_INSTALL_PREFIX/include"
+export BZIP2_LIB="$AELTRA_INSTALL_PREFIX/lib"
 
 ###############################################################################
 # Install the shared version

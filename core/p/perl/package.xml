@@ -78,7 +78,6 @@
 
         <requires>
             <package name="file"/>
-            <package name="cpio"/>
             <package name="libcrypt-dev" if="glibc"/>
             <package name="libgdbm-dev"/>
             <package name="libgdbm-compat-dev"/>
