@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.20.3" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-08 21:15:03+03:00">
+        <changeset>
+          <li>New upstream release</li>
+          <li>aeltra-pack makes a package with a script for /bin/sh require
+              posix-shell</li>
+        </changeset>
+    </release>
     <release version="1.20.2" revision="1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-07 22:12:37+03:00">
