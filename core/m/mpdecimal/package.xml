@@ -26,7 +26,6 @@
 
         <requires>
             <package name="autotools-dev" tools-prefix=""/>
-            <package name="libgmp-dev"/>
         </requires>
 
         <xi:include href="rules.xml"/>

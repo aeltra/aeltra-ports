@@ -7,6 +7,7 @@
             <li>Import new version from Debian Forky</li>
             <li>The library package is now libmpdec4, the C++ library gets
             packages of its own (libmpdec++4, libmpdec++-dev)</li>
+            <li>Drop the build dependency on libgmp-dev</li>
         </changeset>
     </release>
     <release version="2.5.1" revision="1bolt1" upstream-version="2.5.1-1"
