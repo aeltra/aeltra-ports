@@ -28,7 +28,6 @@
 
         <requires>
             <package name="autotools-dev" tools-prefix=""/>
-            <package name="libattr1-dev"/>
             <package name="linux-system-headers"/>
         </requires>
 
