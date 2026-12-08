@@ -9,6 +9,7 @@
                 Build with the configure script of the release, without
                 autoreconf.
             </li>
+            <li>Build without extended attributes, which need libattr, as Debian does</li>
         </changeset>
     </release>
     <release version="2.7.6" revision="7bolt1" upstream-version="2.7.6-7"

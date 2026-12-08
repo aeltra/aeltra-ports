@@ -12,7 +12,8 @@ cd "$AELTRA_BUILD_DIR"
     --build="$AELTRA_BUILD_TYPE" \
     --host="$AELTRA_HOST_TYPE" \
     --disable-nls \
-    --disable-silent-rules
+    --disable-silent-rules \
+    --disable-xattr
 
     ]]>
     </prepare>
