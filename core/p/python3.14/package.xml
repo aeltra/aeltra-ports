@@ -96,6 +96,7 @@
             <package name="libmpdec-dev"/>
             <package name="libsqlite3-dev"/>
             <package name="libffi-dev"/>
+            <package name="uuid-dev"/>
             <package name="bzip2"/>
             <package name="python3"/>
         </requires>

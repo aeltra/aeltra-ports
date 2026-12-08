@@ -25,6 +25,7 @@
             </li>
             <li>Create pydoc3 and python3-config links in postinst</li>
             <li>Drop libpython3.so</li>
+            <li>Require uuid-dev, for the _uuid module</li>
         </changeset>
     </release>
     <release version="3.9.1" revision="4bolt1" upstream-version="3.9.1-4"
