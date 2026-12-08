@@ -14,8 +14,7 @@
         central server.
         </p>
         <p>
-        This package provides the git main components. It is built without
-        curl and cannot fetch from or push to http and https remotes.
+        This package provides the git main components.
         </p>
     </description>
 

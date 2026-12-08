@@ -5,7 +5,9 @@
         date="2026-11-23 11:45:16+03:00">
         <changeset>
             <li>New package, the version of Debian Forky. Only the package
-            git, built without curl</li>
+            git</li>
+            <li>Build with curl and expat, for http and https remotes,
+            where the libcurl is the one that uses GnuTLS</li>
         </changeset>
     </release>
 </changelog>

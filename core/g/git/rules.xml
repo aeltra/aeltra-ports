@@ -6,8 +6,6 @@
 # The options of Debian's rules, without the ones for its alternatives
 # (pager, editor) and with these differences:
 #
-# * NO_CURL, NO_EXPAT: curl is built after git. Without them git has no
-#   helpers for http and https remotes.
 # * NO_GETTEXT: no translations.
 # * NO_TCLTK, NO_PYTHON: no gitk, git-gui and git-p4.
 # * NO_PERL_CPAN_FALLBACKS is not set: there is no package of the Perl
@@ -21,8 +19,6 @@ CC = ${AELTRA_HOST_TYPE}-gcc
 AR = ${AELTRA_HOST_TYPE}-ar
 PERL_PATH = $AELTRA_INSTALL_PREFIX/bin/perl
 NO_OPENSSL = 1
-NO_CURL = 1
-NO_EXPAT = 1
 NO_GETTEXT = 1
 NO_TCLTK = 1
 NO_PYTHON = 1
@@ -31,6 +27,27 @@ NO_INSTALL_HARDLINKS = 1
 USE_LIBPCRE2 = 1
 V = 1
 EOF
+
+# git is under the GPL, version 2 only, and is not linked with OpenSSL:
+# not directly (NO_OPENSSL, as in Debian) and not through curl, so the
+# libcurl has to be the one that uses GnuTLS, which the recipe requires as
+# Debian does. Where the development files are those of another libcurl,
+# git is built without curl and has no helpers for http and https remotes.
+# That is the case in the first pass of a bootstrap, which does not install
+# what a recipe requires: the two development packages conflict, and the
+# one for OpenSSL is in the sys-root.
+CURL_CONFIG="$AELTRA_INSTALL_PREFIX/bin/curl-config"
+
+if [ "`"$CURL_CONFIG" --ssl-backends 2>/dev/null`" = "GnuTLS" ]; then
+    cat >> config.mak << EOF
+CURL_CONFIG = $CURL_CONFIG
+EOF
+else
+    cat >> config.mak << EOF
+NO_CURL = 1
+NO_EXPAT = 1
+EOF
+fi
 
 # As in Alpine: musl has no REG_STARTEND, and its iconv writes no byte
 # order mark.

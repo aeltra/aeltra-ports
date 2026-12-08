@@ -27,6 +27,8 @@
         <requires>
             <package name="zlib1g-dev"/>
             <package name="libpcre2-dev"/>
+            <package name="libcurl4-gnutls-dev"/>
+            <package name="libexpat1-dev"/>
             <package name="perl"/>
         </requires>
 
