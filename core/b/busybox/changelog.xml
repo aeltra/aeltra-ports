@@ -17,6 +17,10 @@
             and https</li>
             <li>New package busybox-suid with Alpine's bbsuid, the busybox
             binary itself is not setuid</li>
+            <li>Create the links to the applets in postinst as well, so
+            that busybox can be used once it is configured</li>
+            <li>busybox-binsh provides posix-shell, which every package
+            with a script for /bin/sh requires</li>
         </changeset>
     </release>
     <release epoch="1" version="1.33.1" revision="0bolt2"

@@ -13,6 +13,12 @@
         <package name="busybox" version="=="/>
     </requires>
 
+    <!-- What every package with a script for /bin/sh requires, see
+         aeltra-pack. Another package with the link can provide it too. -->
+    <provides>
+        <package name="posix-shell"/>
+    </provides>
+
     <contents>
         <file src="${prefix}/bin/sh"/>
     </contents>

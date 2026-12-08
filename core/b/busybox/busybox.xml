@@ -96,6 +96,25 @@ fi
             ]]></script>
         </trigger>
 
+        <postinst interpreter="busybox"><![CDATA[
+if [ "$AELTRA_INSTALL_PREFIX" = "/tools" ]; then
+    BUSYBOX="/tools/bin/busybox"
+else
+    BUSYBOX="/bin/busybox"
+fi
+
+# Create the links that are missing when the package is configured, so
+# that the maintainer scripts of the packages configured after it can call
+# the applets. The trigger above only runs at the end of the transaction.
+# Links of applets that this version no longer has are left to it. A name
+# that is taken stays as it is, as in the trigger.
+if [ "$AELTRA_INSTALL_PREFIX" = "/tools" ]; then
+    "$BUSYBOX" --install -s /tools/bin
+else
+    "$BUSYBOX" --install -s
+fi
+        ]]></postinst>
+
         <prerm interpreter="busybox"><![CDATA[
 if [ "$AELTRA_INSTALL_PREFIX" = "/tools" ]; then
     BUSYBOX="/tools/bin/busybox"
