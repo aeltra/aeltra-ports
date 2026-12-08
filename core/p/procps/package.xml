@@ -40,7 +40,6 @@
 
         <requires>
             <package name="libncurses-dev"/>
-            <package name="libselinux1-dev"/>
             <package name="pkg-config"/>
             <package name="skalibs-dev" if="musl"/>
             <package name="utmps-dev" if="musl"/>

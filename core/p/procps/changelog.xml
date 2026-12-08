@@ -10,6 +10,7 @@
             <li>The library is libproc2 now: libproc2-1 and libproc2-dev
             take the place of libprocps8 and libprocps-dev</li>
             <li>On musl w uses utmps, as in Alpine</li>
+            <li>Drop the build dependency on libselinux1-dev, ps loads the library when it runs</li>
         </changeset>
     </release>
     <release epoch="2" version="3.3.17" revision="4bolt1" upstream-version="2:3.3.17-4"
