@@ -12,6 +12,8 @@
             removed</li>
             <li>mkcapshdoc.sh runs with a POSIX shell, the build does not
             need bash</li>
+            <li>libpam-cap: leave adding the profile to the trigger of
+            pam-utils, remove it in prerm only on removal</li>
         </changeset>
     </release>
     <release epoch="1" version="2.44" revision="1bolt1" upstream-version="1:2.44-1"

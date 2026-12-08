@@ -24,18 +24,14 @@
     </contents>
 
     <maintainer-scripts>
-        <postinst><![CDATA[
-
-# Adds pam_cap to /etc/pam.d/common-auth. libpam-runtime only brings
-# pam-auth-update along on the target system.
-if [ -x "$AELTRA_INSTALL_PREFIX/sbin/pam-auth-update" ]; then
-    "$AELTRA_INSTALL_PREFIX/sbin/pam-auth-update" --package
-fi
-
-        ]]></postinst>
         <prerm><![CDATA[
 
-if [ -x "$AELTRA_INSTALL_PREFIX/sbin/pam-auth-update" ]; then
+# The trigger of pam-utils adds pam_cap to /etc/pam.d/common-*. Taking it
+# out is done here, before the module is gone: the files must not name a
+# module that does not exist. libpam-runtime only brings pam-auth-update
+# along on the target system.
+if [ "$1" = "remove" ] && \
+        [ -x "$AELTRA_INSTALL_PREFIX/sbin/pam-auth-update" ]; then
     "$AELTRA_INSTALL_PREFIX/sbin/pam-auth-update" --package \
         --remove capability
 fi
