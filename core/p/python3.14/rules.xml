@@ -89,6 +89,11 @@ rm -f "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/libpython3.so"
 rm -fr "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/python3.14/idlelib"
 rm -fr "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/python3.14/turtledemo"
 
+# As in Debian: with its patches Python does not look for modules in
+# site-packages, they are in lib/python3/dist-packages. A build that finds
+# the folder may install its modules there, where they are not found.
+rm -fr "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/python3.14/site-packages"
+
 PYTHON3_CONFIG_DIR=$(
     echo "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX"/lib/python3.14/config-3.14-*
 )
