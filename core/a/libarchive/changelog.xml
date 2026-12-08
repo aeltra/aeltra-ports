@@ -6,6 +6,8 @@
         <changeset>
             <li>Import new version from Debian Forky</li>
             <li>Build bsdunzip</li>
+            <li>Require liblz4-dev, libzstd-dev and libexpat1-dev, which the build links</li>
+            <li>Drop the build dependencies on libxml2-dev and libattr1-dev</li>
         </changeset>
     </release>
     <release version="3.4.3" revision="2bolt1" upstream-version="3.4.3-2"
