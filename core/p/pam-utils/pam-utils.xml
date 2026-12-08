@@ -29,12 +29,21 @@
     </contents>
 
     <maintainer-scripts>
-        <postinst><![CDATA[
+        <trigger>
+            <interest path="/usr/share/pam-configs"/>
+            <script><![CDATA[
 
-# Writes /etc/pam.d/common-*. Files that were changed by hand are left
-# alone, the program says so and that is no failure.
+# Writes /etc/pam.d/common-* when the package is installed and whenever a
+# package adds or changes a profile. A trigger rather than the postinst:
+# it runs once all packages of the transaction are configured, so the
+# shell and the programs that pam-auth-update calls are there even while
+# the system itself is being installed. Files that were changed by hand
+# are left alone, the program says so and that is no failure. A package
+# that takes a profile away removes it in its prerm, before its module is
+# gone.
 "$AELTRA_INSTALL_PREFIX/sbin/pam-auth-update" --package
 
-        ]]></postinst>
+            ]]></script>
+        </trigger>
     </maintainer-scripts>
 </package>
