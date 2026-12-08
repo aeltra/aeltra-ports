@@ -36,7 +36,11 @@
             <package name="automake"/>
             <package name="autopoint"/>
             <package name="gengetopt"/>
-            <package name="git"/>
+            <!-- The git of the tools folder, in a build for the target
+                 too: it clones the gnulib repository in seconds, the one
+                 of the target takes a quarter of an hour where it is
+                 emulated. -->
+            <package name="git" target-prefix="tools-"/>
             <package name="gnulib"/>
             <package name="gperf"/>
             <package name="help2man"/>
