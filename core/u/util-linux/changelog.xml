@@ -23,6 +23,8 @@
             <li>Ship the setarch links of the tools machine</li>
             <li>Ship the setarch links on powerpc64le</li>
             <li>Build more without libmagic, as Debian does</li>
+            <li>libpam-lastlog2: leave adding the profile to the trigger
+            of pam-utils, remove it in prerm only on removal</li>
         </changeset>
     </release>
     <release version="2.36.1" revision="7bolt1" upstream-version="2.36.1-7"
