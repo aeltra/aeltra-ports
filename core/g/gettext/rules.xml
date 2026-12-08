@@ -17,7 +17,8 @@ $AELTRA_SOURCE_DIR/configure \
     --disable-rpath \
     --disable-nls \
     --disable-silent-rules \
-    --without-emacs
+    --without-emacs \
+    --without-selinux
 
     ]]>
     </prepare>
