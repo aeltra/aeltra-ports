@@ -12,12 +12,28 @@ touch debian/changelog.in
 
 autoreconf -vfi
 
+# What Debian's build finds: libunwind on x86_64 only, and neither libdw,
+# libselinux nor a terminal library (termcap.h is in libncurses-dev) on any
+# machine. Without the options configure takes what happens to be there.
+case "$AELTRA_HOST_TYPE" in
+    x86_64*)
+        EXTRA_OPTS="--with-libunwind"
+        ;;
+    *)
+        EXTRA_OPTS="--without-libunwind"
+        ;;
+esac
+
 cd "$AELTRA_BUILD_DIR"
 "$AELTRA_SOURCE_DIR/configure" \
     --prefix="$AELTRA_INSTALL_PREFIX" \
     --build="$AELTRA_HOST_TYPE" \
     --host="$AELTRA_HOST_TYPE" \
-    --enable-mpers=no
+    --enable-mpers=no \
+    --without-libdw \
+    --without-libselinux \
+    $EXTRA_OPTS \
+    ac_cv_header_termcap_h=no
 
     ]]>
     </prepare>

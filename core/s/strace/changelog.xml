@@ -6,6 +6,7 @@
         <changeset>
             <li>Update to the version of Debian Forky</li>
             <li>Traces of the stack on x86_64 only, as in Debian</li>
+            <li>Build without libselinux and a terminal library, as Debian does, and without libunwind where it is not required</li>
         </changeset>
     </release>
     <release version="5.10" revision="1bolt1" upstream-version="5.10-1"
