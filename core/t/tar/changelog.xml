@@ -5,6 +5,7 @@
         date="2026-11-19 21:36:25+03:00">
         <changeset>
             <li>Import new version from Debian Forky</li>
+            <li>Drop the build dependency on libattr1-dev</li>
         </changeset>
     </release>
     <release version="1.32+dfsg" revision="1bolt1" upstream-version="1.32+dfsg-1"

@@ -44,7 +44,6 @@
             <package name="autoconf"/>
             <package name="automake"/>
             <package name="libacl1-dev"/>
-            <package name="libattr1-dev"/>
             <package name="libselinux1-dev"/>
         </requires>
 
