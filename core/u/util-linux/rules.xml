@@ -47,6 +47,7 @@ $AELTRA_SOURCE_DIR/configure \
     --without-udev \
     --with-audit \
     --without-cryptsetup \
+    --without-libmagic \
     --enable-newgrp \
     --enable-login \
     --enable-nologin \
