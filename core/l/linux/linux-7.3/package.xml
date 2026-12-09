@@ -101,14 +101,6 @@
             </patchset>
         </patches>
 
-        <requires>
-            <package name="python3"/>
-            <package name="cpio"/>
-            <package name="xz-utils"/>
-            <package name="bison"/>
-            <package name="flex"/>
-        </requires>
-
         <xi:include href="rules.xml"/>
     </source>
 
