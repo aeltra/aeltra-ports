@@ -25,8 +25,9 @@ make SHELL=/bin/sh ARCH="$KERNEL_ARCH" headers
     <![CDATA[
 
 cd $AELTRA_SOURCE_DIR
-find usr/include -name '.*' -delete
-rm -f usr/include/Makefile usr/include/headers_check.pl
+# Keep only the headers, as "make headers_install" does.
+find usr/include -type f ! -name '*.h' -delete
+find usr/include -type d -empty -delete
 
 mkdir -p "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/include"
 cp -va usr/include/* "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/include"

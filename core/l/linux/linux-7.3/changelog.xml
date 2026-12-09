@@ -7,6 +7,7 @@
             <li>Import new version from Debian Forky</li>
             <li>Drop the build requirements, building only the headers
             needs none of them</li>
+            <li>Install only the .h files, like "make headers_install"</li>
         </changeset>
     </release>
     <release version="5.10.13" revision="1bolt1" upstream-version="5.10.13-1"
