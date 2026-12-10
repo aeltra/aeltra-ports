@@ -42,6 +42,14 @@ ln -sf aclocal-1.19 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/bin/aclocal"
 # The folder stays, it is where other packages put their macros.
 rm -f "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/aclocal/README"
 
+# In a build box, the macros of the -dev packages of the target are in
+# /usr/share/aclocal. The aclocal of the tools folder looks there too,
+# after its own folder, through the dirlist file in it.
+if [ "$AELTRA_BUILD_FOR" = "tools" ]; then
+    echo "/usr/share/aclocal" > \
+        "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/aclocal/dirlist"
+fi
+
     ]]>
     </install>
 </rules>
