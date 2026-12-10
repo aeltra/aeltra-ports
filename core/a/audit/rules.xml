@@ -6,6 +6,14 @@
 cd "$AELTRA_SOURCE_DIR"
 autoreconf -v -fi
 
+# libtool does not tell the linker where the libraries of this build are
+# that the ones it links against need in turn. A linker with a sysroot,
+# like the one for the tools, does not find them through their run path.
+RPATH_LINK=""
+for LIB_DIR in lib auparse auplugin; do
+    RPATH_LINK="$RPATH_LINK -Wl,-rpath-link,$AELTRA_BUILD_DIR/$LIB_DIR/.libs"
+done
+
 cd "$AELTRA_BUILD_DIR"
 $AELTRA_SOURCE_DIR/configure \
     --prefix="$AELTRA_INSTALL_PREFIX" \
@@ -19,7 +27,8 @@ $AELTRA_SOURCE_DIR/configure \
     --without-python3 \
     --without-golang \
     --build="$AELTRA_BUILD_TYPE" \
-    --host="$AELTRA_HOST_TYPE"
+    --host="$AELTRA_HOST_TYPE" \
+    LDFLAGS="$LDFLAGS$RPATH_LINK"
 
     ]]>
     </prepare>
