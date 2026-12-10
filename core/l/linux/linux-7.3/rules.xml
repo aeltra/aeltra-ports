@@ -4,8 +4,14 @@
     <prepare>
     <![CDATA[
 
+KERNEL_ARCH="`bh_kernel_arch_for_target $AELTRA_HOST_TYPE`"
+
+# Without ARCH and CROSS_COMPILE, the Makefile takes the architecture from
+# uname and probes "gcc" with the build flags, which belong to another
+# architecture in a tools build.
 cd $AELTRA_SOURCE_DIR
-make SHELL=/bin/sh mrproper
+make SHELL=/bin/sh ARCH="$KERNEL_ARCH" \
+    CROSS_COMPILE="$AELTRA_HOST_TYPE-" mrproper
 
     ]]>
     </prepare>
@@ -16,7 +22,8 @@ make SHELL=/bin/sh mrproper
 KERNEL_ARCH="`bh_kernel_arch_for_target $AELTRA_HOST_TYPE`"
 
 cd $AELTRA_SOURCE_DIR
-make SHELL=/bin/sh ARCH="$KERNEL_ARCH" headers
+make SHELL=/bin/sh ARCH="$KERNEL_ARCH" \
+    CROSS_COMPILE="$AELTRA_HOST_TYPE-" headers
 
     ]]>
     </build>

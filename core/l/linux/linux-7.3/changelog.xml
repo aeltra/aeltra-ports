@@ -8,6 +8,7 @@
             <li>Drop the build requirements, building only the headers
             needs none of them</li>
             <li>Install only the .h files, like "make headers_install"</li>
+            <li>Pass ARCH and CROSS_COMPILE to every make call</li>
         </changeset>
     </release>
     <release version="5.10.13" revision="1bolt1" upstream-version="5.10.13-1"
