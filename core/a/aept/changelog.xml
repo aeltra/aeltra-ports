@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="0.12.1" revision="1" maintainer="Tobias Koch"
+        email="tobias.koch@gmail.com" date="2026-12-10 17:42:05+03:00">
+        <changeset>
+            <li>New upstream release</li>
+            <li>New command configure, runs the postinst of installed
+                packages again</li>
+            <li>Treats a rebuild of the installed version as a
+                reinstall</li>
+            <li>Takes the libc variant that belongs in the root from the
+                repositories</li>
+        </changeset>
+    </release>
     <release version="0.11.0" revision="1" maintainer="Tobias Koch"
         email="tobias.koch@gmail.com" date="2026-11-20 11:44:43+03:00">
         <changeset>

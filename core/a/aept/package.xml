@@ -23,9 +23,9 @@
         <sources>
             <file
                 subdir="sources"
-                src="aept-0.11.0.tar.gz"
-                upstream-src="https://github.com/aeltra/aept/archive/refs/tags/v0.11.0.tar.gz"
-                sha256sum="1ea4e6f8048a49e7077d0ac216165b13b67355e0cb5ca83e2126e27baaf0957c"/>
+                src="aept-0.12.1.tar.gz"
+                upstream-src="https://github.com/aeltra/aept/archive/refs/tags/v0.12.1.tar.gz"
+                sha256sum="6083549c76a139e9278ef57cba4aade7ec6d9c4383dddb557acfb7810e6dc9cb"/>
         </sources>
 
         <requires>
