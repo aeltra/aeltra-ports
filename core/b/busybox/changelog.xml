@@ -21,6 +21,8 @@
             that busybox can be used once it is configured</li>
             <li>busybox-binsh provides posix-shell, which every package
             with a script for /bin/sh requires</li>
+            <li>Trigger: read only the links that are not named after an
+            applet, starting busybox for each link was slow</li>
         </changeset>
     </release>
     <release epoch="1" version="1.33.1" revision="0bolt2"

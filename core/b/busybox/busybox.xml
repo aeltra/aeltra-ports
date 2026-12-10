@@ -56,15 +56,15 @@ fi
 # the programs through busybox itself: when it runs for the first time,
 # there are no links yet.
 
-# Remove the links of applets that this version no longer has.
+# Remove the links of applets that this version no longer has. The name is
+# looked at first, in the shell: busybox is only started to read the links
+# that are not named after an applet, which are few. Under emulation each
+# start is slow, and the trigger runs often.
 APPLETS="$("$BUSYBOX" --list)"
 
 for DIR in $LINK_DIRS; do
     for LINK in "$DIR"/*; do
         if [ ! -L "$LINK" ]; then
-            continue
-        fi
-        if [ "$("$BUSYBOX" readlink "$LINK")" != "$BUSYBOX" ]; then
             continue
         fi
 
@@ -74,11 +74,13 @@ $APPLETS
             *"
 ${LINK##*/}
 "*)
-                ;;
-            *)
-                "$BUSYBOX" rm -f "$LINK"
+                continue
                 ;;
         esac
+
+        if [ "$("$BUSYBOX" readlink "$LINK")" = "$BUSYBOX" ]; then
+            "$BUSYBOX" rm -f "$LINK"
+        fi
     done
 done
 
