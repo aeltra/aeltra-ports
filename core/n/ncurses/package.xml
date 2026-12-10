@@ -30,6 +30,10 @@
             </patchset>
         </patches>
 
+        <requires>
+            <package name="pkgconf"/>
+        </requires>
+
         <xi:include href="rules.xml"/>
     </source>
 

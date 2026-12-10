@@ -12,6 +12,8 @@
             terminfo files</li>
             <li>No folder of the build in curses.h</li>
             <li>Fix links in ncurses-term to entries in lib/terminfo</li>
+            <li>Build-depend on pkgconf, as Debian does, without it the
+            .pc files are left out</li>
         </changeset>
     </release>
     <release version="6.2+20201114" revision="2bolt1" upstream-version="6.2+20201114-2"
