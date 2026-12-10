@@ -29,6 +29,7 @@
         <requires>
             <package name="autotools-dev" tools-prefix=""/>
             <package name="linux-system-headers"/>
+            <package name="pkgconf"/>
         </requires>
 
         <xi:include href="rules.xml"/>

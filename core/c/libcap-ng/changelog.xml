@@ -7,6 +7,7 @@
             <li>Import new version from Debian Forky</li>
             <li>Ship bash completion in libcap-ng-utils</li>
             <li>Drop the build dependency on libattr1-dev</li>
+            <li>Build-depend on pkgconf, as Debian does</li>
         </changeset>
     </release>
     <release version="0.7.9" revision="2.2bolt1" upstream-version="0.7.9-2.2"
