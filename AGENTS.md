@@ -73,6 +73,12 @@ Requirements:
   contain `build-essential` and what the recipe names. A missing
   `pkgconf`, for example, can make a configure script leave out features
   without an error, so read what configure found.
+* A build has no network access. The build system disconnects the
+  container once the requirements are installed and the sources are
+  fetched. Whatever else a build needs has to be a source in the recipe
+  or come from a required package, as `gnulib.bundle` does for libidn2.
+  The build boxes of a bootstrap do have a network, so a build that
+  downloads something goes unnoticed there: look for it in the log.
 * In a tools build aeltra-pack puts `tools-` in front of the names. The
   attributes `target-prefix`, `tools-prefix` and `cross-tools-prefix`
   override the prefix, `tools-prefix=""` is for packages that exist for
