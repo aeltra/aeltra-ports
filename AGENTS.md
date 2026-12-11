@@ -65,7 +65,14 @@ of the build boxes (prefix `/tools`), or both. Nothing is hardcoded:
 Conditions (`if="..."`) use a closed vocabulary: `target-build`,
 `tools-build`, `cross-tools-build`, `musl`, `glibc`, `true`, `false`,
 the machine of the target (`powerpc64le`) and of the tools
-(`tools-powerpc64le`), with `and`, `or`, `!` and parentheses.
+(`tools-powerpc64le`), and `build-box` (from distro-tools 1.20.5), with
+`and`, `or`, `!` and parentheses.
+
+`build-box` is true inside a build-box target (`/etc/target` exists).
+Recipes must also build outside one, where there are no `tools-*`
+packages: a requirement on a package of the tools folder in a build for
+the target (`target-prefix="tools-"`) needs `if="build-box"`, and the
+build needs a way without it (see ruby3.3 and libidn2).
 
 Requirements:
 
