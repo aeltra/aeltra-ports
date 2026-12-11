@@ -9,14 +9,15 @@ cd "$AELTRA_SOURCE_DIR"
 autoreconf -vfi
 bh_autotools_dev_update
 
-# The package for the tools folder is built natively, which needs no Ruby.
-# The one for the target is a cross build with the Ruby of the tools
-# folder: the Ruby it makes first would run the whole build in an emulator.
-# configure cannot run programs of the target then and gets the answers of
-# a native build from here.
+# A native build needs no Ruby. In a build box, the package for the target
+# is a cross build with the Ruby of the tools folder instead, which the
+# recipe requires there: the Ruby it makes first would run the whole build
+# in an emulator. configure cannot run programs of the target then and gets
+# the answers of a native build from here.
 EXTRA_OPTS="--build=$AELTRA_HOST_TYPE"
 
-if [ "$AELTRA_BUILD_FOR" = "target" ]; then
+if [ "$AELTRA_BUILD_FOR" = "target" ] && \
+        [ -x "/tools/bin/ruby$RUBY_VERSION" ]; then
     EXTRA_OPTS="--build=$AELTRA_TOOLS_TYPE"
     EXTRA_OPTS="$EXTRA_OPTS --with-baseruby=/tools/bin/ruby$RUBY_VERSION"
 

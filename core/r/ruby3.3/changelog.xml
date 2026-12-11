@@ -7,7 +7,7 @@
             <li>Ruby 3.3, the version of Debian Forky, takes the place of
             ruby2.7</li>
             <li>The tools package is built natively, the one for the
-            target with the Ruby of the tools folder</li>
+            target with the Ruby of the tools folder in a build box</li>
             <li>On musl with Alpine's patch for the stack of the main
             thread. The patches from OpenWRT and upstream are gone</li>
             <li>Strip -ffile-prefix-map from rbconfig.rb</li>

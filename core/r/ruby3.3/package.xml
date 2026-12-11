@@ -76,7 +76,11 @@
             <package name="libucontext-dev" if="musl"/>
             <package name="libyaml-dev"/>
             <package name="pkg-config"/>
-            <package name="ruby3.3" if="target-build"/>
+            <!-- In a build box, the build for the target is a cross build
+                 with the Ruby of the tools folder, see rules.xml. A native
+                 build needs no Ruby. -->
+            <package name="ruby3.3" target-prefix="tools-"
+                if="target-build and build-box"/>
             <package name="tzdata"/>
             <package name="zlib1g-dev"/>
         </requires>
