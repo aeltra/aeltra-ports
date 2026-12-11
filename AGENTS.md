@@ -112,6 +112,13 @@ What goes into packages:
   makes the same file as GitHub, so the checksum can be calculated
   before the tag is pushed. `distro-tools` has its version in
   `rules.xml` too.
+* Put every source archive that a recipe names into the local archive
+  too, also when the recipe has an `upstream-src` and for our own
+  projects: `<letter>/<source name>/<version>/` below
+  `~/Aeltra/repo/pasteur/core/sources`. A bootstrap serves this folder
+  to aeltra-pack. Compare the checksum with the one in the recipe. If a
+  file is missing, the build depends on the upstream server, and a
+  single failed download stops it.
 * Never invent a checksum, and do not change one to get a build through
   without knowing why the file is another one.
 
