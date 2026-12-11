@@ -53,7 +53,9 @@
             <package name="autoconf"/>
             <package name="automake"/>
             <package name="autopoint"/>
-            <package name="bash"/>
+            <!-- The bash of the target, in a tools build too: the
+                 makefile runs scripts that start with /bin/bash. -->
+            <package name="bash" tools-prefix=""/>
             <package name="bison"/>
             <package name="flex"/>
             <package name="gettext"/>
