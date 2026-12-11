@@ -35,6 +35,10 @@
             </patchset>
         </patches>
 
+        <requires>
+            <package name="perl"/>
+        </requires>
+
         <xi:include href="rules.xml"/>
     </source>
 

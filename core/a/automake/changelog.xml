@@ -12,6 +12,7 @@
             </li>
             <li>Drop share/aclocal/README</li>
             <li>Let the aclocal of the tools search /usr/share/aclocal too</li>
+            <li>Add the missing build dependency on perl</li>
         </changeset>
     </release>
     <release epoch="1" version="1.16.3" revision="2bolt1" upstream-version="1:1.16.3-2"
