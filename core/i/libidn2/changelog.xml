@@ -10,7 +10,7 @@
             it is made with the bootstrap script, from a clone of the
             gnulib repository at the commit the sources pin</li>
             <li>Require the git of the tools folder for the build for
-            the target too</li>
+            the target too, in a build box</li>
         </changeset>
     </release>
     <release version="2.3.0" revision="5bolt1" upstream-version="2.3.0-5"
