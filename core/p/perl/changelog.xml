@@ -22,6 +22,7 @@
             </li>
             <li>Build Compress::Raw::Zlib and Compress::Raw::Bzip2 against the libraries of the system</li>
             <li>Drop the build dependency on cpio</li>
+            <li>Build only libperl.a in the static variant</li>
         </changeset>
     </release>
     <release version="5.32.1" revision="2bolt1" upstream-version="5.32.1-2"

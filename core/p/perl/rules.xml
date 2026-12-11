@@ -101,12 +101,13 @@ export BZIP2_INCLUDE="$AELTRA_INSTALL_PREFIX/include"
 export BZIP2_LIB="$AELTRA_INSTALL_PREFIX/lib"
 
 ###############################################################################
-# Run build
+# Run build. Only the static library is used of the static variant, so its
+# programs and extensions are not built.
 ###############################################################################
-for variant in shared static; do
-    make ranlib="$AELTRA_INSTALL_PREFIX/bin/${AELTRA_HOST_TYPE}-ranlib" \
-        -C "$AELTRA_BUILD_DIR/$variant" -j"$AELTRA_PARALLEL_JOBS"
-done
+make ranlib="$AELTRA_INSTALL_PREFIX/bin/${AELTRA_HOST_TYPE}-ranlib" \
+    -C "$AELTRA_BUILD_DIR/shared" -j"$AELTRA_PARALLEL_JOBS"
+make ranlib="$AELTRA_INSTALL_PREFIX/bin/${AELTRA_HOST_TYPE}-ranlib" \
+    -C "$AELTRA_BUILD_DIR/static" -j"$AELTRA_PARALLEL_JOBS" libperl.a
 
 ###############################################################################
 # Regenerate shared library and add soname
