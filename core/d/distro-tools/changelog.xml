@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.20.7" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-13 11:14:13+03:00">
+        <changeset>
+          <li>New upstream release</li>
+          <li>aeltra-pack compresses the debug sections only when given
+              --compress-debug-sections</li>
+        </changeset>
+    </release>
     <release version="1.20.6" revision="1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-12 15:38:49+03:00">
