@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libjansson4" section="libs">
+    <description>
+        <summary>C library for encoding, decoding and manipulating JSON data</summary>
+        <p>
+        Jansson is a C library for encoding, decoding and manipulating JSON data.
+        </p>
+        <p>
+        It features:
+        * Simple and intuitive API and data model
+        * Comprehensive documentation
+        * No dependencies on other libraries
+        * Full Unicode support (UTF-8)
+        * Extensive test suite
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/lib/libjansson.so.*"/>
+    </contents>
+</package>

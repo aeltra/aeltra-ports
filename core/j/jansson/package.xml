@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="jansson" repo="core" architecture-independent="false" if="tools-build or target-build">
+        <description>
+            <summary>C library for encoding, decoding and manipulating JSON data</summary>
+            <p>
+            Jansson is a C library for encoding, decoding and manipulating JSON data.
+            </p>
+            <p>
+            It features:
+            * Simple and intuitive API and data model
+            * Comprehensive documentation
+            * No dependencies on other libraries
+            * Full Unicode support (UTF-8)
+            * Extensive test suite
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="jansson-2.15.1.tar.gz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/j/jansson/jansson_2.15.1.orig.tar.gz"
+                sha256sum="12ee844d80157043c099e6ec41e2f5f40516b2043ab8d2b3eca6594920714f49"
+            />
+        </sources>
+
+        <requires>
+            <package name="autoconf"/>
+            <package name="automake"/>
+            <package name="libtool"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="libjansson4.xml"/>
+    <xi:include href="libjansson-dev.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>
