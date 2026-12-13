@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.20.8" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-13 18:13:55+03:00">
+        <changeset>
+          <li>New upstream release</li>
+          <li>aeltra-pack writes dependencies on musl-libc-bbox and
+              libc6-bbox against the clean C library</li>
+          <li>aeltra-pack checks by folder what is in no package</li>
+          <li>aeltra-image bootstrap has --build-box-target</li>
+        </changeset>
+    </release>
     <release version="1.20.7" revision="1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-13 11:14:13+03:00">
