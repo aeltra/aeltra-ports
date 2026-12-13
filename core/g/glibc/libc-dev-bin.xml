@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<package name="libc-dev-bin" section="libdevel">
+<package name="libc-dev-bin" section="libdevel" if="glibc">
     <description>
         <summary>GNU C Library: Development binaries</summary>
         <p>

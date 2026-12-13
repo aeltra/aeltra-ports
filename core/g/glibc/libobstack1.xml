@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libobstack1" section="libs" if="musl">
+    <description>
+        <summary>GNU C Library: obstacks, stacks of objects in memory</summary>
+        <p>
+        An obstack is a pool of memory that holds a stack of objects. The last
+        object can grow, and freeing an object also frees the ones allocated
+        after it. These are the obstacks of the GNU C Library, as a library of
+        its own for C libraries that do not have them.
+        </p>
+    </description>
+
+    <contents>
+        <file src="${prefix}/lib/libobstack.so.*"/>
+    </contents>
+</package>

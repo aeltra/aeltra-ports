@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libargp-dev" section="libdevel" if="musl">
+    <description>
+        <summary>GNU C Library: argp, the parser of program arguments (development files)</summary>
+        <p>
+        This package contains the header and the link to the library needed to
+        build programs that use argp.
+        </p>
+        <p>
+        argp parses the options and arguments of a program and writes its help
+        and usage messages. This is the argp of the GNU C Library, as a library
+        of its own for C libraries that do not have it.
+        </p>
+    </description>
+
+    <requires>
+        <package name="libargp0" version="=="/>
+    </requires>
+
+    <contents>
+        <file src="${prefix}/include/argp.h"/>
+        <file src="${prefix}/lib/libargp.so"/>
+    </contents>
+</package>

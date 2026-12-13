@@ -1,0 +1,526 @@
+Description: Build libargp and libobstack for musl
+ The argp, getopt and obstack sources of the GNU C library are built as
+ they are, into libargp.so.0 and libobstack.so.1, for C libraries that do
+ not have these parts. The patch only adds the folder aeltra-musl, with
+ the makefile and what the sources need from the GNU C library. See the
+ makefile.
+Author: Aeltra OS
+
+--- /dev/null
++++ b/aeltra-musl/argp-head.h
+@@ -0,0 +1,23 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* argp.h of the GNU C library, with the definitions of <sys/cdefs.h> that
++   it uses, the same as in the one of bsd-compat-headers.  The makefile
++   puts the header after this, without the part about the type of long
++   double.  */
++
++#ifdef  __cplusplus
++# define __BEGIN_DECLS	extern "C" {
++# define __END_DECLS	}
++#else
++# define __BEGIN_DECLS
++# define __END_DECLS
++#endif
++
++#if defined(__GNUC__) && !defined(__cplusplus)
++# define __THROW	__attribute__ ((__nothrow__))
++# define __NTH(fct)	__attribute__ ((__nothrow__)) fct
++#else
++# define __THROW
++# define __NTH(fct)     fct
++#endif
++
+--- /dev/null
++++ b/aeltra-musl/argp.map
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* The interface of argp in the GNU C library (argp/Versions), and the
++   functions behind the inline functions of argp.h.  */
++
++{
++  global:
++    argp_err_exit_status; argp_program_bug_address; argp_program_version;
++    argp_program_version_hook;
++    argp_error; argp_failure; argp_help; argp_parse; argp_state_help;
++    argp_usage; _option_is_end; _option_is_short;
++  local:
++    *;
++};
+--- /dev/null
++++ b/aeltra-musl/include/bits/floatn.h
+@@ -0,0 +1,5 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* For argp.h: long double is not redirected to another type.  */
++
++#define __LDOUBLE_REDIRECTS_TO_FLOAT128_ABI 0
+--- /dev/null
++++ b/aeltra-musl/include/config.h
+@@ -0,0 +1,39 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* What the C library provides, for the argp, getopt and obstack sources
++   of the GNU C library when they are built outside of it.  */
++
++#define _GNU_SOURCE 1
++
++#define HAVE_ALLOCA_H 1
++#define HAVE_FEATURES_H 1
++#define HAVE_LIBINTL_H 1
++#define HAVE_FLOCKFILE 1
++#define HAVE_FUNLOCKFILE 1
++
++/* The C library has program_invocation_short_name, but argp-namefrob.h
++   then turns __argp_short_program_name into a macro, which argp-help.c
++   defines as a function anyway.  The function takes the short name from
++   program_invocation_name.  */
++#define HAVE_DECL_PROGRAM_INVOCATION_NAME 1
++#define HAVE_DECL_PROGRAM_INVOCATION_SHORT_NAME 0
++
++/* Not HAVE_STRERROR_R: argp-help.c expects the strerror_r that returns a
++   string, the C library has the one that returns an int.  */
++#define HAVE_DECL_STRERROR 1
++
++#define HAVE_DECL_CLEARERR_UNLOCKED 1
++#define HAVE_DECL_FEOF_UNLOCKED 1
++#define HAVE_DECL_FERROR_UNLOCKED 1
++#define HAVE_DECL_FFLUSH_UNLOCKED 1
++#define HAVE_DECL_FGETS_UNLOCKED 1
++#define HAVE_DECL_FPUTC_UNLOCKED 1
++#define HAVE_DECL_FPUTS_UNLOCKED 1
++#define HAVE_DECL_FREAD_UNLOCKED 1
++#define HAVE_DECL_FWRITE_UNLOCKED 1
++#define HAVE_DECL_GETCHAR_UNLOCKED 1
++#define HAVE_DECL_GETC_UNLOCKED 1
++#define HAVE_DECL_PUTCHAR_UNLOCKED 1
++#define HAVE_DECL_PUTC_UNLOCKED 1
++
++#include <libc-compat.h>
+--- /dev/null
++++ b/aeltra-musl/include/exitfail.h
+@@ -0,0 +1,7 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* obstack.c uses exit_failure outside of the GNU C library, which calls
++   it obstack_exit_failure.  libobstack keeps that name.  */
++
++extern int obstack_exit_failure;
++#define exit_failure obstack_exit_failure
+--- /dev/null
++++ b/aeltra-musl/include/gettext.h
+@@ -0,0 +1,3 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++#include <libintl.h>
+--- /dev/null
++++ b/aeltra-musl/include/libc-compat.h
+@@ -0,0 +1,53 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* The definitions of <sys/cdefs.h> and of the internal headers of the GNU
++   C library that its argp, getopt and obstack sources use.  */
++
++#ifndef _LIBC_COMPAT_H
++#define _LIBC_COMPAT_H 1
++
++#include <stdint.h>
++#include <stdio.h>
++
++/* The same as in the <sys/cdefs.h> of bsd-compat-headers, so that the two
++   can be included together.  */
++#ifdef  __cplusplus
++# define __BEGIN_DECLS	extern "C" {
++# define __END_DECLS	}
++#else
++# define __BEGIN_DECLS
++# define __END_DECLS
++#endif
++
++#if defined(__GNUC__) && !defined(__cplusplus)
++# define __THROW	__attribute__ ((__nothrow__))
++# define __NTH(fct)	__attribute__ ((__nothrow__)) fct
++#else
++# define __THROW
++# define __NTH(fct)     fct
++#endif
++
++#define __nonnull(params) __attribute__ ((__nonnull__ params))
++#define __wur __attribute__ ((__warn_unused_result__))
++#define __attribute_pure__ __attribute__ ((__pure__))
++#define __attribute_format_arg__(x) __attribute__ ((__format_arg__ (x)))
++#define __attr_access(x)
++#define __glibc_likely(cond) __builtin_expect ((cond), 1)
++#define __glibc_unlikely(cond) __builtin_expect ((cond), 0)
++
++#define attribute_hidden __attribute__ ((__visibility__ ("hidden")))
++#define _GL_ATTRIBUTE_PURE __attribute__ ((__pure__))
++#define _GL_UNUSED __attribute__ ((__unused__))
++
++/* argp.h has its inline functions only with __USE_EXTERN_INLINES.  They
++   are compiled without inlining once, in argp-xinl.c, which the makefile
++   builds with __extern_inline defined as __inline.  */
++#define __USE_EXTERN_INLINES 1
++#ifndef __extern_inline
++# define __extern_inline extern __inline
++#endif
++
++#define __vsnprintf_internal(s, maxlen, format, ap, mode) \
++  vsnprintf (s, maxlen, format, ap)
++
++#endif /* libc-compat.h */
+--- /dev/null
++++ b/aeltra-musl/Makefile
+@@ -0,0 +1,145 @@
++# SPDX-License-Identifier: LGPL-2.1-or-later
++#
++# Builds libargp and libobstack from the argp, getopt and obstack sources
++# of the GNU C library, for C libraries that do not have them. The sources
++# are used as they are, what they need from the GNU C library is in this
++# folder. Run from the build folder:
++#
++#     make -f <glibc sources>/aeltra-musl/Makefile srcdir=<glibc sources>
++#
++# The targets are all, check and install (with DESTDIR, prefix, libdir and
++# includedir).
++
++srcdir     ?= ..
++prefix     ?= /usr
++libdir     ?= $(prefix)/lib
++includedir ?= $(prefix)/include
++
++CC     ?= cc
++CFLAGS ?= -O2 -g
++
++top  := $(abspath $(srcdir))
++here := $(top)/aeltra-musl
++
++ARGP_SO     := libargp.so.0
++ARGP_LIB    := $(ARGP_SO).0.0
++OBSTACK_SO  := libobstack.so.1
++OBSTACK_LIB := $(OBSTACK_SO).0.0
++
++ARGP_OBJS := argp-ba.o argp-eexst.o argp-fmtstream.o argp-fs-xinl.o \
++             argp-help.o argp-parse.o argp-pv.o argp-pvh.o argp-xinl.o \
++             getopt.o getopt1.o
++OBSTACK_OBJS := obstack.o obstack-extra.o
++
++ARGP_TESTS    := tst-argp1 tst-argp2 bug-argp1 bug-argp2
++OBSTACK_TESTS := tst-obstack tst-obstack-printf
++TESTS         := $(ARGP_TESTS) $(OBSTACK_TESTS)
++
++# The arguments that the makefile of the GNU C library runs them with.
++bug-argp1_ARGS := -- --help
++bug-argp2_ARGS := -- -d 111 --dstaddr 222 -p 333 --peer 444
++
++# argp-parse.c and getopt.c need the getopt headers of the GNU C library,
++# which are linked into glibc-include: the folder they come from has
++# headers that would hide the ones of the C library.
++GETOPT_HEADERS := getopt.h getopt_int.h bits/getopt_core.h \
++                  bits/getopt_ext.h bits/getopt_posix.h
++
++LIB_CPPFLAGS := -DHAVE_CONFIG_H -I$(here)/include -Iglibc-include \
++                -I$(top)/argp
++LIB_CFLAGS   := -std=gnu11 -fgnu89-inline -fPIC
++
++vpath %.c $(top)/argp $(top)/posix $(top)/malloc $(here) $(here)/test
++
++all: $(ARGP_LIB) $(OBSTACK_LIB) argp.h obstack.h
++
++glibc-include/.stamp:
++	mkdir -p glibc-include/bits
++	for h in $(GETOPT_HEADERS); do \
++	    ln -sf "$(top)/posix/$$h" "glibc-include/$$h"; \
++	done
++	touch $@
++
++$(ARGP_OBJS) obstack.o: glibc-include/.stamp
++
++argp-xinl.o: LIB_CPPFLAGS += -D__extern_inline=__inline
++
++$(ARGP_OBJS) obstack.o: %.o: %.c
++	$(CC) $(LIB_CPPFLAGS) $(CPPFLAGS) $(CFLAGS) $(LIB_CFLAGS) -c $< -o $@
++
++obstack-extra.o: obstack-extra.c obstack.h
++	$(CC) -I. $(LIB_CPPFLAGS) $(CPPFLAGS) $(CFLAGS) $(LIB_CFLAGS) -c $< -o $@
++
++$(ARGP_LIB): $(ARGP_OBJS) $(here)/argp.map
++	$(CC) $(CFLAGS) $(LDFLAGS) -shared -Wl,-soname,$(ARGP_SO) \
++	    -Wl,--version-script=$(here)/argp.map -Wl,-z,defs \
++	    -o $@ $(ARGP_OBJS)
++	ln -sf $@ $(ARGP_SO)
++	ln -sf $(ARGP_SO) libargp.so
++
++# _obstack_free is the old name of obstack_free, which the GNU C library
++# keeps and configure scripts look for.
++$(OBSTACK_LIB): $(OBSTACK_OBJS) $(here)/obstack.map
++	$(CC) $(CFLAGS) $(LDFLAGS) -shared -Wl,-soname,$(OBSTACK_SO) \
++	    -Wl,--version-script=$(here)/obstack.map -Wl,-z,defs \
++	    -Wl,--defsym=_obstack_free=obstack_free \
++	    -o $@ $(OBSTACK_OBJS)
++	ln -sf $@ $(OBSTACK_SO)
++	ln -sf $(OBSTACK_SO) libobstack.so
++
++# The installed headers: the ones of the GNU C library, with what they
++# need from its other headers in front. The part of argp.h about the type
++# of long double is left out.
++argp.h: $(here)/argp-head.h $(top)/argp/argp.h
++	{ cat $(here)/argp-head.h; \
++	  sed '/^#include <bits\/floatn.h>$$/,/^#endif$$/d' $(top)/argp/argp.h; \
++	} > $@.tmp
++	! grep -q -e floatn -e argp-ldbl $@.tmp
++	mv $@.tmp $@
++
++obstack.h: $(here)/obstack-head.h $(top)/malloc/obstack.h \
++           $(here)/obstack-tail.h
++	cat $^ > $@.tmp
++	mv $@.tmp $@
++
++# The tests are built against the installed headers and the libraries.
++# Those of the GNU C library include its test-skeleton.c, which takes the
++# headers of its test support from $(here)/test.
++TEST_CPPFLAGS := -I. -I$(here)/test
++
++$(ARGP_TESTS): %: %.c argp.h $(ARGP_LIB)
++	$(CC) $(TEST_CPPFLAGS) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< \
++	    -L. -largp
++
++$(OBSTACK_TESTS): %: %.c obstack.h $(OBSTACK_LIB)
++	$(CC) $(TEST_CPPFLAGS) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< \
++	    -L. -lobstack
++
++check: $(TESTS)
++	for t in $(TESTS); do \
++	    case $$t in \
++	        bug-argp1) args="$(bug-argp1_ARGS)";; \
++	        bug-argp2) args="$(bug-argp2_ARGS)";; \
++	        *) args="";; \
++	    esac; \
++	    if LD_LIBRARY_PATH=. ./$$t $$args > $$t.out 2>&1; then \
++	        echo "PASS: $$t"; \
++	    else \
++	        cat $$t.out; echo "FAIL: $$t"; exit 1; \
++	    fi; \
++	done
++
++install: all
++	install -d -m 0755 "$(DESTDIR)$(libdir)" "$(DESTDIR)$(includedir)"
++	install -m 0755 $(ARGP_LIB) $(OBSTACK_LIB) "$(DESTDIR)$(libdir)"
++	ln -sf $(ARGP_LIB) "$(DESTDIR)$(libdir)/$(ARGP_SO)"
++	ln -sf $(ARGP_SO) "$(DESTDIR)$(libdir)/libargp.so"
++	ln -sf $(OBSTACK_LIB) "$(DESTDIR)$(libdir)/$(OBSTACK_SO)"
++	ln -sf $(OBSTACK_SO) "$(DESTDIR)$(libdir)/libobstack.so"
++	install -m 0644 argp.h obstack.h "$(DESTDIR)$(includedir)"
++
++clean:
++	rm -rf glibc-include *.o *.so *.so.* argp.h obstack.h *.tmp \
++	    $(TESTS) *.out
++
++.PHONY: all check install clean
+--- /dev/null
++++ b/aeltra-musl/obstack-extra.c
+@@ -0,0 +1,40 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* What libobstack has next to obstack.c: the exit status on allocation
++   failures, and obstack_printf, which the GNU C library implements in its
++   stdio.  */
++
++#include <config.h>
++
++#include <stdarg.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <obstack.h>
++
++int obstack_exit_failure = EXIT_FAILURE;
++
++int
++obstack_vprintf (struct obstack *obstack, const char *format, va_list ap)
++{
++  char *str;
++  int len = vasprintf (&str, format, ap);
++
++  if (len < 0)
++    return len;
++
++  obstack_grow (obstack, str, len);
++  free (str);
++  return len;
++}
++
++int
++obstack_printf (struct obstack *obstack, const char *format, ...)
++{
++  va_list ap;
++  int len;
++
++  va_start (ap, format);
++  len = obstack_vprintf (obstack, format, ap);
++  va_end (ap);
++  return len;
++}
+--- /dev/null
++++ b/aeltra-musl/obstack-head.h
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* obstack.h of the GNU C library, followed by the declarations of
++   obstack_printf and obstack_vprintf, which the GNU C library has in
++   <stdio.h>.  */
++
++#include <stdarg.h>
++
++#ifndef __attribute_pure__
++# define __attribute_pure__ __attribute__ ((__pure__))
++#endif
++
+--- /dev/null
++++ b/aeltra-musl/obstack.map
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* The interface of obstack in the GNU C library, with obstack_printf and
++   obstack_vprintf.  */
++
++{
++  global:
++    _obstack_allocated_p; _obstack_begin; _obstack_begin_1; _obstack_free;
++    _obstack_memory_used; _obstack_newchunk; obstack_free;
++    obstack_alloc_failed_handler; obstack_exit_failure;
++    obstack_printf; obstack_vprintf;
++  local:
++    *;
++};
+--- /dev/null
++++ b/aeltra-musl/obstack-tail.h
+@@ -0,0 +1,20 @@
++
++#ifndef _OBSTACK_PRINTF_H
++#define _OBSTACK_PRINTF_H 1
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++extern int obstack_printf (struct obstack *__obstack, const char *__format,
++			   ...)
++     __attribute__ ((__format__ (__printf__, 2, 3)));
++extern int obstack_vprintf (struct obstack *__obstack, const char *__format,
++			    va_list __ap)
++     __attribute__ ((__format__ (__printf__, 2, 0)));
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* _OBSTACK_PRINTF_H */
+--- /dev/null
++++ b/aeltra-musl/test/support/check.h
+@@ -0,0 +1,4 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* Nothing from this header of the test support of the GNU C library is
++   used by the tests that the makefile runs.  */
+--- /dev/null
++++ b/aeltra-musl/test/support/support.h
+@@ -0,0 +1,4 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* Nothing from this header of the test support of the GNU C library is
++   used by the tests that the makefile runs.  */
+--- /dev/null
++++ b/aeltra-musl/test/support/temp_file.h
+@@ -0,0 +1,4 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* Nothing from this header of the test support of the GNU C library is
++   used by the tests that the makefile runs.  */
+--- /dev/null
++++ b/aeltra-musl/test/support/test-driver.c
+@@ -0,0 +1,20 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* Runs a test of the GNU C library: test-skeleton.c, which the tests
++   include, defines TEST_FUNCTION_ARGV.  The test driver of the GNU C
++   library takes options of its own before "--", which is left out here.  */
++
++#include <string.h>
++
++int
++main (int argc, char **argv)
++{
++  if (argc > 1 && strcmp (argv[1], "--") == 0)
++    {
++      argv[1] = argv[0];
++      argv++;
++      argc--;
++    }
++
++  return TEST_FUNCTION_ARGV (argc, argv);
++}
+--- /dev/null
++++ b/aeltra-musl/test/support/xsignal.h
+@@ -0,0 +1,4 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* Nothing from this header of the test support of the GNU C library is
++   used by the tests that the makefile runs.  */
+--- /dev/null
++++ b/aeltra-musl/test/tst-obstack-printf.c
+@@ -0,0 +1,53 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++
++/* obstack_printf of libobstack: objects that grow over several chunks.  */
++
++#include <obstack.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#define obstack_chunk_alloc malloc
++#define obstack_chunk_free free
++
++int
++main (void)
++{
++  struct obstack obs;
++  char expected[16];
++  char *str, *p;
++  int i;
++
++  obstack_init (&obs);
++
++  for (i = 0; i < 10000; i++)
++    {
++      int len = snprintf (expected, sizeof expected, "%d,", i);
++
++      if (obstack_printf (&obs, "%d,", i) != len)
++	{
++	  printf ("wrong length for %d\n", i);
++	  return 1;
++	}
++    }
++
++  obstack_1grow (&obs, '\0');
++  str = obstack_finish (&obs);
++
++  for (i = 0, p = str; i < 10000; i++)
++    {
++      snprintf (expected, sizeof expected, "%d,", i);
++      if (strncmp (p, expected, strlen (expected)) != 0)
++	{
++	  printf ("wrong text at %d: %.16s\n", i, p);
++	  return 1;
++	}
++      p += strlen (expected);
++    }
++
++  if (*p != '\0')
++    return 1;
++
++  obstack_free (&obs, NULL);
++  return 0;
++}

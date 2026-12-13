@@ -3,6 +3,14 @@
     <prepare>
     <![CDATA[
 
+# On musl, the recipe builds libargp and libobstack from the sources, with
+# the makefile in aeltra-musl (the patch musl-argp-obstack.diff). There is
+# nothing to configure.
+if [ "$AELTRA_LIBC_NAME" = "musl" ]; then
+    mkdir -p "$AELTRA_BUILD_DIR"
+    exit 0
+fi
+
 cd "$AELTRA_SOURCE_DIR"
 
 # Make sure that ld is invoked from /usr/lib.
@@ -19,8 +27,6 @@ case "$AELTRA_BUILD_FOR" in
         grep -rl '"[^"]*/lib\(32\|64\)\?/ld' * | while read filename; do
             sed -i 's@"[^"]*/lib\(32\|64\)\?/ld@"/tools/lib/ld@g' "$filename"
         done
-
-        patch -tN -p1 < "$AELTRA_WORK_DIR/patches/bbox-redirect-bin-sh.patch"
 
         sed -i -e "s/^OBJCOPY=.*/OBJCOPY=$AELTRA_HOST_TYPE-objcopy/g" \
                -e "s/^OBJDUMP=.*/OBJDUMP=$AELTRA_HOST_TYPE-objdump/g" configure
@@ -40,15 +46,11 @@ rm -fr .build && mkdir -p .build
         --build="$AELTRA_HOST_TYPE" \
         --host="$AELTRA_HOST_TYPE" \
         --disable-werror \
-        --disable-crypt \
         --disable-build-nscd \
         --disable-nscd \
         --without-gd \
-        --without-cvs \
-        --enable-stackguard-randomization \
         --enable-stack-protector=strong \
         --enable-profile \
-        --enable-add-ons \
         libc_cv_slibdir="$AELTRA_INSTALL_PREFIX/lib" \
         libc_cv_rtlddir="$AELTRA_INSTALL_PREFIX/lib"
 
@@ -73,6 +75,28 @@ EOF
     <build>
     <![CDATA[
 
+if [ "$AELTRA_LIBC_NAME" = "musl" ]; then
+    cd "$AELTRA_BUILD_DIR"
+
+    make -f "$AELTRA_SOURCE_DIR/aeltra-musl/Makefile" \
+        srcdir="$AELTRA_SOURCE_DIR" \
+        prefix="$AELTRA_INSTALL_PREFIX" \
+        CC="$AELTRA_HOST_TYPE-gcc" \
+        -j"$AELTRA_PARALLEL_JOBS"
+
+    # The tests of the GNU C library for argp and obstack, and one for
+    # obstack_printf. They need programs that run where the build runs.
+    if [ "$AELTRA_BUILD_TYPE" = "$AELTRA_HOST_TYPE" ]; then
+        make -f "$AELTRA_SOURCE_DIR/aeltra-musl/Makefile" \
+            srcdir="$AELTRA_SOURCE_DIR" \
+            prefix="$AELTRA_INSTALL_PREFIX" \
+            CC="$AELTRA_HOST_TYPE-gcc" \
+            check
+    fi
+
+    exit 0
+fi
+
 cd "$AELTRA_SOURCE_DIR/.build"
 make \
     AR="${AELTRA_HOST_TYPE}-ar" \
@@ -84,6 +108,19 @@ make \
 
     <install>
     <![CDATA[
+
+if [ "$AELTRA_LIBC_NAME" = "musl" ]; then
+    cd "$AELTRA_BUILD_DIR"
+
+    make -f "$AELTRA_SOURCE_DIR/aeltra-musl/Makefile" \
+        srcdir="$AELTRA_SOURCE_DIR" \
+        prefix="$AELTRA_INSTALL_PREFIX" \
+        CC="$AELTRA_HOST_TYPE-gcc" \
+        DESTDIR="$AELTRA_INSTALL_DIR" \
+        install
+
+    exit 0
+fi
 
 cd "$AELTRA_SOURCE_DIR/.build"
 make DESTDIR="$AELTRA_INSTALL_DIR" install

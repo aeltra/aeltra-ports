@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libargp0" section="libs" if="musl">
+    <description>
+        <summary>GNU C Library: argp, the parser of program arguments</summary>
+        <p>
+        argp parses the options and arguments of a program and writes its help
+        and usage messages. This is the argp of the GNU C Library, as a library
+        of its own for C libraries that do not have it.
+        </p>
+    </description>
+
+    <contents>
+        <file src="${prefix}/lib/libargp.so.*"/>
+    </contents>
+</package>

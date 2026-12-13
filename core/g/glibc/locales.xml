@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<package name="locales" section="localization">
+<package name="locales" section="localization" if="glibc">
     <description>
         <summary>GNU C Library: National Language (locale) data [support]</summary>
         <p>
