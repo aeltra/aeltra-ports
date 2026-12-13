@@ -4,6 +4,16 @@
     <![CDATA[
 
 cd "$AELTRA_BUILD_DIR"
+
+# The bash of the tools folder runs in build-box targets in place of the
+# bash of the target. It takes HOSTTYPE, OSTYPE, MACHTYPE and
+# BASH_VERSINFO[5] from /etc/target, so that scripts see the machine of the
+# target (see the patch).
+if [ "$AELTRA_BUILD_FOR" = "tools" ]; then
+    patch -d "$AELTRA_SOURCE_DIR" -p1 \
+        < "$AELTRA_WORK_DIR/patches/target-machine-vars.patch"
+fi
+
 "$AELTRA_SOURCE_DIR/configure" \
     --prefix="$AELTRA_INSTALL_PREFIX" \
     --build="$AELTRA_HOST_TYPE" \

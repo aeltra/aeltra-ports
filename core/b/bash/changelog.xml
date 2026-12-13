@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="5.3" revision="4aeltra2" upstream-version="5.3-4"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-13 11:46:17+03:00">
+        <changeset>
+            <li>Take HOSTTYPE, OSTYPE, MACHTYPE and BASH_VERSINFO[5] from
+            /etc/target in the tools build, as the bash of the target has
+            them</li>
+        </changeset>
+    </release>
     <release version="5.3" revision="4aeltra1" upstream-version="5.3-4"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-11-23 18:24:42+03:00">

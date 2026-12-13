@@ -26,6 +26,8 @@
                 sha256sum="a70de6bb41f5e192534a5a1836b1d7fad9a8d4818a6e1506d70f38441552c17a"/>
             <file src="debian-patches-4.tar.gz" subdir="patches"
                 sha256sum="ccdec1063e39bd55783ee1dc218a93d53162c0b878ebc9b58146c985b3be5e60"/>
+            <file src="aeltra-patches-1.tar.gz" subdir="patches"
+                sha256sum="3a6e8b7462e837f244f24b6e623ff49800d4778b7917f1030367e0f6ad0cc169"/>
         </sources>
 
         <patches>
