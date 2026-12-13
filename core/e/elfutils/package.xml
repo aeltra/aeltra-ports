@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="elfutils" repo="core" architecture-independent="false" if="tools-build or target-build">
+        <description>
+            <summary>collection of utilities to handle ELF objects</summary>
+            <p>
+            Elfutils is a collection of utilities, including eu-ld (a linker),
+            eu-nm (for listing symbols from object files), eu-size (for listing the
+            section sizes of an object or archive file), eu-strip (for discarding
+            symbols), eu-readelf (to see the raw ELF file structures), and eu-elflint
+            (to check for well-formed ELF files).
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file 
+                subdir="sources"
+                src="elfutils-0.197.tar.bz2"
+                upstream-src="http://ftp.debian.org/debian/pool/main/e/elfutils/elfutils_0.197.orig.tar.bz2"
+                sha256sum="1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904"
+            />
+            <file 
+                subdir="patches"
+                src="debian-patches-2.tar.gz"
+                upstream-src=""
+                sha256sum="af75d00be5d073e7330bacf86bd52e9608bf6a5fe19982e9239dfda704eb013f"
+            />
+        </sources>
+
+        <patches>
+            <patchset subdir="sources">
+                <!-- Debian -->
+                <file src="patches/testsuite-ignore-elflint.diff"/>
+                <file src="patches/ignore_strmerge.diff"/>
+                <file src="patches/disable_werror.patch"/>
+                <file src="patches/remove-old-glibc-hack.diff"/>
+                <file src="patches/hurd-hacks.diff"/>
+                <file src="patches/libelf-Fix-elf_update-section-gap-fill-around-section-hea.patch"/>
+            </patchset>
+            <patchset subdir="sources" if="musl">
+                <!-- Aeltra OS, in the folder of the recipe -->
+                <file src="patches/musl-fnm-extmatch.diff"/>
+            </patchset>
+        </patches>
+
+        <requires>
+            <package name="autoconf"/>
+            <package name="automake"/>
+            <package name="m4"/>
+            <package name="gettext"/>
+            <package name="gawk"/>
+            <package name="flex"/>
+            <package name="bison"/>
+            <package name="pkgconf"/>
+            <package name="zlib1g-dev"/>
+            <package name="libbz2-dev"/>
+            <package name="liblzma-dev"/>
+            <package name="libzstd-dev"/>
+            <!-- What glibc has itself -->
+            <package name="libargp-dev" if="musl"/>
+            <package name="libobstack-dev" if="musl"/>
+            <package name="libfts1-dev" if="musl"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="elfutils.xml"/>
+    <xi:include href="libelf1.xml"/>
+    <xi:include href="libelf-dev.xml"/>
+    <xi:include href="libdw1.xml"/>
+    <xi:include href="libdw-dev.xml"/>
+    <xi:include href="libasm1.xml"/>
+    <xi:include href="libasm-dev.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

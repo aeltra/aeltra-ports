@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rules>
+    <prepare>
+    <![CDATA[
+
+# Debian's patches change makefile templates.
+cd "$AELTRA_SOURCE_DIR"
+autoreconf -vfi
+bh_autotools_dev_update
+
+# The options of Debian's rules, without debuginfod. On musl, argp, obstack
+# and fts come from libargp, libobstack and libfts.
+cd "$AELTRA_BUILD_DIR"
+PKG_CONFIG="${AELTRA_HOST_TYPE}-pkg-config" \
+"$AELTRA_SOURCE_DIR/configure" \
+    --prefix="$AELTRA_INSTALL_PREFIX" \
+    --build="$AELTRA_HOST_TYPE" \
+    --host="$AELTRA_HOST_TYPE" \
+    --program-prefix=eu- \
+    --disable-silent-rules \
+    --disable-nls \
+    --disable-libdebuginfod \
+    --disable-debuginfod
+
+    ]]>
+    </prepare>
+
+    <build>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make -j"$AELTRA_PARALLEL_JOBS"
+
+    ]]>
+    </build>
+
+    <install>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make DESTDIR="$AELTRA_INSTALL_DIR" install
+
+    ]]>
+    </install>
+</rules>

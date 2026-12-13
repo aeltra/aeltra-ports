@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libdw-dev" section="libdevel">
+    <description>
+        <summary>library to access DWARF debugging information (development files)</summary>
+        <p>
+        libdw1 provides a library that provides access to DWARF debug information
+        stored inside ELF files.
+        </p>
+        <p>
+        This package contains development libraries and header files for libdw1.
+        </p>
+        <p>
+        It also contains a static version of libdw. Only link to the static version
+        for special cases and when you don't need anything from the ebl backends.
+        </p>
+    </description>
+    <requires>
+        <package name="libdw1" version="=="/>
+        <package name="libelf-dev" version="=="/>
+        <package name="zlib1g-dev"/>
+        <package name="libbz2-dev"/>
+        <package name="liblzma-dev"/>
+        <package name="libzstd-dev"/>
+    </requires>
+    <contents>
+        <file src="${prefix}/include/dwarf.h"/>
+        <file src="${prefix}/include/elfutils/known-dwarf.h"/>
+        <file src="${prefix}/include/elfutils/libdw.h"/>
+        <file src="${prefix}/include/elfutils/libdwelf.h"/>
+        <file src="${prefix}/include/elfutils/libdwfl.h"/>
+        <file src="${prefix}/include/elfutils/libdwfl_stacktrace.h"/>
+        <file src="${prefix}/lib/libdw.a"/>
+        <file src="${prefix}/lib/libdw.so"/>
+        <file src="${prefix}/lib/pkgconfig/libdw.pc"/>
+    </contents>
+</package>

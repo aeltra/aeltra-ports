@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libelf-dev" section="libdevel">
+    <description>
+        <summary>library to read and write ELF files (developement files)</summary>
+        <p>
+        libelf1 provides a shared library which allows reading and writing of ELF
+        files on a high level.
+        </p>
+        <p>
+        This package contains development libraries and header files for libelf1.
+        </p>
+    </description>
+    <requires>
+        <package name="libelf1" version="=="/>
+        <package name="zlib1g-dev"/>
+        <package name="libzstd-dev"/>
+    </requires>
+    <contents>
+        <file src="${prefix}/include/elfutils/elf-knowledge.h"/>
+        <file src="${prefix}/include/elfutils/version.h"/>
+        <file src="${prefix}/include/gelf.h"/>
+        <file src="${prefix}/include/libelf.h"/>
+        <file src="${prefix}/include/nlist.h"/>
+        <file src="${prefix}/lib/libelf.a"/>
+        <file src="${prefix}/lib/libelf.so"/>
+        <file src="${prefix}/lib/pkgconfig/libelf.pc"/>
+    </contents>
+</package>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libdw1" section="libs">
+    <description>
+        <summary>library to access DWARF debugging information (runtime)</summary>
+        <p>
+        libdw1 provides a library that provides access to DWARF debug information
+        stored inside ELF files.
+        </p>
+        <p>
+        This library is part of elfutils.
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/lib/libdw-*.so"/>
+        <file src="${prefix}/lib/libdw.so.*"/>
+    </contents>
+</package>
