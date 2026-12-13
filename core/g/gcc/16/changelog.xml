@@ -19,6 +19,10 @@
                 plugin are made by maintainer scripts if they are not taken.
             </li>
             <li>Branch protection on aarch64, as in Debian</li>
+            <li>
+                Fortran: gfortran-16, libgfortran5, libgfortran-16-dev, and
+                libquadmath0 on x86_64 and powerpc64le
+            </li>
         </changeset>
     </release>
     <release version="10.2.1" revision="6bolt1" upstream-version="10.2.1-6"

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libgfortran5" section="libs" if="tools-build or target-build">
+    <description>
+        <summary>Runtime library for GNU Fortran applications</summary>
+        <p>
+        Library needed for GNU Fortran applications linked against the shared
+        library.
+        </p>
+    </description>
+
+    <requires>
+        <package name="gcc-16-base" version="=="/>
+    </requires>
+
+    <contents subdir="libgfortran5">
+        <file src="/"/>
+    </contents>
+</package>

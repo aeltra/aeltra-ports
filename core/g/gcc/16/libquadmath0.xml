@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libquadmath0" section="libs"
+        if="(target-build and (x86_64 or powerpc64le)) or (tools-build and (tools-x86_64 or tools-powerpc64le))">
+    <description>
+        <summary>GCC Quad-Precision Math Library</summary>
+        <p>
+        A library, which provides quad-precision mathematical functions on
+        targets supporting the __float128 datatype. The library is used to
+        provide on such targets the REAL(16) type in the GNU Fortran compiler.
+        </p>
+    </description>
+
+    <requires>
+        <package name="gcc-16-base" version="=="/>
+    </requires>
+
+    <contents subdir="libquadmath0">
+        <file src="/"/>
+    </contents>
+</package>

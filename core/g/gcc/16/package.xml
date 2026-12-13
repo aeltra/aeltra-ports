@@ -173,6 +173,12 @@
             <package name="libmpfr-dev"/>
             <package name="libgmp-dev"/>
             <package name="pkg-config"/>
+            <!--
+              - The libraries of the target are built with the compilers for
+              - the target that are installed, not with those just built. For
+              - Fortran that is this package, in a build box too.
+             -->
+            <package name="gfortran-16" if="target-build"/>
         </requires>
 
         <xi:include href="rules.xml"/>
@@ -184,12 +190,16 @@
     <xi:include href="gcc-16.xml"/>
     <xi:include href="gcc-16-base.xml"/>
     <xi:include href="gcc-16-plugin-dev.xml"/>
+    <xi:include href="gfortran-16.xml"/>
     <xi:include href="libatomic1.xml"/>
     <xi:include href="libcc1-0.xml"/>
     <xi:include href="libgcc.xml"/>
     <xi:include href="libgcc-dev.xml"/>
+    <xi:include href="libgfortran5.xml"/>
+    <xi:include href="libgfortran-16-dev.xml"/>
     <xi:include href="libgomp1.xml"/>
     <xi:include href="libitm1.xml"/>
+    <xi:include href="libquadmath0.xml"/>
     <xi:include href="libstdc++-16-dev.xml"/>
     <xi:include href="libstdc++6.xml"/>
 

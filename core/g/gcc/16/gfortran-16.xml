@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="gfortran-16" section="devel">
+    <description>
+        <summary>GNU Fortran compiler</summary>
+        <p>
+        This is the GNU Fortran compiler, which compiles Fortran on platforms
+        supported by the gcc compiler. It uses the gcc backend to generate
+        optimized code.
+        </p>
+    </description>
+
+    <requires>
+        <package name="gcc-16-base" version="=="
+            cross-tools-prefix="tools-target-"/>
+        <package name="gcc-16" version="=="
+            cross-tools-prefix="tools-target-"/>
+        <package name="libgfortran-16-dev" version="=="
+            cross-tools-prefix="tools-target-"/>
+    </requires>
+
+    <provides>
+        <package name="gfortran" cross-tools-prefix="tools-target-"/>
+    </provides>
+
+    <contents subdir="gfortran-16">
+        <file src="/"/>
+    </contents>
+
+    <maintainer-scripts>
+        <postinst><![CDATA[
+
+BIN="$AELTRA_INSTALL_PREFIX/bin"
+
+# Another version may have been there first. What has no system type in the
+# name is not for the compiler of the tools folder.
+for PROG in gfortran; do
+    if [ ! -e "$BIN/$AELTRA_TARGET_TYPE-$PROG" ]; then
+        ln -sf "$AELTRA_TARGET_TYPE-$PROG-16" "$BIN/$AELTRA_TARGET_TYPE-$PROG"
+    fi
+    if [ -e "$BIN/$PROG-16" ] && [ ! -e "$BIN/$PROG" ]; then
+        ln -sf "$PROG-16" "$BIN/$PROG"
+    fi
+done
+
+        ]]></postinst>
+
+        <postrm><![CDATA[
+
+BIN="$AELTRA_INSTALL_PREFIX/bin"
+
+for PROG in gfortran; do
+    for LINK in "$AELTRA_TARGET_TYPE-$PROG" "$PROG"; do
+        if [ ! -e "$BIN/$LINK" ]; then
+            rm -f "$BIN/$LINK"
+        fi
+    done
+done
+
+        ]]></postrm>
+    </maintainer-scripts>
+</package>

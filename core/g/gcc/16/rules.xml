@@ -75,6 +75,16 @@ case "$AELTRA_TARGET_TYPE" in
         ;;
 esac
 
+# Fortran has REAL(16) from libquadmath where long double is not of quadruple
+# precision, but the compiler has __float128. Elsewhere it is not built.
+case "$AELTRA_TARGET_TYPE" in
+    x86_64-*|powerpc64le-*)
+        ;;
+    *)
+        EXTRA_OPTS="$EXTRA_OPTS --disable-libquadmath"
+        ;;
+esac
+
 ../sources/configure \
     --prefix="$AELTRA_INSTALL_PREFIX" \
     --libexecdir="$AELTRA_INSTALL_PREFIX/lib" \
@@ -86,7 +96,6 @@ esac
     --disable-nls \
     --disable-vtable-verify \
     --disable-bootstrap \
-    --disable-libquadmath \
     --disable-libsanitizer \
     --disable-libssp \
     --enable-shared \
@@ -94,7 +103,7 @@ esac
     --enable-linker-build-id \
     --enable-threads=posix \
     --enable-tls \
-    --enable-languages=c,c++ \
+    --enable-languages=c,c++,fortran \
     --host="$AELTRA_HOST_TYPE" \
     --target="$AELTRA_TARGET_TYPE" \
     `bh_gcc_config_for_machine $AELTRA_TARGET_TYPE` \
@@ -124,8 +133,9 @@ make -j"$AELTRA_PARALLEL_JOBS"
 
 GCC_VERSION="`cat $AELTRA_SOURCE_DIR/gcc/BASE-VER`"
 
-for ENTRY in all cpp-16 fixincludes g++-16 gcc-16 gcc-16-base libatomic1 libcc1-0 \
-        libgcc libgcc-dev libgomp1 libitm1 libstdc++6 libstdc++-16-dev \
+for ENTRY in all cpp-16 fixincludes g++-16 gcc-16 gcc-16-base gfortran-16 \
+        libatomic1 libcc1-0 libgcc libgcc-dev libgfortran5 libgfortran-16-dev \
+        libgomp1 libitm1 libquadmath0 libstdc++6 libstdc++-16-dev \
         gcc-16-plugin-dev; do
     install -d -m 0755 "$AELTRA_INSTALL_DIR/$ENTRY"
 done
@@ -176,7 +186,8 @@ GCC_MAJOR="${GCC_VERSION%%.*}"
 mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/bin" "$FULL_INSTALL/bin.orig"
 install -d -m 0755 "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/bin"
 
-for PROG in cpp g++ gcc gcc-ar gcc-nm gcc-ranlib gcov gcov-dump gcov-tool lto-dump; do
+for PROG in cpp g++ gcc gcc-ar gcc-nm gcc-ranlib gcov gcov-dump gcov-tool \
+        gfortran lto-dump; do
     if [ -e "$FULL_INSTALL/bin.orig/${AELTRA_TARGET_TYPE}-${PROG}" ]; then
         BASENAME="${AELTRA_TARGET_TYPE}-${PROG}"
     else
@@ -263,6 +274,22 @@ mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSIO
     "$PKG_PATH/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION"
 
 # -------------------------------------------------------------------------
+PKG_PATH="$AELTRA_INSTALL_DIR/gfortran-16"
+# -------------------------------------------------------------------------
+
+install -d -m 0755 "$PKG_PATH/$AELTRA_INSTALL_PREFIX/bin"
+install -d -m 0755 "$PKG_PATH/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION"
+
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/bin/"*"gfortran-$GCC_MAJOR" \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/bin"
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION/f951" \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION"
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION/finclude" \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION"
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib/libgfortran.spec" \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION"
+
+# -------------------------------------------------------------------------
 PKG_PATH="$AELTRA_INSTALL_DIR/gcc-16"
 # -------------------------------------------------------------------------
 
@@ -322,6 +349,29 @@ mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib/"libgcc*.so.* \
     "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib" || true
 
 # -------------------------------------------------------------------------
+PKG_PATH="$AELTRA_INSTALL_DIR/libgfortran5"
+# -------------------------------------------------------------------------
+
+install -d -m 0755 "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib"
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib/"libgfortran*.so.* \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib" || true
+
+# -------------------------------------------------------------------------
+PKG_PATH="$AELTRA_INSTALL_DIR/libgfortran-16-dev"
+# -------------------------------------------------------------------------
+
+install -d -m 0755 "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib"
+install -d -m 0755 "$PKG_PATH/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION/include"
+
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib/libgfortran.a" \
+    "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib/libgfortran.so" \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib"
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION/"libcaf_*.a \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION"
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION/include/ISO_Fortran_binding.h" \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/lib/gcc/$AELTRA_TARGET_TYPE/$GCC_VERSION/include"
+
+# -------------------------------------------------------------------------
 PKG_PATH="$AELTRA_INSTALL_DIR/libgomp1"
 # -------------------------------------------------------------------------
 
@@ -335,6 +385,16 @@ PKG_PATH="$AELTRA_INSTALL_DIR/libitm1"
 
 install -d -m 0755 "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib"
 mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib/"libitm*.so.* \
+    "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib" || true
+
+# -------------------------------------------------------------------------
+PKG_PATH="$AELTRA_INSTALL_DIR/libquadmath0"
+# -------------------------------------------------------------------------
+
+# Not on every architecture, see above. The static library, the link and the
+# header go to libgcc-dev.
+install -d -m 0755 "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib"
+mv "$FULL_INSTALL/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib/"libquadmath*.so.* \
     "$PKG_PATH/$AELTRA_INSTALL_PREFIX/$PATH_OFFSET/lib" || true
 
 # -------------------------------------------------------------------------
@@ -405,7 +465,7 @@ fi
 # the packages of the target.
 if [ "$AELTRA_BUILD_FOR" = "cross-tools" ]; then
     for ENTRY in fixincludes gcc-16-plugin-dev libatomic1 libcc1-0 libgcc \
-            libgomp1 libitm1 libstdc++6; do
+            libgfortran5 libgomp1 libitm1 libquadmath0 libstdc++6; do
         rm -r "$AELTRA_INSTALL_DIR/$ENTRY"
     done
 fi

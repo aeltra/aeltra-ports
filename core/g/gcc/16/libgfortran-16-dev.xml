@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libgfortran-16-dev" section="libdevel">
+    <description>
+        <summary>Runtime library for GNU Fortran applications (development files)</summary>
+        <p>
+        This package contains the headers and static library files needed to
+        build GNU Fortran applications.
+        </p>
+    </description>
+
+    <requires>
+        <package name="gcc-16-base" version="=="
+            cross-tools-prefix="tools-target-"/>
+        <package name="libgcc-dev" version="=="
+            cross-tools-prefix="tools-target-"/>
+    </requires>
+
+    <contents subdir="libgfortran-16-dev">
+        <file src="/"/>
+    </contents>
+</package>
