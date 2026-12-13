@@ -62,6 +62,7 @@
             <package name="xz-utils"/>
             <package name="zlib1g-dev"/>
             <package name="libzstd-dev"/>
+            <package name="libjansson-dev"/>
             <package name="pkg-config"/>
         </requires>
 

@@ -6,6 +6,7 @@
         <changeset>
             <li>Import new version from Debian Forky</li>
             <li>Require libzstd-dev and pkg-config, zstd is used</li>
+            <li>Build with jansson, as Debian does</li>
             <li>Configure with the defaults of Debian: GNU hash style,
             deterministic archives, no executable stack by default, and
             version 2.2 of the instruction set for the riscv64

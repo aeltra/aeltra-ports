@@ -29,8 +29,8 @@ case "$AELTRA_TARGET_TYPE" in
 esac
 
 # The defaults are the ones of Debian (BINUTILS_BASECONF in its rules.defs),
-# without jansson, which is not packaged, and without the option for gold,
-# which the sources no longer have.
+# without the option for gold, which the sources no longer have. ld checks
+# the JSON of --package-metadata with jansson.
 cd "$AELTRA_BUILD_DIR"
 "$AELTRA_SOURCE_DIR/configure"  \
     --prefix="$AELTRA_INSTALL_PREFIX" \
@@ -45,6 +45,7 @@ cd "$AELTRA_BUILD_DIR"
     --enable-threads \
     --enable-default-hash-style=gnu \
     --enable-deterministic-archives \
+    --enable-jansson \
     --disable-compressed-debug-sections \
     --enable-new-dtags \
     --disable-x86-used-note \
