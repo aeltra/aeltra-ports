@@ -32,7 +32,7 @@
         <package name="linux-system-headers"/>
     </requires>
 
-    <contents>
+    <contents subdir="musl-libc">
         <file src="${prefix}/include"/>
         <file src="${prefix}/lib/*.{a,o}"/>
     </contents>

@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.2.6" revision="3"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-13 11:42:58+03:00">
+        <changeset>
+            <li>Add musl-libc-bbox, the library with the exec redirect for
+            build-box targets, built from a copy of the sources of its
+            own.</li>
+        </changeset>
+    </release>
     <release version="1.2.6" revision="2"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-11-26 17:54:33+03:00">

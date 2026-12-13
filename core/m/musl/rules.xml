@@ -4,27 +4,39 @@
     <prepare>
     <![CDATA[
 
-cd "$AELTRA_BUILD_DIR"
+cd "$AELTRA_SOURCE_DIR"
 
 PF="$AELTRA_INSTALL_PREFIX"
 sed -i "s@/lib:/usr/local/lib:/usr/lib@$PF/lib:$PF/local/lib@g" ldso/dynlink.c
 
+# Programs called from /usr/bin run from /tools/bin when there is a native
+# build of the same program (see the patch). The tools libc always has the
+# redirect. For the target, the library is built with it for
+# musl-libc-bbox and without it for musl-libc and musl-libc-dev.
 if [ "$AELTRA_INSTALL_PREFIX" = "/tools" ]; then
 
     # to avoid collision with the target musl linker config
     sed -i 's@/etc/ld-musl-@/etc/ld-musl-tools-@g' ldso/dynlink.c
 
-    # Programs called from /usr/bin run from /tools/bin when there is a
-    # native build of the same program (see the patch).
-    patch -p1 < "$AELTRA_WORK_DIR/patches/exec-redirect.patch"
-
+    VARIANTS="with-redirect-patch"
+else
+    VARIANTS="without-redirect-patch with-redirect-patch"
 fi
 
-./configure \
-    --prefix="$AELTRA_INSTALL_PREFIX" \
-    --syslibdir="$AELTRA_INSTALL_PREFIX/lib" \
-    --target="$AELTRA_HOST_TYPE" \
-    --enable-debug
+for VARIANT in $VARIANTS; do
+    cp -a "$AELTRA_SOURCE_DIR" "$AELTRA_BUILD_DIR/$VARIANT"
+    cd "$AELTRA_BUILD_DIR/$VARIANT"
+
+    if [ "$VARIANT" = "with-redirect-patch" ]; then
+        patch -p1 < "$AELTRA_WORK_DIR/patches/exec-redirect.patch"
+    fi
+
+    ./configure \
+        --prefix="$AELTRA_INSTALL_PREFIX" \
+        --syslibdir="$AELTRA_INSTALL_PREFIX/lib" \
+        --target="$AELTRA_HOST_TYPE" \
+        --enable-debug
+done
 
     ]]>
     </prepare>
@@ -32,8 +44,11 @@ fi
     <build>
     <![CDATA[
 
-cd "$AELTRA_BUILD_DIR"
-make -j"$AELTRA_PARALLEL_JOBS"
+for VARIANT in without-redirect-patch with-redirect-patch; do
+    [ -d "$AELTRA_BUILD_DIR/$VARIANT" ] || continue
+
+    make -j"$AELTRA_PARALLEL_JOBS" -C "$AELTRA_BUILD_DIR/$VARIANT"
+done
 
     ]]>
     </build>
@@ -41,34 +56,56 @@ make -j"$AELTRA_PARALLEL_JOBS"
     <install>
     <![CDATA[
 
-cd "$AELTRA_BUILD_DIR"
-make DESTDIR="$AELTRA_INSTALL_DIR" install
+# musl-libc and musl-libc-dev take their files from install/musl-libc,
+# musl-libc-bbox from install/musl-libc-bbox.
+if [ "$AELTRA_INSTALL_PREFIX" = "/tools" ]; then
+    make -C "$AELTRA_BUILD_DIR/with-redirect-patch" \
+        DESTDIR="$AELTRA_INSTALL_DIR/musl-libc" install
+else
+    make -C "$AELTRA_BUILD_DIR/without-redirect-patch" \
+        DESTDIR="$AELTRA_INSTALL_DIR/musl-libc" install
+    make -C "$AELTRA_BUILD_DIR/with-redirect-patch" \
+        DESTDIR="$AELTRA_INSTALL_DIR/musl-libc-bbox" install
 
-install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share"
-install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc"
+    # Only musl-libc has a variant, musl-libc-dev comes from the build
+    # without the redirect.
+    DEST="$AELTRA_INSTALL_DIR/musl-libc-bbox/$AELTRA_INSTALL_PREFIX"
+    rm -r "$DEST/include"
+    rm "$DEST"/lib/*.a "$DEST"/lib/*.o
+fi
 
-echo "musl" > "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc/libc.name"
+for ROOT in "$AELTRA_INSTALL_DIR/musl-libc" \
+        "$AELTRA_INSTALL_DIR/musl-libc-bbox"; do
+    [ -d "$ROOT" ] || continue
 
-# The dynamic linker lists the libraries of a program itself.
+    DEST="$ROOT/$AELTRA_INSTALL_PREFIX"
 
-LDSO="`basename "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX"/lib/ld-musl-*.so.1`"
+    install -d -m 0755 "$DEST/share"
+    install -d -m 0755 "$DEST/share/misc"
 
-install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/bin"
-cat > "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/bin/ldd" << EOF
+    echo "musl" > "$DEST/share/misc/libc.name"
+
+    # The dynamic linker lists the libraries of a program itself.
+
+    LDSO="`basename "$DEST"/lib/ld-musl-*.so.1`"
+
+    install -d -m 0755 "$DEST/bin"
+    cat > "$DEST/bin/ldd" << EOF
 #!/bin/sh
 exec $AELTRA_INSTALL_PREFIX/lib/$LDSO --list "\$@"
 EOF
-chmod 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/bin/ldd"
+    chmod 0755 "$DEST/bin/ldd"
 
-# musl keeps no cache of shared libraries. This is for build systems and
-# maintainer scripts that call ldconfig regardless.
+    # musl keeps no cache of shared libraries. This is for build systems
+    # and maintainer scripts that call ldconfig regardless.
 
-install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/sbin"
-cat > "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/sbin/ldconfig" << EOF
+    install -d -m 0755 "$DEST/sbin"
+    cat > "$DEST/sbin/ldconfig" << EOF
 #!/bin/sh
 exit 0
 EOF
-chmod 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/sbin/ldconfig"
+    chmod 0755 "$DEST/sbin/ldconfig"
+done
 
     ]]>
     </install>

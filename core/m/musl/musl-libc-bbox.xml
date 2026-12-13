@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="musl-libc-bbox" section="libs" if="target-build">
+    <description>
+        <summary>A small, standards-conformling libc for Linux (runtime)</summary>
+        <p>
+            musl provides consistent quality and implementation behavior
+        from tiny embedded systems to full-fledged servers. Minimal
+        machine-specific code means less chance of breakage on minority
+        architectures and better success with “write once run everywhere”
+        C development.
+        </p>
+        <p>
+            musl's efficiency is unparalleled in Linux libc implementations.
+        Designed from the ground up for static linking, musl carefully avoids
+        pulling in large amounts of code or data that the application will
+        not use. Dynamic linking is also efficient; by integrating the entire
+        standard library implementation, including threads, math, and even the
+        dynamic linker itself into a single shared object, most of the startup
+        time and memory overhead of dynamic linking have been eliminated.
+        </p>
+        <p>
+            This package contains the runtime library and dynamic linker,
+        built with the exec redirect for build-box targets: a program run by
+        its path below /usr, for which the tools folder has a native build,
+        runs from there. aept installs it in place of musl-libc in a
+        build-box target.
+        </p>
+    </description>
+
+    <provides>
+        <package name="musl-libc" version="=="/>
+        <package name="libc"/>
+    </provides>
+
+    <conflicts>
+        <package name="musl-libc"/>
+    </conflicts>
+
+    <replaces>
+        <package name="musl-libc"/>
+    </replaces>
+
+    <requires>
+        <package name="base-files"/>
+    </requires>
+
+    <contents subdir="musl-libc-bbox">
+        <!-- libc.so is also the dynamic loader (ld-musl-*.so.1 is a link
+             to it) and the kernel only runs it when it is executable.
+             aeltra-pack gives other shared libraries mode 0644. -->
+        <file src="${prefix}/lib/libc.so" mode="0755"/>
+        <file src="${prefix}/lib/*.so*"/>
+        <file src="${prefix}/share/misc/libc.name"/>
+        <file src="${prefix}/bin/ldd"/>
+        <file src="${prefix}/sbin/ldconfig"/>
+    </contents>
+</package>

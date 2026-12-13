@@ -31,7 +31,7 @@
         <package name="base-files"/>
     </requires>
 
-    <contents>
+    <contents subdir="musl-libc">
         <!-- libc.so is also the dynamic loader (ld-musl-*.so.1 is a link
              to it) and the kernel only runs it when it is executable.
              aeltra-pack gives other shared libraries mode 0644. -->
