@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="pax-utils" section="misc">
+    <description>
+        <summary>Security-focused ELF files checking tool</summary>
+        <p>
+        This is a small set of various PaX aware and related utilities for ELF
+        binaries. It can check ELF binary files and running processes for
+        issues that might be relevant when using ELF binaries along with PaX,
+        such as non-PIC code or executable stack and heap.
+        </p>
+        <p>
+        This package installs: dumpelf, lddtree, pspax, scanelf, scanmacho
+        and symtree.
+        </p>
+    </description>
+    <requires>
+        <!-- lddtree and symtree are bash scripts -->
+        <package name="bash"/>
+    </requires>
+    <contents>
+        <file src="${prefix}/bin/dumpelf"/>
+        <file src="${prefix}/bin/lddtree"/>
+        <file src="${prefix}/bin/pspax"/>
+        <file src="${prefix}/bin/scanelf"/>
+        <file src="${prefix}/bin/scanmacho"/>
+        <file src="${prefix}/bin/symtree"/>
+    </contents>
+</package>

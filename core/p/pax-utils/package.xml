@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="pax-utils" repo="core" architecture-independent="false" if="tools-build or target-build">
+        <description>
+            <summary>Security-focused ELF files checking tool</summary>
+            <p>
+            This is a small set of various PaX aware and related utilities for ELF
+            binaries. It can check ELF binary files and running processes for
+            issues that might be relevant when using ELF binaries along with PaX,
+            such as non-PIC code or executable stack and heap.
+            </p>
+            <p>
+            This package installs: dumpelf, lddtree, pspax, scanelf, scanmacho
+            and symtree.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="pax-utils-1.3.11.tar.gz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/p/pax-utils/pax-utils_1.3.11.orig.tar.gz"
+                sha256sum="aa01db76341e64c9c6895d83f6b5f835a3cc9efdf1c21c72b8e45f1b0add32c7"
+            />
+        </sources>
+
+        <requires>
+            <package name="meson"/>
+            <package name="pkgconf"/>
+            <package name="libcap-dev"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="pax-utils.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

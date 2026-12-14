@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelog>
+    <release version="1.3.11" revision="1aeltra1" upstream-version="1.3.11-1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-14 00:55:44+03:00">
+        <changeset>
+            <li>New package, the version of Debian Forky, with the shell version
+            of lddtree</li>
+        </changeset>
+    </release>
+</changelog>

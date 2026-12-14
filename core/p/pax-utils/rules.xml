@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rules>
+    <prepare>
+    <![CDATA[
+
+# The options of Debian's rules, but the shell version of lddtree, which
+# needs nothing but scanelf, and without the manual pages and the tests.
+# The seccomp filters list the system calls of the programs on glibc, they
+# are off on musl, as in Alpine.
+case "$AELTRA_LIBC_NAME" in
+    musl)
+        USE_SECCOMP=false
+        ;;
+    *)
+        USE_SECCOMP=true
+        ;;
+esac
+
+cd "$AELTRA_BUILD_DIR"
+CC="${AELTRA_HOST_TYPE}-gcc" PKG_CONFIG="${AELTRA_HOST_TYPE}-pkg-config" \
+meson setup \
+    --prefix="$AELTRA_INSTALL_PREFIX" \
+    --libdir="$AELTRA_INSTALL_PREFIX/lib" \
+    --buildtype=plain \
+    -Dlddtree_implementation=sh \
+    -Duse_libcap=enabled \
+    -Duse_seccomp="$USE_SECCOMP" \
+    -Dbuild_manpages=disabled \
+    -Dtests=false \
+    . "$AELTRA_SOURCE_DIR"
+
+    ]]>
+    </prepare>
+
+    <build>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+ninja -j"$AELTRA_PARALLEL_JOBS"
+
+    ]]>
+    </build>
+
+    <install>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+DESTDIR="$AELTRA_INSTALL_DIR" meson install --no-rebuild
+
+    ]]>
+    </install>
+</rules>
