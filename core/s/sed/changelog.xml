@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelog>
+    <release version="4.9" revision="3aeltra1" upstream-version="4.9-3"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-14 01:04:28+03:00">
+        <changeset>
+            <li>New package, the version of Debian Forky</li>
+        </changeset>
+    </release>
+</changelog>

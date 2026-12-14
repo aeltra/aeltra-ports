@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="sed" section="utils">
+    <description>
+        <summary>GNU stream editor for filtering/transforming text</summary>
+        <p>
+        sed reads the specified files or the standard input if no
+        files are specified, makes editing changes according to a
+        list of commands, and writes the results to the standard
+        output.
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/bin/sed"/>
+    </contents>
+</package>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="sed" repo="core" architecture-independent="false" if="tools-build or target-build">
+        <description>
+            <summary>GNU stream editor for filtering/transforming text</summary>
+            <p>
+            sed reads the specified files or the standard input if no
+            files are specified, makes editing changes according to a
+            list of commands, and writes the results to the standard
+            output.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="sed-4.9.tar.xz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/s/sed/sed_4.9.orig.tar.xz"
+                sha256sum="6e226b732e1cd739464ad6862bd1a1aba42d7982922da7a53519631d24975181"
+            />
+            <file
+                subdir="patches"
+                src="debian-patches-3.tar.gz"
+                upstream-src=""
+                sha256sum="b82909c338fd40842522696e7ed1db139f329416007404c4861fe07e9d73d117"
+            />
+        </sources>
+
+        <patches>
+            <patchset subdir="sources">
+                <!-- Debian -->
+                <file src="patches/debian-changes"/>
+            </patchset>
+        </patches>
+
+        <requires>
+            <package name="libselinux1-dev"/>
+            <package name="libacl1-dev"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="sed.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

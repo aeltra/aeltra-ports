@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rules>
+    <prepare>
+    <![CDATA[
+
+# The options of Debian's rules, but the regex code of gnulib on musl, as
+# for grep. MAKEINFO=true as in Debian's nodoc profile.
+if [ "$AELTRA_LIBC_NAME" = "musl" ]; then
+    USE_INCLUDED_REGEX="--with-included-regex"
+else
+    USE_INCLUDED_REGEX="--without-included-regex"
+fi
+
+cd "$AELTRA_BUILD_DIR"
+"$AELTRA_SOURCE_DIR/configure" \
+    --prefix="$AELTRA_INSTALL_PREFIX" \
+    --build="$AELTRA_HOST_TYPE" \
+    --host="$AELTRA_HOST_TYPE" \
+    --with-packager="Aeltra OS" \
+    --disable-silent-rules \
+    --disable-nls \
+    $USE_INCLUDED_REGEX
+
+    ]]>
+    </prepare>
+
+    <build>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make -j"$AELTRA_PARALLEL_JOBS" MAKEINFO=true
+
+    ]]>
+    </build>
+
+    <install>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make DESTDIR="$AELTRA_INSTALL_DIR" MAKEINFO=true install
+
+    ]]>
+    </install>
+</rules>
