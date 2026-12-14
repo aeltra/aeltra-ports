@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <source name="fortify-headers" repo="core" architecture-independent="false" if="(tools-build or target-build) and musl">
+        <description>
+            <summary>standalone implementation of _FORTIFY_SOURCE</summary>
+            <p>
+            Headers that check the sizes of buffers given to the functions of the
+            C library when a program is built with _FORTIFY_SOURCE, for musl,
+            which does not do it itself, as in Alpine.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="fortify-headers-3.0.2.tar.gz"
+                upstream-src="https://github.com/jvoisin/fortify-headers/archive/refs/tags/3.0.2.tar.gz"
+                sha256sum="a4aab14c56eb00239cbd61ac65b3e778cf29ec82f06116ba343a50552882f587"/>
+        </sources>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="fortify-headers.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

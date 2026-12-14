@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="fortify-headers" section="libdevel">
+    <description>
+        <summary>standalone implementation of _FORTIFY_SOURCE</summary>
+        <p>
+        Headers that check the sizes of buffers given to the functions of the
+        C library when a program is built with _FORTIFY_SOURCE. GCC looks for
+        them in ${prefix}/include/fortify before the headers of musl, which
+        they include.
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/include/fortify"/>
+    </contents>
+</package>

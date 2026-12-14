@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelog>
+    <release version="3.0.2" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-14 00:58:21+03:00">
+        <changeset>
+            <li>New package, the version of Alpine</li>
+        </changeset>
+    </release>
+</changelog>
