@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="librhash-dev" section="libdevel">
+    <description>
+        <summary>header files and a static library for librhash</summary>
+        <p>
+        LibRHash is a professional, portable, thread-safe C library for computing
+        magnet links and a wide variety of hash sums, such as CRC32, MD4, MD5, SHA1,
+        SHA256, SHA512, AICH, ED2K, Tiger, DC++ TTH, BitTorrent BTIH,
+        GOST R 34.11-94, RIPEMD-160, HAS-160, EDON-R, Whirlpool and Snefru.
+        </p>
+        <p>
+        This package contains LibRHash static library and header files.
+        </p>
+    </description>
+    <requires>
+        <package name="librhash1" version="=="/>
+    </requires>
+    <contents>
+        <file src="${prefix}/include"/>
+        <file src="${prefix}/lib/librhash.a"/>
+        <file src="${prefix}/lib/librhash.so"/>
+        <file src="${prefix}/lib/pkgconfig"/>
+    </contents>
+</package>

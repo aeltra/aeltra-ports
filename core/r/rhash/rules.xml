@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rules>
+    <prepare>
+    <![CDATA[
+
+# Debian's options, without gettext. The library loads OpenSSL when it
+# finds it and then takes its hash functions.
+cd "$AELTRA_BUILD_DIR"
+./configure \
+    --prefix="$AELTRA_INSTALL_PREFIX" \
+    --sysconfdir=/etc \
+    --libdir="$AELTRA_INSTALL_PREFIX/lib" \
+    --cc="${AELTRA_HOST_TYPE}-gcc" \
+    --ar="${AELTRA_HOST_TYPE}-ar" \
+    --with-install="install -p -m 755" \
+    --enable-lib-static \
+    --disable-gettext \
+    --enable-openssl-runtime \
+    --extra-cflags="$CPPFLAGS $CFLAGS -D_FILE_OFFSET_BITS=64" \
+    --extra-ldflags="$LDFLAGS" \
+    --disable-shani
+
+    ]]>
+    </prepare>
+
+    <build>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make -j"$AELTRA_PARALLEL_JOBS"
+
+    ]]>
+    </build>
+
+    <install>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make DESTDIR="$AELTRA_INSTALL_DIR" \
+    install-binary \
+    install-data \
+    install-symlinks \
+    install-lib-static \
+    install-lib-shared \
+    install-lib-so-link \
+    install-pkg-config
+
+    ]]>
+    </install>
+</rules>

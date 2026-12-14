@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <source name="rhash" repo="core" architecture-independent="false" if="target-build">
+        <description>
+            <summary>utility for computing hash sums and magnet links</summary>
+            <p>
+            RHash is a console utility for calculation and verification of magnet links
+            and a wide range of hash sums like CRC32, MD4, MD5, SHA1, SHA256, SHA512,
+            AICH, ED2K, Tiger, DC++ TTH, BitTorrent BTIH, GOST R 34.11-94, RIPEMD-160,
+            HAS-160, EDON-R, Whirlpool and Snefru.
+            Hash sums are used to ensure and verify integrity of large volumes of data
+            for a long-term storing or transferring.
+            </p>
+            <p>
+            Features:
+            * Output in a predefined (SFV, BSD-like) or a user-defined format.
+            * Can calculate Magnet links.
+            * Ability to process directories recursively.
+            * Updating hash files (adding hash sums of files missing in the hash file).
+            * Portability: the program works the same on Linux, *BSD or Windows.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="rhash-1.4.6.tar.gz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/r/rhash/rhash_1.4.6.orig.tar.gz"
+                sha256sum="a72b92ef5b7941d96c7a2d66e6e3b618bfd8c452e20b0fdaaa6988defca7e9bf"
+            />
+        </sources>
+
+        <requires>
+            <package name="libssl-dev"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="rhash.xml"/>
+    <xi:include href="librhash1.xml"/>
+    <xi:include href="librhash-dev.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

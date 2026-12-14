@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="librhash1" section="libs">
+    <description>
+        <summary>shared library for hash functions computing</summary>
+        <p>
+        LibRHash is a professional, portable, thread-safe C library for computing
+        magnet links and a wide variety of hash sums, such as CRC32, MD4, MD5, SHA1,
+        SHA256, SHA512, AICH, ED2K, Tiger, DC++ TTH, BitTorrent BTIH,
+        GOST R 34.11-94, RIPEMD-160, HAS-160, EDON-R, Whirlpool and Snefru.
+        Hash sums are used to ensure and verify integrity of large volumes of data
+        for a long-term storing or transferring.
+        </p>
+        <p>
+        Features:
+        * Small and easy to learn interface.
+        * Hi-level and Low-level API.
+        * Allows calculating of several hash functions simultaneously.
+        * Portability: the library works on Linux, *BSD and Windows.
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/lib/librhash.so.*"/>
+    </contents>
+</package>
