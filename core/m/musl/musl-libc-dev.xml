@@ -30,6 +30,9 @@
     <requires>
         <package name="musl-libc" version="=="/>
         <package name="linux-system-headers"/>
+        <!-- GCC looks for these first, they check buffer sizes with
+             _FORTIFY_SOURCE -->
+        <package name="fortify-headers"/>
     </requires>
 
     <contents subdir="musl-libc">

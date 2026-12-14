@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.2.6" revision="4"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-14 00:59:52+03:00">
+        <changeset>
+            <li>musl-libc-dev requires fortify-headers</li>
+            <li>The ldconfig of Alpine in place of the stand-in, it links
+            sonames with scanelf</li>
+        </changeset>
+    </release>
     <release version="1.2.6" revision="3"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-13 11:42:58+03:00">

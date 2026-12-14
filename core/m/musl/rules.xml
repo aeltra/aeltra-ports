@@ -96,13 +96,32 @@ exec $AELTRA_INSTALL_PREFIX/lib/$LDSO --list "\$@"
 EOF
     chmod 0755 "$DEST/bin/ldd"
 
-    # musl keeps no cache of shared libraries. This is for build systems
-    # and maintainer scripts that call ldconfig regardless.
+    # musl keeps no cache of shared libraries. The ldconfig of Alpine only
+    # links the sonames of the libraries in the folders it is given (other
+    # than the system ones) to their files, with scanelf from pax-utils. It
+    # accepts the options of ldconfig, for build systems and maintainer
+    # scripts that call it regardless.
 
     install -d -m 0755 "$DEST/sbin"
-    cat > "$DEST/sbin/ldconfig" << EOF
+    cat > "$DEST/sbin/ldconfig" << 'EOF'
 #!/bin/sh
-exit 0
+scan_dirs() {
+	scanelf -qS "$@" | while read SONAME FILE; do
+		TARGET="${FILE##*/}"
+		LINK="${FILE%/*}/$SONAME"
+		case "$FILE" in
+		/lib/*|/usr/lib/*|/usr/local/lib/*) ;;
+		*) [ -h "$LINK" -o ! -e "$LINK" ] && ln -sf "$TARGET" "$LINK"
+		esac
+	done
+	return 0
+}
+# eat ldconfig options
+while getopts "nNvXvf:C:r:" opt; do
+	:
+done
+shift $(( $OPTIND - 1 ))
+[ $# -eq 0 ] || scan_dirs "$@"
 EOF
     chmod 0755 "$DEST/sbin/ldconfig"
 done
