@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libjsoncpp-dev" section="libdevel">
+    <description>
+        <summary>library for reading and writing JSON for C++ (devel files)</summary>
+        <p>
+        This package provides all required developer resources like header-files
+        and statically linked version of the library.
+        </p>
+        <p>
+        jsoncpp is an implementation of a JSON reader and writer in C++. JSON
+        (JavaScript Object Notation) is a lightweight data-interchange format
+        that it is easy to parse and readable for human. It is useful for
+        building config files, network communications protocols, etc.
+        </p>
+        <p>
+        This library provides following features:
+        </p>
+        <p>
+        * High-level data structures for collecting data from JSON.
+        * Easy-to-use reader and writer.
+        </p>
+    </description>
+    <requires>
+        <package name="libjsoncpp26" version="=="/>
+    </requires>
+    <contents>
+        <file src="${prefix}/include/jsoncpp"/>
+        <file src="${prefix}/lib/cmake/jsoncpp"/>
+        <file src="${prefix}/lib/libjsoncpp.a"/>
+        <file src="${prefix}/lib/libjsoncpp.so"/>
+        <file src="${prefix}/lib/pkgconfig"/>
+    </contents>
+</package>

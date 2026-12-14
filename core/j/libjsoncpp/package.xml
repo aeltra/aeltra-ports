@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="libjsoncpp" repo="core" architecture-independent="false" if="target-build">
+        <description>
+            <summary>library for reading and writing JSON for C++</summary>
+            <p>
+            jsoncpp is an implementation of a JSON reader and writer in C++. JSON
+            (JavaScript Object Notation) is a lightweight data-interchange format
+            that it is easy to parse and redable for human. It is useful for
+            building config files, network communications protocols, etc.
+            </p>
+            <p>
+            This library provides following features:
+            </p>
+            <p>
+            * High-level data structures for collecting data from JSON.
+            * Easy-to-use reader and writer.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="libjsoncpp-1.9.8.tar.gz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/libj/libjsoncpp/libjsoncpp_1.9.8.orig.tar.gz"
+                sha256sum="b7226fba8351038b2ba8c21765fbfb641470cf7c78effc10ff2b76e83c777419"
+            />
+            <file
+                subdir="patches"
+                src="debian-patches-2.tar.gz"
+                upstream-src=""
+                sha256sum="efa994c4f821aee12d957561a523aace91e6cd8b3270f2043645ad50d2a6fcbd"
+            />
+        </sources>
+
+        <patches>
+            <patchset subdir="sources">
+                <file src="patches/0001-Prefer-shared-library-for-namespaced-target.patch"/>
+                <file src="patches/0002-Revert-unnecessary-SOVERSION-bump.patch"/>
+            </patchset>
+        </patches>
+
+        <requires>
+            <package name="cmake"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="libjsoncpp26.xml"/>
+    <xi:include href="libjsoncpp-dev.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>
