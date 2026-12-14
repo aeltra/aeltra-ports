@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="4.4.5" revision="1aeltra1" upstream-version="4.4.5-1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-14 01:15:11+03:00">
+        <changeset>
+            <li>Update to version 4.4.5-1 from Debian forky.</li>
+            <li>Build against the libraries of the system (curl, libarchive,
+                libuv, rhash, jsoncpp, cppdap, expat, zlib), as Debian does.
+                tools-cmake keeps the libraries that come with CMake.</li>
+        </changeset>
+    </release>
     <release version="4.3.4" revision="1aeltra1" upstream-version="4.3.4-1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-11-21 01:51:38+03:00">

@@ -28,10 +28,18 @@
         <xi:include href="copyright.xml"/>
 
         <sources>
-            <file src="cmake-4.3.4.tar.gz" subdir="sources"
-                sha256sum="fdeff897b9eb49d764539f2b1edc6eb7e1440df325678a97c1978499e931adda"/>
-            <file src="debian-patches-1.tar.gz" subdir="patches"
-                sha256sum="d203a6f1aad59cba822b8fa9e8ba6afe00ac8043c19f473a9138524fcc8ad5e2"/>
+            <file
+                subdir="sources"
+                src="cmake-4.4.5.tar.gz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/c/cmake/cmake_4.4.5.orig.tar.gz"
+                sha256sum="a0c54c88abb8078dd8eccadb717fc6bb194bf18e7d44c86309910288886e04e2"
+            />
+            <file
+                subdir="patches"
+                src="debian-patches-1.tar.gz"
+                upstream-src=""
+                sha256sum="eb282bcf79987de03d14fc965458a9dd3433d61c609995b3159491d2dbbacfd7"
+            />
         </sources>
 
         <patches>
@@ -41,10 +49,20 @@
         </patches>
 
         <requires>
-            <package name="libidn2-dev"/>
             <package name="cmake"/>
             <package name="libncurses-dev"/>
-            <package name="libssl-dev"/>
+            <!-- for the curl that comes with CMake, in tools-cmake -->
+            <package name="libidn2-dev" if="tools-build"/>
+            <package name="libssl-dev" if="tools-build"/>
+            <!-- the libraries of the system, for the target -->
+            <package name="libarchive-dev" if="target-build"/>
+            <package name="libcppdap-dev" if="target-build"/>
+            <package name="libcurl4-openssl-dev" if="target-build"/>
+            <package name="libexpat1-dev" if="target-build"/>
+            <package name="libjsoncpp-dev" if="target-build"/>
+            <package name="librhash-dev" if="target-build"/>
+            <package name="libuv1-dev" if="target-build"/>
+            <package name="zlib1g-dev" if="target-build"/>
         </requires>
 
         <xi:include href="rules.xml"/>
