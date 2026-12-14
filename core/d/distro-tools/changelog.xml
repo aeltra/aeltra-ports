@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.20.11" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-14 14:52:25+03:00">
+        <changeset>
+          <li>New upstream release</li>
+          <li>aeltra-pack passes CPPFLAGS to CMake</li>
+          <li>build-essential has tools-findutils and tools-sed</li>
+          <li>build-essential has bash, diffutils, findutils, gawk, grep and
+          sed for the target, gawk takes the link awk</li>
+          <li>Needs setuptools 77 for the SPDX license strings</li>
+        </changeset>
+    </release>
     <release version="1.20.9" revision="1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-14 10:40:14+03:00">
