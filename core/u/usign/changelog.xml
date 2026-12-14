@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="20261214.1" revision="1" maintainer="Tobias Koch"
+        email="tobias.koch@gmail.com" date="2026-12-15 00:02:17+03:00">
+        <changeset>
+            <li>Update to 20261214.1, the first release of the fork</li>
+            <li>Signatures whose second half is not below the group order
+                are refused</li>
+            <li>Key and signature files are read strictly, and a signature
+                that names another key is refused</li>
+            <li>Errors while reading or writing end with status 1</li>
+            <li>The secret key is written readable by its owner only and
+                is checked before it is used</li>
+            <li>The random bytes of a key come from getentropy()</li>
+            <li>The secret key is cleared from memory</li>
+            <li>Messages of 512 MiB and more are hashed right on 32-bit
+                systems</li>
+            <li>A message to sign may have 1 GiB at most</li>
+        </changeset>
+    </release>
     <release version="20251003.1" revision="1" maintainer="Tobias Koch"
         email="tobias.koch@gmail.com" date="2026-11-24 17:49:14+03:00">
         <changeset>

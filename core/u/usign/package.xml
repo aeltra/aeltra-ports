@@ -18,9 +18,9 @@
         <sources>
             <file
                 subdir="sources"
-                src="usign-20251003.1.tar.gz"
-                upstream-src="https://github.com/aeltra/usign/archive/refs/tags/20251003.1.tar.gz"
-                sha256sum="68252059667d21f976f5a33df7c714eb2fdbf08bb8b5ff9f79f6646fca63d4aa"/>
+                src="usign-20261214.1.tar.gz"
+                upstream-src="https://github.com/aeltra/usign/archive/refs/tags/20261214.1.tar.gz"
+                sha256sum="a313ff1a8cacb34d95d4a13a8a57c4ded48dc6adf00f6d7949d2e17978ae7dd7"/>
         </sources>
 
         <requires>
