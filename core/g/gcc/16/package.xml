@@ -150,6 +150,9 @@
                 <!-- Alpine Linux -->
                 <file src="patches/musl-libstdc++-locale.diff"/>
 
+                <!-- Alpine Linux, in the folder of the recipe -->
+                <file src="patches/musl-fortify-headers.diff"/>
+
                 <!-- Aeltra OS -->
                 <file src="patches/fixincludes-sed.diff"/>
             </patchset>
