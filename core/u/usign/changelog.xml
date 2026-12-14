@@ -6,6 +6,7 @@
             <li>Update to the newest upstream commit (c4c72b1)</li>
             <li>Fingerprints are always padded to 16 characters</li>
             <li>Builds with cmake 4</li>
+            <li>Take the sources from the tag on GitHub</li>
         </changeset>
     </release>
     <release version="20190902.1" revision="1" maintainer="Tobias Koch"

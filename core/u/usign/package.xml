@@ -16,8 +16,11 @@
         <xi:include href="copyright.xml"/>
 
         <sources>
-            <file src="usign-20251003.1.tar.gz" subdir="sources"
-                sha256sum="7dc3b137725c1051f4b8df7f992fd0d8e81b41b7b5446dfb9ceda12aea267a5c"/>
+            <file
+                subdir="sources"
+                src="usign-20251003.1.tar.gz"
+                upstream-src="https://github.com/aeltra/usign/archive/refs/tags/20251003.1.tar.gz"
+                sha256sum="68252059667d21f976f5a33df7c714eb2fdbf08bb8b5ff9f79f6646fca63d4aa"/>
         </sources>
 
         <requires>
