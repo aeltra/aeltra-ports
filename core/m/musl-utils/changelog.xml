@@ -6,6 +6,7 @@
         <changeset>
             <li>Update to the files of Alpine's musl 1.2.6-r6: getent knows the
                 shadow database and prints groups without members correctly.</li>
+            <li>Take the sources from the tag on GitHub</li>
         </changeset>
     </release>
     <release version="1.1.12-r7" revision="1"

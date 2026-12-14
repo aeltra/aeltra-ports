@@ -20,8 +20,11 @@
         <xi:include href="copyright.xml"/>
 
         <sources>
-            <file src="musl-utils-1.2.6-r6.tar.gz" subdir="sources"
-                sha256sum="e78e5b3527972d2ffcdd29bb5ead09682e803658b7be382063eaa0eaa0e884ef"/>
+            <file
+                subdir="sources"
+                src="musl-utils-1.2.6-r6.tar.gz"
+                upstream-src="https://github.com/aeltra/musl-utils/archive/refs/tags/1.2.6-r6.tar.gz"
+                sha256sum="19df745743a7dbf5a4559d38a433391b931f229851cc612db99f908e9bbc906c"/>
         </sources>
 
         <requires>
