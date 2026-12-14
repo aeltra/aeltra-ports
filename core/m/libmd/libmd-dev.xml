@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libmd-dev" section="libdevel">
+    <description>
+        <summary>message digest functions from BSD systems - development files</summary>
+        <p>
+        This package contains the header files and static library needed to
+        compile applications that use libmd.
+        </p>
+        <p>
+        The currently provided hashing algorithms are:
+        </p>
+        <p>
+        * MD2
+        * MD4
+        * MD5
+        * RIPEMD-160
+        * SHA-1
+        * SHA-2 (SHA-224, SHA-256, SHA-384, SHA-512/224, SHA-512/256, SHA-512)
+        * SHA-3 (SHA3-224, SHA3-256, SHA3-384, SHA3-512, SHAKE-128, SHAKE-256)
+        </p>
+    </description>
+    <requires>
+        <package name="libmd0" version="=="/>
+    </requires>
+    <contents>
+        <file src="${prefix}/include/md2.h"/>
+        <file src="${prefix}/include/md4.h"/>
+        <file src="${prefix}/include/md5.h"/>
+        <file src="${prefix}/include/ripemd.h"/>
+        <file src="${prefix}/include/rmd160.h"/>
+        <file src="${prefix}/include/sha.h"/>
+        <file src="${prefix}/include/sha1.h"/>
+        <file src="${prefix}/include/sha2.h"/>
+        <file src="${prefix}/include/sha256.h"/>
+        <file src="${prefix}/include/sha512.h"/>
+        <file src="${prefix}/include/sha3.h"/>
+        <file src="${prefix}/lib/libmd.a"/>
+        <file src="${prefix}/lib/libmd.so"/>
+        <file src="${prefix}/lib/pkgconfig/libmd.pc"/>
+    </contents>
+</package>

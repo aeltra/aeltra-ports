@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libmd0" section="libs">
+    <description>
+        <summary>message digest functions from BSD systems - shared library</summary>
+        <p>
+        The libmd library provides various message digest ("hash") functions,
+        as found on various BSDs on a library with the same name and with a
+        compatible API.
+        </p>
+        <p>
+        For a list of the provided functions, please see the libmd-dev package
+        description.
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/lib/libmd.so.*"/>
+    </contents>
+</package>

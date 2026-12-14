@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="libmd" repo="core" architecture-independent="false" if="tools-build or target-build">
+        <description>
+            <summary>message digest functions from BSD systems</summary>
+            <p>
+            The libmd library provides various message digest ("hash") functions,
+            as found on various BSDs on a library with the same name and with a
+            compatible API.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="libmd-1.3.0.tar.xz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/libm/libmd/libmd_1.3.0.orig.tar.xz"
+                sha256sum="fc0f1eb6b6766470326f2c014693809190e67dba84274a6fbae9d4912d066706"
+            />
+        </sources>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="libmd0.xml"/>
+    <xi:include href="libmd-dev.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>
