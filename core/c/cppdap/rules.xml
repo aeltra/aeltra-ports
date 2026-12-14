@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rules>
+    <prepare>
+    <![CDATA[
+
+# Debian's options, against the jsoncpp of the system. Only a static
+# library, as in Debian.
+cd "$AELTRA_BUILD_DIR"
+cmake \
+    -DCMAKE_SYSTEM_NAME=Linux \
+    -DCMAKE_C_COMPILER="${AELTRA_HOST_TYPE}-gcc" \
+    -DCMAKE_CXX_COMPILER="${AELTRA_HOST_TYPE}-g++" \
+    -DCMAKE_FIND_ROOT_PATH="$AELTRA_INSTALL_PREFIX" \
+    -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER \
+    -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
+    -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
+    -DCMAKE_INSTALL_PREFIX="$AELTRA_INSTALL_PREFIX" \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DCMAKE_VERBOSE_MAKEFILE=ON \
+    -DCPPDAP_BUILD_TESTS=OFF \
+    -DCPPDAP_USE_EXTERNAL_JSONCPP_PACKAGE=ON \
+    "$AELTRA_SOURCE_DIR"
+
+    ]]>
+    </prepare>
+
+    <build>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make -j"$AELTRA_PARALLEL_JOBS"
+
+    ]]>
+    </build>
+
+    <install>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make DESTDIR="$AELTRA_INSTALL_DIR" install
+
+    ]]>
+    </install>
+</rules>

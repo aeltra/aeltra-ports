@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="cppdap" repo="core" architecture-independent="false" if="target-build">
+        <description>
+            <summary>C++11 implementation of the Debug Adapter Protocol</summary>
+            <p>
+            cppdap is a C++11 library to implement a Debug Adapter Protocol (DAP) client
+            or server. It provides C++ type-safe structures for the full DAP
+            specification, and provides a simple way to add custom protocol messages.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="cppdap-1.58.0a.tar.gz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/c/cppdap/cppdap_1.58.0a.orig.tar.gz"
+                sha256sum="f8c80d6bfdd2e61bf527267629d723860feafee2ec9217901ab4bb4fe403b8ef"
+            />
+            <file
+                subdir="patches"
+                src="debian-patches-7.tar.gz"
+                upstream-src=""
+                sha256sum="cdc24a61178afb1c75aed26312a0a2fe898a9a5900c4020cc2c85479df8a76da"
+            />
+        </sources>
+
+        <patches>
+            <patchset subdir="sources">
+                <file src="patches/0001-Do-not-force-old-CXX-standard.patch"/>
+                <file src="patches/0002-Do-not-check-for-googletest-Git-submodule.patch"/>
+                <file src="patches/0003-Export-jsoncpp-link.patch"/>
+                <file src="patches/0004-Link-against-libatomic.patch"/>
+                <file src="patches/0005-Link-against-pthreads-on-GNU-Hurd.patch"/>
+                <file src="patches/0006-Add-stdint.h-include-for-gcc-15.patch"/>
+            </patchset>
+        </patches>
+
+        <requires>
+            <package name="cmake"/>
+            <package name="libjsoncpp-dev"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="libcppdap-dev.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

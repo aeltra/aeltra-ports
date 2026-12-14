@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libcppdap-dev" section="libdevel">
+    <description>
+        <summary>C++11 implementation of the Debug Adapter Protocol</summary>
+        <p>
+        cppdap is a C++11 library to implement a Debug Adapter Protocol (DAP) client
+        or server. It provides C++ type-safe structures for the full DAP
+        specification, and provides a simple way to add custom protocol messages.
+        </p>
+    </description>
+    <requires>
+        <package name="libjsoncpp-dev"/>
+    </requires>
+    <contents>
+        <file src="${prefix}/include/dap"/>
+        <file src="${prefix}/lib/libcppdap.a"/>
+        <file src="${prefix}/lib/cmake/cppdap"/>
+    </contents>
+</package>
