@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelog>
+    <release version="0.7.2" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-14 00:51:22+03:00">
+        <changeset>
+            <li>New package, the headers of Alpine's 0.7.2-r6</li>
+        </changeset>
+    </release>
+</changelog>

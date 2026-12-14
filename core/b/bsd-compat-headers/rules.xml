@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rules>
+    <prepare>
+    <![CDATA[
+
+true
+
+    ]]>
+    </prepare>
+
+    <build>
+    <![CDATA[
+
+true
+
+    ]]>
+    </build>
+
+    <install>
+    <![CDATA[
+
+# The headers of Alpine's package, as they are.
+cd "$AELTRA_SOURCE_DIR"
+install -d "$AELTRA_INSTALL_DIR$AELTRA_INSTALL_PREFIX/include/sys"
+install -m 0644 cdefs.h queue.h tree.h \
+    "$AELTRA_INSTALL_DIR$AELTRA_INSTALL_PREFIX/include/sys/"
+
+    ]]>
+    </install>
+</rules>

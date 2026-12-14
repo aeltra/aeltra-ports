@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <source name="bsd-compat-headers" repo="core" architecture-independent="false" if="(tools-build or target-build) and musl">
+        <description>
+            <summary>BSD compatibility headers (cdefs, queue, tree)</summary>
+            <p>
+            The headers sys/cdefs.h, sys/queue.h and sys/tree.h, as in Alpine.
+            musl has none of them, the GNU C library has the first two.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="bsd-compat-headers-0.7.2.tar.gz"
+                sha256sum="e2ab8ca1496437d44d8ecfbea520fd7416a63e34c2d2a90de8f0149213ea3c2a"/>
+        </sources>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="bsd-compat-headers.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

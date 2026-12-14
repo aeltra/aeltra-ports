@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="bsd-compat-headers" section="libdevel">
+    <description>
+        <summary>BSD compatibility headers (cdefs, queue, tree)</summary>
+        <p>
+        The headers sys/cdefs.h, sys/queue.h and sys/tree.h for programs that
+        come from the BSDs or expect them from the C library. queue.h and
+        tree.h are the versions of NetBSD.
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/include/sys/cdefs.h"/>
+        <file src="${prefix}/include/sys/queue.h"/>
+        <file src="${prefix}/include/sys/tree.h"/>
+    </contents>
+</package>
