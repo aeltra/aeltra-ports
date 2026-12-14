@@ -69,6 +69,10 @@ for TLS in openssl gnutls; do
         "$AELTRA_INSTALL_DIR/$TLS/$AELTRA_INSTALL_PREFIX/share/aclocal/libcurl.m4"
 done
 
+# The curl package takes the programs from the OpenSSL build.
+rm -f "$AELTRA_INSTALL_DIR/gnutls/$AELTRA_INSTALL_PREFIX/bin/curl" \
+      "$AELTRA_INSTALL_DIR/gnutls/$AELTRA_INSTALL_PREFIX/bin/wcurl"
+
 # As in Debian.
 cd "$AELTRA_INSTALL_DIR/gnutls/$AELTRA_INSTALL_PREFIX/lib"
 ln -s libcurl-gnutls.so libcurl.so
