@@ -19,15 +19,15 @@
         <sources>
             <file
                 subdir="sources"
-                src="distro-tools-1.20.11.tar.gz"
-                upstream-src="https://github.com/aeltra/distro-tools/archive/refs/tags/1.20.11.tar.gz"
-                sha256sum="e03b9cf66b7886ec251bea4450aab03c220fa414ad814ceaa7b4e10062d8c8df"/>
+                src="distro-tools-1.20.13.tar.gz"
+                upstream-src="https://github.com/aeltra/distro-tools/archive/refs/tags/1.20.13.tar.gz"
+                sha256sum="79cdd66b5fd80cc4710dcd72b9af72847e3c28bba2f9667ec285443595d6b182"/>
         </sources>
 
         <requires>
             <package name="python3-all"/>
             <package name="python3-installer"/>
-            <package name="python3-setuptools" version=">= 77"/>
+            <package name="python3-setuptools"/>
         </requires>
 
         <xi:include href="rules.xml"/>

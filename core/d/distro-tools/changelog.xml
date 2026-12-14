@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.20.13" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-15 00:16:42+03:00">
+        <changeset>
+          <li>New upstream release</li>
+          <li>Builds with any setuptools from 61 on</li>
+          <li>Only libc.name says what the C library is</li>
+        </changeset>
+    </release>
     <release version="1.20.11" revision="1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-14 14:52:25+03:00">
