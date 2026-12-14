@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="libuv1" repo="core" architecture-independent="false" if="target-build">
+        <description>
+            <summary>asynchronous event notification library - development files</summary>
+            <p>
+            Libuv is the asynchronous library behind Node.js. Very similar to libevent or
+            libev, it provides the main elements for event driven systems: watching and
+            waiting for availability in a set of sockets, and some other events like timers
+            or asynchronous messages. However, libuv also comes with some other extras
+            like:
+            * files watchers and asynchronous operations
+            * a portable TCP and UDP API, as well as asynchronous DNS resolution
+            * processes and threads management, and a portable inter-process
+            communications mechanism, with pipes and work queues
+            * a plugins mechanism for loading libraries dynamically
+            * interface with external libraries that also need to access the I/O.
+            </p>
+            <p>
+            Install this package if you wish to develop your own programs using the
+            libuv engine.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="libuv1-1.53.0.tar.gz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/libu/libuv1/libuv1_1.53.0.orig.tar.gz"
+                sha256sum="a2a0499f9aabba0ebf9b56b8d47fee67ad206aa0151a374901120fe180f9109e"
+            />
+            <file
+                subdir="patches"
+                src="debian-patches-1.tar.gz"
+                upstream-src=""
+                sha256sum="f062ae66a6b6742b27eef0b551852ecee4b7da66a4aaa8d2cc293b3621d692d8"
+            />
+        </sources>
+
+        <patches>
+            <patchset subdir="sources">
+                <file src="patches/add-support-for-loong64.patch"/>
+                <file src="patches/sparc-skip-tcp_oob.diff"/>
+                <file src="patches/disable_ipv6_test.patch"/>
+                <file src="patches/skip-multicast-test"/>
+                <file src="patches/privacy-breach-generic.patch"/>
+                <file src="patches/fix-thread-priority-test"/>
+                <file src="patches/sh4-disable-io_uring.patch"/>
+                <file src="patches/test-hurd.patch"/>
+                <file src="patches/skip-sizeof-t64-test.patch"/>
+                <file src="patches/5328.patch"/>
+            </patchset>
+        </patches>
+
+        <requires>
+            <package name="cmake"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="libuv1.xml"/>
+    <xi:include href="libuv1-dev.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

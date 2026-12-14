@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libuv1-dev" section="libdevel">
+    <description>
+        <summary>asynchronous event notification library - development files</summary>
+        <p>
+        Libuv is the asynchronous library behind Node.js. Very similar to libevent or
+        libev, it provides the main elements for event driven systems: watching and
+        waiting for availability in a set of sockets, and some other events like timers
+        or asynchronous messages. However, libuv also comes with some other extras
+        like:
+        * files watchers and asynchronous operations
+        * a portable TCP and UDP API, as well as asynchronous DNS resolution
+        * processes and threads management, and a portable inter-process
+        communications mechanism, with pipes and work queues
+        * a plugins mechanism for loading libraries dynamically
+        * interface with external libraries that also need to access the I/O.
+        </p>
+        <p>
+        Install this package if you wish to develop your own programs using the
+        libuv engine.
+        </p>
+    </description>
+    <requires>
+        <package name="libuv1" version="=="/>
+    </requires>
+    <contents>
+        <file src="${prefix}/include"/>
+        <file src="${prefix}/lib/libuv.a"/>
+        <file src="${prefix}/lib/libuv.so"/>
+        <file src="${prefix}/lib/pkgconfig"/>
+        <file src="${prefix}/lib/cmake/libuv"/>
+    </contents>
+</package>

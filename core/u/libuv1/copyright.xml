@@ -1,0 +1,427 @@
+<copyright>
+    <files license="Expat">
+        <file src="*"/>
+        <copyright-notice><![CDATA[
+2015-2025, libuv project contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src=".github/*"/>
+        <copyright-notice><![CDATA[
+2011-2015, Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="AUTHORS"/>
+        <file src="CONTRIBUTING.md"/>
+        <file src="ChangeLog"/>
+        <file src="MAINTAINERS.md"/>
+        <file src="SUPPORTED_PLATFORMS.md"/>
+        <file src="libuv.pc.in"/>
+        <copyright-notice><![CDATA[
+2011-2015, Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="LINKS.md"/>
+        <file src="libuv-static.pc.in"/>
+        <copyright-notice><![CDATA[
+2015-2020, libuv project contributors.
+2011-2015, Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="ISC">
+        <file src="Makefile.am"/>
+        <file src="autogen.sh"/>
+        <file src="configure.ac"/>
+        <copyright-notice><![CDATA[
+2013-2015, Ben Noordhuis <info@bnoordhuis.nl>
+        ]]></copyright-notice>
+    </files>
+    <files license="CC-BY-4.0">
+        <file src="docs/*"/>
+        <copyright-notice><![CDATA[
+2011-2015, Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+        <license><![CDATA[
+On Debian systems, the complete text of the Creative Commons Attribution 4.0
+International license can be found in "/usr/share/common-licenses/CC-BY-4.0".
+        ]]></license>
+    </files>
+    <files license="Apache-2.0">
+        <file src="docs/src/sphinx-plugins/*"/>
+        <copyright-notice><![CDATA[
+2013, Dariusz Dwornikowski.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="include/*"/>
+        <copyright-notice><![CDATA[
+Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="include/uv/os390.h"/>
+        <file src="include/uv/posix.h"/>
+        <copyright-notice><![CDATA[
+2015-2025, libuv project contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-2-clause">
+        <file src="include/uv/tree.h"/>
+        <copyright-notice><![CDATA[
+2002, Niels Provos <provos@citi.umich.edu>
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="m4/*"/>
+        <copyright-notice><![CDATA[
+2011-2015, Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL3+ with autoconf exception">
+        <file src="m4/ax_pthread.m4"/>
+        <copyright-notice><![CDATA[
+2011, Daniel Richard G. <skunk@iSKUNK.ORG>
+2008, Steven G. Johnson <stevenj@alum.mit.edu>
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL3+ with autoconf exception">
+        <file src="m4/libuv-check-flags.m4"/>
+        <copyright-notice><![CDATA[
+2021, libuv project
+2006-2008, xine project
+2006-2008, Diego Pettenò <flameeyes gmail com>
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="src/*"/>
+        <copyright-notice><![CDATA[
+Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="ISC">
+        <file src="src/heap-inl.h"/>
+        <file src="src/queue.h"/>
+        <copyright-notice><![CDATA[
+2013-2015, Ben Noordhuis <info@bnoordhuis.nl>
+        ]]></copyright-notice>
+    </files>
+    <files license="ISC">
+        <file src="src/idna.c"/>
+        <file src="src/idna.h"/>
+        <copyright-notice><![CDATA[
+libuv contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="ISC">
+        <file src="src/inet.c"/>
+        <copyright-notice><![CDATA[
+2004, Internet Systems Consortium, Inc. ("ISC")
+1996-1999, Internet Software Consortium.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="src/random.c"/>
+        <copyright-notice><![CDATA[
+libuv contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="src/strscpy.c"/>
+        <file src="src/strscpy.h"/>
+        <file src="src/strtok.c"/>
+        <file src="src/strtok.h"/>
+        <file src="src/thread-common.c"/>
+        <file src="src/uv-data-getter-setters.c"/>
+        <copyright-notice><![CDATA[
+2015-2025, libuv project contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="src/unix/aix-common.c"/>
+        <file src="src/unix/bsd-ifaddrs.c"/>
+        <file src="src/unix/bsd-proctitle.c"/>
+        <file src="src/unix/cygwin.c"/>
+        <file src="src/unix/darwin-stub.h"/>
+        <file src="src/unix/haiku.c"/>
+        <file src="src/unix/hurd.c"/>
+        <file src="src/unix/ibmi.c"/>
+        <file src="src/unix/no-fsevents.c"/>
+        <file src="src/unix/no-proctitle.c"/>
+        <file src="src/unix/os390-proctitle.c"/>
+        <file src="src/unix/os390-syscalls.c"/>
+        <file src="src/unix/os390-syscalls.h"/>
+        <file src="src/unix/os390.c"/>
+        <file src="src/unix/posix-hrtime.c"/>
+        <file src="src/unix/posix-poll.c"/>
+        <file src="src/unix/procfs-exepath.c"/>
+        <file src="src/unix/sysinfo-loadavg.c"/>
+        <file src="src/unix/sysinfo-memory.c"/>
+        <copyright-notice><![CDATA[
+2015-2025, libuv project contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="src/unix/qnx.c"/>
+        <file src="src/unix/random-devurandom.c"/>
+        <file src="src/unix/random-getentropy.c"/>
+        <file src="src/unix/random-getrandom.c"/>
+        <file src="src/unix/random-sysctl-linux.c"/>
+        <copyright-notice><![CDATA[
+libuv contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="src/win/detect-wakeup.c"/>
+        <file src="src/win/fs-fd-hash-inl.h"/>
+        <copyright-notice><![CDATA[
+2015-2025, libuv project contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="src/win/snprintf.c"/>
+        <copyright-notice><![CDATA[
+the libuv project contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/*"/>
+        <copyright-notice><![CDATA[
+Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/benchmark-ping-udp.c"/>
+        <file src="test/test-connect-unspecified.c"/>
+        <file src="test/test-eintr-handling.c"/>
+        <file src="test/test-embed.c"/>
+        <file src="test/test-fork.c"/>
+        <file src="test/test-fs-copyfile.c"/>
+        <file src="test/test-fs-fd-hash.c"/>
+        <file src="test/test-fs-open-flags.c"/>
+        <file src="test/test-fs-readdir.c"/>
+        <file src="test/test-getters-setters.c"/>
+        <file src="test/test-gettimeofday.c"/>
+        <file src="test/test-homedir.c"/>
+        <file src="test/test-iouring-pollhup.c"/>
+        <file src="test/test-ipc-heavy-traffic-deadlock-bug.c"/>
+        <file src="test/test-metrics.c"/>
+        <file src="test/test-pipe-set-fchmod.c"/>
+        <file src="test/test-poll-multiple-handles.c"/>
+        <file src="test/test-poll-oob.c"/>
+        <file src="test/test-process-title-threadsafe.c"/>
+        <file src="test/test-signal-pending-on-close.c"/>
+        <file src="test/test-strscpy.c"/>
+        <file src="test/test-strtok.c"/>
+        <file src="test/test-tcp-close-reset.c"/>
+        <file src="test/test-tcp-read-stop-start.c"/>
+        <file src="test/test-tcp-reuseport.c"/>
+        <file src="test/test-tcp-write-in-a-row.c"/>
+        <file src="test/test-thread-affinity.c"/>
+        <file src="test/test-thread-name.c"/>
+        <file src="test/test-tmpdir.c"/>
+        <file src="test/test-tty-duplicate-key.c"/>
+        <file src="test/test-tty-escape-sequence-processing.c"/>
+        <file src="test/test-udp-reuseport.c"/>
+        <file src="test/test-uname.c"/>
+        <copyright-notice><![CDATA[
+2015-2025, libuv project contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/benchmark-queue-work.c"/>
+        <file src="test/test-env-vars.c"/>
+        <file src="test/test-get-passwd.c"/>
+        <file src="test/test-gethostname.c"/>
+        <file src="test/test-loop-oom.c"/>
+        <file src="test/test-process-priority.c"/>
+        <file src="test/test-random.c"/>
+        <file src="test/test-tcp-try-write-error.c"/>
+        <file src="test/test-test-macros.c"/>
+        <file src="test/test-thread-priority.c"/>
+        <file src="test/test-udp-mmsg.c"/>
+        <copyright-notice><![CDATA[
+libuv contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/test-idna.c"/>
+        <file src="test/test-ip-name.c"/>
+        <file src="test/test-queue-foreach-delete.c"/>
+        <file src="test/test-udp-recv-in-a-row.c"/>
+        <file src="test/test-udp-send-hang-loop.c"/>
+        <copyright-notice><![CDATA[
+The libuv project and contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="ISC">
+        <file src="test/test-loop-configure.c"/>
+        <file src="test/test-pipe-set-non-blocking.c"/>
+        <copyright-notice><![CDATA[
+2013-2015, Ben Noordhuis <info@bnoordhuis.nl>
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/test-not-readable-nor-writable-on-read-error.c"/>
+        <file src="test/test-not-writable-after-shutdown.c"/>
+        <file src="test/test-readable-on-eof.c"/>
+        <copyright-notice><![CDATA[
+the libuv project contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/test-pipe-connect-multiple.c"/>
+        <file src="test/test-pipe-connect-prepare.c"/>
+        <file src="test/test-pipe-pending-instances.c"/>
+        <file src="test/test-tcp-create-socket-early.c"/>
+        <file src="test/test-udp-create-socket-early.c"/>
+        <copyright-notice><![CDATA[
+2015, Saúl Ibarra Corretgé <saghul@gmail.com>.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/test-poll-close-doesnt-corrupt-stack.c"/>
+        <copyright-notice><![CDATA[
+Bert Belder, and other libuv contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/test-shutdown-simultaneous.c"/>
+        <file src="test/test-tcp-alloc-cb-fail.c"/>
+        <file src="test/test-tcp-close-after-read-timeout.c"/>
+        <file src="test/test-tcp-rst.c"/>
+        <file src="test/test-udp-connect.c"/>
+        <file src="test/test-udp-connect6.c"/>
+        <file src="test/test-udp-sendmmsg-error.c"/>
+        <copyright-notice><![CDATA[
+libuv project and contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/test-tcp-oob.c"/>
+        <copyright-notice><![CDATA[
+Fedor Indutny.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="test/test-udp-alloc-cb-fail.c"/>
+        <copyright-notice><![CDATA[
+libuv project and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="tools/*"/>
+        <copyright-notice><![CDATA[
+2011-2015, Joyent, Inc. and other Node contributors.
+        ]]></copyright-notice>
+    </files>
+    <files license="Expat">
+        <file src="tools/vswhere_usability_wrapper.cmd"/>
+        <copyright-notice><![CDATA[
+2017, Refael Ackermann
+        ]]></copyright-notice>
+    </files>
+    <license handle="Apache-2.0"><![CDATA[
+This software is Copyright (c) 2021 by X. Ample.
+
+This is free software, licensed under:
+
+  The Apache License, Version 2.0, January 2004
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+    http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS"BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+On Debian systems, the complete text of the Apache License,
+Version 2.0 can be found in '/usr/share/common-licenses/Apache-2.0'.
+    ]]></license>
+    <license handle="BSD-2-clause"><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    ]]></license>
+    <license handle="Expat"><![CDATA[
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+    ]]></license>
+    <license handle="GPL3+ with autoconf exception"><![CDATA[
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your
+option) any later version.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+
+As a special exception, the respective Autoconf Macro's copyright owner
+gives unlimited permission to copy, distribute and modify the configure
+scripts that are the output of Autoconf when processing the Macro. You
+need not follow the terms of the GNU General Public License when using
+or distributing such scripts, even though portions of the text of the
+Macro appear in them. The GNU General Public License (GPL) does govern
+all other use of the material that constitutes the Autoconf Macro.
+
+This special exception to the GPL applies to versions of the Autoconf
+Macro released by the Autoconf Archive. When you make and distribute a
+modified version of the Autoconf Macro, you may extend this special
+exception to the GPL to apply to your modified version as well.
+    ]]></license>
+    <license handle="ISC"><![CDATA[
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND ISC DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS.  IN NO EVENT SHALL ISC BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
+OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+    ]]></license>
+</copyright>
