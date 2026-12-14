@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.20.9" revision="1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-14 10:40:14+03:00">
+        <changeset>
+          <li>New upstream release</li>
+          <li>deb2aeltra fills in ${source:Synopsis} and
+              ${source:Extended-Description} from the source paragraph</li>
+          <li>The Python projects get the version of the release, the rules
+              still set 1.20.4</li>
+        </changeset>
+    </release>
     <release version="1.20.8" revision="1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-13 18:13:55+03:00">
