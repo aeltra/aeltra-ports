@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="locate" section="utils" if="target-build">
+    <description>
+        <summary>maintain and query an index of a directory tree</summary>
+        <p>
+        updatedb generates an index of files and directories. GNU locate can be used
+        to quickly query this index.
+        </p>
+    </description>
+    <requires>
+        <package name="findutils" version="=="/>
+    </requires>
+    <contents>
+        <file src="${prefix}/bin/locate"/>
+        <file src="${prefix}/bin/updatedb"/>
+        <file src="${prefix}/libexec/frcode"/>
+        <dir src="/var/cache/locate"/>
+    </contents>
+</package>

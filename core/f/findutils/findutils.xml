@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="findutils" section="utils">
+    <description>
+        <summary>utilities for finding files--find, xargs</summary>
+        <p>
+        GNU findutils provides utilities to find files meeting specified
+        criteria and perform various actions on the files which are found.
+        This package contains 'find' and 'xargs'; however, 'locate' has
+        been split off into a separate package.
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/bin/find"/>
+        <file src="${prefix}/bin/xargs"/>
+    </contents>
+</package>

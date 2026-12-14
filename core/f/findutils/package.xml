@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="findutils" repo="core" architecture-independent="false" if="tools-build or target-build">
+        <description>
+            <summary>utilities for finding files--find, xargs</summary>
+            <p>
+            GNU findutils provides utilities to find files meeting specified
+            criteria and perform various actions on the files which are found.
+            This package contains 'find' and 'xargs'; however, 'locate' has
+            been split off into a separate package.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="findutils-4.11.0.tar.xz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/f/findutils/findutils_4.11.0.orig.tar.xz"
+                sha256sum="bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd"
+            />
+            <file
+                subdir="patches"
+                src="debian-patches-3.tar.gz"
+                upstream-src=""
+                sha256sum="d2fffa5fce5ce92faf07acf9cdbad0c8e4941b6bed241b9ee5b3ce51f9f6b1af"
+            />
+        </sources>
+
+        <patches>
+            <patchset subdir="sources">
+                <!-- Debian -->
+                <file src="patches/0001-updatedb-prefer-runuser-1-over-su-1.patch"/>
+                <file src="patches/0010_no_test_runuser_-s.diff"/>
+            </patchset>
+        </patches>
+
+        <requires>
+            <package name="bison"/>
+            <package name="libselinux1-dev"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="findutils.xml"/>
+    <xi:include href="locate.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

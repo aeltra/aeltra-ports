@@ -1,0 +1,957 @@
+<copyright>
+    <files license="GFDL-NIV-1.3+ or GFDL-NIV-1.3+">
+        <file src="*"/>
+        <copyright-notice><![CDATA[
+1994-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="GNUmakefile"/>
+        <file src="Makefile.am"/>
+        <file src="TODO"/>
+        <file src="configure.ac"/>
+        <file src="init.cfg"/>
+        <file src="maint.mk"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFAP">
+        <file src="INSTALL"/>
+        <copyright-notice><![CDATA[
+1994-1996, 1999-2002, 2004-2017, 2020-2025, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GFDL-NIV-1.3+">
+        <file src="NEWS"/>
+        <file src="README"/>
+        <copyright-notice><![CDATA[
+1996-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GFDL-NIV-1.3+">
+        <file src="README-hacking"/>
+        <copyright-notice><![CDATA[
+1994-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="build-aux/*"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-2+ with Autoconf-data exception">
+        <file src="build-aux/compile"/>
+        <file src="build-aux/depcomp"/>
+        <file src="build-aux/mdate-sh"/>
+        <file src="build-aux/missing"/>
+        <file src="build-aux/test-driver"/>
+        <file src="build-aux/ylwrap"/>
+        <copyright-notice><![CDATA[
+1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+ with Autoconf-data exception">
+        <file src="build-aux/config.guess"/>
+        <file src="build-aux/config.sub"/>
+        <copyright-notice><![CDATA[
+1992-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR">
+        <file src="build-aux/config.rpath"/>
+        <copyright-notice><![CDATA[
+1992-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-2+">
+        <file src="build-aux/gnupload"/>
+        <copyright-notice><![CDATA[
+2004-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="X11">
+        <file src="build-aux/install-sh"/>
+        <copyright-notice><![CDATA[
+1994, X Consortium
+        ]]></copyright-notice>
+    </files>
+    <files license="public-domain">
+        <file src="build-aux/mkinstalldirs"/>
+        <copyright-notice><![CDATA[
+Noah Friedman <friedman@prep.ai.mit.edu>
+        ]]></copyright-notice>
+    </files>
+    <files license="GFDL-NIV-1.3+">
+        <file src="doc/*"/>
+        <copyright-notice><![CDATA[
+1994-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="doc/Makefile.am"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="find/*"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="find/find.1"/>
+        <copyright-notice><![CDATA[
+Copyright (co 1990*(en2026 Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2.1+">
+        <file src="gl/*"/>
+        <copyright-notice><![CDATA[
+1985, 1987-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL with automake exception">
+        <file src="gl/Makefile.am"/>
+        <copyright-notice><![CDATA[
+2006-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="gl/lib/Makefile.am"/>
+        <file src="gl/lib/areadlinkat.c"/>
+        <file src="gl/lib/argv-iter.c"/>
+        <file src="gl/lib/argv-iter.h"/>
+        <file src="gl/lib/at-func.c"/>
+        <file src="gl/lib/canonicalize.c"/>
+        <file src="gl/lib/canonicalize.h"/>
+        <file src="gl/lib/chdir-long.c"/>
+        <file src="gl/lib/chdir-long.h"/>
+        <file src="gl/lib/close-stream.c"/>
+        <file src="gl/lib/close-stream.h"/>
+        <file src="gl/lib/closein.c"/>
+        <file src="gl/lib/closein.h"/>
+        <file src="gl/lib/creat-safer.c"/>
+        <file src="gl/lib/dirent--.h"/>
+        <file src="gl/lib/dirent-safer.h"/>
+        <file src="gl/lib/dup-safer.c"/>
+        <file src="gl/lib/faccessat.c"/>
+        <file src="gl/lib/fcntl--.h"/>
+        <file src="gl/lib/fcntl-safer.h"/>
+        <file src="gl/lib/fd-safer.c"/>
+        <file src="gl/lib/fdopendir.c"/>
+        <file src="gl/lib/file-set.c"/>
+        <file src="gl/lib/file-set.h"/>
+        <file src="gl/lib/filesystem-remote.c"/>
+        <file src="gl/lib/filesystem-remote.h"/>
+        <file src="gl/lib/fopen-safer.c"/>
+        <file src="gl/lib/fstatat.c"/>
+        <file src="gl/lib/gcc-function-attributes.h"/>
+        <file src="gl/lib/getcwd.c"/>
+        <file src="gl/lib/hash-triple.h"/>
+        <file src="gl/lib/hashcode-file.h"/>
+        <file src="gl/lib/hashcode-named-file.c"/>
+        <file src="gl/lib/human.c"/>
+        <file src="gl/lib/human.h"/>
+        <file src="gl/lib/idcache.h"/>
+        <file src="gl/lib/issymlinkat.c"/>
+        <file src="gl/lib/mbswidth.c"/>
+        <file src="gl/lib/mbswidth.h"/>
+        <file src="gl/lib/mountlist.c"/>
+        <file src="gl/lib/open-safer.c"/>
+        <file src="gl/lib/openat-die.c"/>
+        <file src="gl/lib/openat-priv.h"/>
+        <file src="gl/lib/openat-proc.c"/>
+        <file src="gl/lib/openat-safer.c"/>
+        <file src="gl/lib/openat.c"/>
+        <file src="gl/lib/openat.h"/>
+        <file src="gl/lib/opendir-safer.c"/>
+        <file src="gl/lib/opendirat.c"/>
+        <file src="gl/lib/opendirat.h"/>
+        <file src="gl/lib/parse-datetime.y"/>
+        <file src="gl/lib/pipe-safer.c"/>
+        <file src="gl/lib/progname.c"/>
+        <file src="gl/lib/progname.h"/>
+        <file src="gl/lib/quote.h"/>
+        <file src="gl/lib/quotearg.c"/>
+        <file src="gl/lib/readlinkat.c"/>
+        <file src="gl/lib/selinux-at.c"/>
+        <file src="gl/lib/selinux-at.h"/>
+        <file src="gl/lib/stat-macros.h"/>
+        <file src="gl/lib/stat-size.h"/>
+        <file src="gl/lib/stdio--.h"/>
+        <file src="gl/lib/stdio-safer.h"/>
+        <file src="gl/lib/timespec-sub.c"/>
+        <file src="gl/lib/unistd--.h"/>
+        <file src="gl/lib/unistd-safer.h"/>
+        <file src="gl/lib/unlinkat.c"/>
+        <file src="gl/lib/unlocked-io.h"/>
+        <file src="gl/lib/xalloc.h"/>
+        <file src="gl/lib/xgetcwd.h"/>
+        <file src="gl/lib/xmalloc.c"/>
+        <file src="gl/lib/xstrtoul.c"/>
+        <file src="gl/lib/xstrtoumax.c"/>
+        <file src="gl/lib/yesno.c"/>
+        <file src="gl/lib/yesno.h"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2+">
+        <file src="gl/lib/_Noreturn.h"/>
+        <file src="gl/lib/arg-nonnull.h"/>
+        <file src="gl/lib/c++defs.h"/>
+        <file src="gl/lib/warn-on-use.h"/>
+        <copyright-notice><![CDATA[
+2009-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="public-domain">
+        <file src="gl/lib/alloca.c"/>
+        <copyright-notice><![CDATA[
+D A Gwyn
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2.1+">
+        <file src="gl/lib/alloca.in.h"/>
+        <file src="gl/lib/areadlink.h"/>
+        <file src="gl/lib/basename-lgpl.h"/>
+        <file src="gl/lib/careadlinkat.c"/>
+        <file src="gl/lib/dirname.h"/>
+        <file src="gl/lib/error.in.h"/>
+        <file src="gl/lib/hash.h"/>
+        <file src="gl/lib/stripslash.c"/>
+        <file src="gl/lib/uniwidth.in.h"/>
+        <copyright-notice><![CDATA[
+1990, 1995-1999, 2001-2026, Free Software Foundation
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="gl/lib/argmatch.c"/>
+        <file src="gl/lib/argmatch.h"/>
+        <file src="gl/lib/basename.c"/>
+        <file src="gl/lib/closeout.h"/>
+        <file src="gl/lib/dirname.c"/>
+        <file src="gl/lib/fileblocks.c"/>
+        <file src="gl/lib/modechange.c"/>
+        <file src="gl/lib/modechange.h"/>
+        <file src="gl/lib/mountlist.h"/>
+        <file src="gl/lib/parse-datetime.h"/>
+        <file src="gl/lib/rpmatch.c"/>
+        <file src="gl/lib/save-cwd.c"/>
+        <file src="gl/lib/savedir.c"/>
+        <file src="gl/lib/savedir.h"/>
+        <file src="gl/lib/xalloc-die.c"/>
+        <file src="gl/lib/xgetcwd.c"/>
+        <file src="gl/lib/xstrtod.c"/>
+        <file src="gl/lib/xstrtod.h"/>
+        <file src="gl/lib/xstrtol-error.c"/>
+        <file src="gl/lib/xstrtol-error.h"/>
+        <file src="gl/lib/xstrtol.c"/>
+        <file src="gl/lib/xstrtol.h"/>
+        <copyright-notice><![CDATA[
+1989-1992, 1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2.1+">
+        <file src="gl/lib/basename-lgpl.c"/>
+        <file src="gl/lib/c-strcase.h"/>
+        <file src="gl/lib/dirname-lgpl.c"/>
+        <file src="gl/lib/filenamecat.h"/>
+        <file src="gl/lib/getdelim.c"/>
+        <file src="gl/lib/group-member.c"/>
+        <file src="gl/lib/hard-locale.c"/>
+        <file src="gl/lib/minmax.h"/>
+        <file src="gl/lib/pathmax.h"/>
+        <file src="gl/lib/printf-args.c"/>
+        <file src="gl/lib/printf-args.h"/>
+        <file src="gl/lib/printf-parse.h"/>
+        <file src="gl/lib/realloc.c"/>
+        <file src="gl/lib/rmdir.c"/>
+        <file src="gl/lib/safe-read.c"/>
+        <file src="gl/lib/stpcpy.c"/>
+        <file src="gl/lib/strdup.c"/>
+        <file src="gl/lib/strndup.c"/>
+        <file src="gl/lib/strstr.c"/>
+        <copyright-notice><![CDATA[
+1988, 1990-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-3+">
+        <file src="gl/lib/c-strstr.c"/>
+        <file src="gl/lib/c-strstr.h"/>
+        <file src="gl/lib/calendar-ethiopian.h"/>
+        <file src="gl/lib/calendar-persian.h"/>
+        <file src="gl/lib/calendar-thai.h"/>
+        <file src="gl/lib/calendars.h"/>
+        <file src="gl/lib/fchdir.c"/>
+        <file src="gl/lib/gettime.c"/>
+        <file src="gl/lib/isfinite.c"/>
+        <file src="gl/lib/isinf.c"/>
+        <file src="gl/lib/mbscasestr.c"/>
+        <file src="gl/lib/mbslen.c"/>
+        <file src="gl/lib/mbsstr.c"/>
+        <file src="gl/lib/mbuiter.c"/>
+        <file src="gl/lib/mbuiter.h"/>
+        <file src="gl/lib/mbuiterf.c"/>
+        <file src="gl/lib/mbuiterf.h"/>
+        <file src="gl/lib/modf.c"/>
+        <file src="gl/lib/nstrftime.c"/>
+        <file src="gl/lib/rewinddir.c"/>
+        <file src="gl/lib/strftime.c"/>
+        <file src="gl/lib/strftime.h"/>
+        <file src="gl/lib/strtoul.c"/>
+        <file src="gl/lib/strtoull.c"/>
+        <file src="gl/lib/strtoumax.c"/>
+        <file src="gl/lib/time-internal.h"/>
+        <file src="gl/lib/time_rz.c"/>
+        <file src="gl/lib/timespec.c"/>
+        <file src="gl/lib/trunc.c"/>
+        <file src="gl/lib/tzset.c"/>
+        <file src="gl/lib/version-etc-fsf.c"/>
+        <file src="gl/lib/version-etc.c"/>
+        <file src="gl/lib/version-etc.h"/>
+        <copyright-notice><![CDATA[
+1991-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2.1+">
+        <file src="gl/lib/cdefs.h"/>
+        <copyright-notice><![CDATA[
+The GNU Toolchain Authors.
+1992-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="gl/lib/closeout.c"/>
+        <file src="gl/lib/filemode.h"/>
+        <file src="gl/lib/fpending.c"/>
+        <file src="gl/lib/fpending.h"/>
+        <file src="gl/lib/quotearg.h"/>
+        <file src="gl/lib/save-cwd.h"/>
+        <copyright-notice><![CDATA[
+1995, 1997-2026, Free Software Foundation
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2.1+">
+        <file src="gl/lib/euidaccess.c"/>
+        <file src="gl/lib/fnmatch.in.h"/>
+        <copyright-notice><![CDATA[
+1990-1993, 1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="gl/lib/filemode.c"/>
+        <file src="gl/lib/idcache.c"/>
+        <copyright-notice><![CDATA[
+1985, 1988-1990, 1993, 1997-2000, 2003-2007, 2009-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-3-clause or LGPL-2.1+">
+        <file src="gl/lib/fts.c"/>
+        <file src="gl/lib/fts.in.h"/>
+        <copyright-notice><![CDATA[
+1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-3+">
+        <file src="gl/lib/memrchr.c"/>
+        <file src="gl/lib/strtol.c"/>
+        <file src="gl/lib/timespec.h"/>
+        <copyright-notice><![CDATA[
+1991-2000, 2002-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+ with Bison-2.2 exception">
+        <file src="gl/lib/parse-datetime.c"/>
+        <copyright-notice><![CDATA[
+1984, 1989, 1990, 2000-2015, 2018-2021, Free Software Foundation
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-3">
+        <file src="gl/lib/str-kmp.h"/>
+        <copyright-notice><![CDATA[
+1999, 2002, 2005-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-3+">
+        <file src="gl/lib/strtoimax.c"/>
+        <copyright-notice><![CDATA[
+1995-1997, 1999, 2001-2004, 2006, 2009-2026, Free Software Foundation
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR">
+        <file src="gl/m4/*"/>
+        <copyright-notice><![CDATA[
+1992-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR">
+        <file src="gl/m4/alloca.m4"/>
+        <file src="gl/m4/assert.m4"/>
+        <file src="gl/m4/d-type.m4"/>
+        <file src="gl/m4/error.m4"/>
+        <file src="gl/m4/ftruncate.m4"/>
+        <file src="gl/m4/getgroups.m4"/>
+        <file src="gl/m4/getline.m4"/>
+        <file src="gl/m4/gettimeofday.m4"/>
+        <file src="gl/m4/group-member.m4"/>
+        <file src="gl/m4/iconv.m4"/>
+        <file src="gl/m4/idcache.m4"/>
+        <file src="gl/m4/intmax_t.m4"/>
+        <file src="gl/m4/malloca.m4"/>
+        <file src="gl/m4/mbrtowc.m4"/>
+        <file src="gl/m4/mempcpy.m4"/>
+        <file src="gl/m4/memrchr.m4"/>
+        <file src="gl/m4/mkdir.m4"/>
+        <file src="gl/m4/mktime.m4"/>
+        <file src="gl/m4/modechange.m4"/>
+        <file src="gl/m4/nstrftime.m4"/>
+        <file src="gl/m4/pathmax.m4"/>
+        <file src="gl/m4/quote.m4"/>
+        <file src="gl/m4/safe-read.m4"/>
+        <file src="gl/m4/savedir.m4"/>
+        <file src="gl/m4/strnlen.m4"/>
+        <file src="gl/m4/time_h.m4"/>
+        <file src="gl/m4/timespec.m4"/>
+        <file src="gl/m4/xstrtod.m4"/>
+        <file src="gl/m4/yesno.m4"/>
+        <copyright-notice><![CDATA[
+1996-2026, Free Software Foundation
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR">
+        <file src="gl/m4/codeset.m4"/>
+        <file src="gl/m4/fstypename.m4"/>
+        <file src="gl/m4/stat-time.m4"/>
+        <copyright-notice><![CDATA[
+1998-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR">
+        <file src="gl/m4/d-ino.m4"/>
+        <copyright-notice><![CDATA[
+1997, 1999-2001, 2003, 2004, 2006, 2007, 2009-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR or GPL or LGPL">
+        <file src="gl/m4/gettext.m4"/>
+        <file src="gl/m4/intl-thread-locale.m4"/>
+        <file src="gl/m4/intlmacosx.m4"/>
+        <file src="gl/m4/nls.m4"/>
+        <file src="gl/m4/po.m4"/>
+        <file src="gl/m4/progtest.m4"/>
+        <copyright-notice><![CDATA[
+1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="gl/m4/gnulib-cache.m4"/>
+        <file src="gl/m4/gnulib-comp.m4"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR or GPL or LGPL">
+        <file src="gl/m4/lcmessage.m4"/>
+        <copyright-notice><![CDATA[
+1995-2002, 2004, 2005, 2008-2014, 2016, 2019-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="gnulib-tests/*"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2+">
+        <file src="gnulib-tests/_Noreturn.h"/>
+        <file src="gnulib-tests/arg-nonnull.h"/>
+        <file src="gnulib-tests/c++defs.h"/>
+        <file src="gnulib-tests/warn-on-use.h"/>
+        <copyright-notice><![CDATA[
+2009-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2.1+">
+        <file src="gnulib-tests/accept.c"/>
+        <file src="gnulib-tests/anytostr.c"/>
+        <file src="gnulib-tests/arpa_inet.c"/>
+        <file src="gnulib-tests/arpa_inet.in.h"/>
+        <file src="gnulib-tests/binary-io.c"/>
+        <file src="gnulib-tests/binary-io.h"/>
+        <file src="gnulib-tests/bind.c"/>
+        <file src="gnulib-tests/c-strcasecmp.c"/>
+        <file src="gnulib-tests/concat-filename.c"/>
+        <file src="gnulib-tests/concat-filename.h"/>
+        <file src="gnulib-tests/connect.c"/>
+        <file src="gnulib-tests/creat.c"/>
+        <file src="gnulib-tests/fdopen.c"/>
+        <file src="gnulib-tests/float+.h"/>
+        <file src="gnulib-tests/fpucw.h"/>
+        <file src="gnulib-tests/frexp.c"/>
+        <file src="gnulib-tests/frexpl.c"/>
+        <file src="gnulib-tests/getrandom.c"/>
+        <file src="gnulib-tests/ignore-value.h"/>
+        <file src="gnulib-tests/imaxtostr.c"/>
+        <file src="gnulib-tests/inttostr.c"/>
+        <file src="gnulib-tests/inttostr.h"/>
+        <file src="gnulib-tests/ioctl.c"/>
+        <file src="gnulib-tests/listen.c"/>
+        <file src="gnulib-tests/localename.c"/>
+        <file src="gnulib-tests/localename.h"/>
+        <file src="gnulib-tests/mkdir.c"/>
+        <file src="gnulib-tests/nan.h"/>
+        <file src="gnulib-tests/nanosleep.c"/>
+        <file src="gnulib-tests/netinet_in.in.h"/>
+        <file src="gnulib-tests/offtostr.c"/>
+        <file src="gnulib-tests/pselect.c"/>
+        <file src="gnulib-tests/pthread-cond.c"/>
+        <file src="gnulib-tests/pthread-mutex.c"/>
+        <file src="gnulib-tests/pthread-rwlock.c"/>
+        <file src="gnulib-tests/pthread-thread.c"/>
+        <file src="gnulib-tests/pthread_mutex_timedlock.c"/>
+        <file src="gnulib-tests/pthread_sigmask.c"/>
+        <file src="gnulib-tests/qemu.h"/>
+        <file src="gnulib-tests/raise.c"/>
+        <file src="gnulib-tests/sched_yield.c"/>
+        <file src="gnulib-tests/secure_getenv.c"/>
+        <file src="gnulib-tests/select.c"/>
+        <file src="gnulib-tests/setlocale.c"/>
+        <file src="gnulib-tests/setsockopt.c"/>
+        <file src="gnulib-tests/signal.in.h"/>
+        <file src="gnulib-tests/signbitd.c"/>
+        <file src="gnulib-tests/signbitf.c"/>
+        <file src="gnulib-tests/signbitl.c"/>
+        <file src="gnulib-tests/signed-nan.h"/>
+        <file src="gnulib-tests/signed-snan.h"/>
+        <file src="gnulib-tests/sigprocmask.c"/>
+        <file src="gnulib-tests/sleep.c"/>
+        <file src="gnulib-tests/snan.h"/>
+        <file src="gnulib-tests/socket.c"/>
+        <file src="gnulib-tests/str_endswith.c"/>
+        <file src="gnulib-tests/str_startswith.c"/>
+        <file src="gnulib-tests/struniq.h"/>
+        <file src="gnulib-tests/sys_ioctl.in.h"/>
+        <file src="gnulib-tests/sys_random.in.h"/>
+        <file src="gnulib-tests/sys_select.in.h"/>
+        <file src="gnulib-tests/tempname.c"/>
+        <file src="gnulib-tests/tempname.h"/>
+        <file src="gnulib-tests/time.c"/>
+        <file src="gnulib-tests/uinttostr.c"/>
+        <file src="gnulib-tests/umaxtostr.c"/>
+        <file src="gnulib-tests/usleep.c"/>
+        <file src="gnulib-tests/virtualbox.h"/>
+        <file src="gnulib-tests/w32sock.h"/>
+        <file src="gnulib-tests/wctomb-impl.h"/>
+        <file src="gnulib-tests/wctomb.c"/>
+        <file src="gnulib-tests/windows-cond.c"/>
+        <file src="gnulib-tests/windows-cond.h"/>
+        <file src="gnulib-tests/windows-initguard.h"/>
+        <file src="gnulib-tests/windows-spin.c"/>
+        <file src="gnulib-tests/windows-spin.h"/>
+        <file src="gnulib-tests/windows-thread.c"/>
+        <file src="gnulib-tests/windows-thread.h"/>
+        <file src="gnulib-tests/windows-timedmutex.c"/>
+        <file src="gnulib-tests/windows-timedmutex.h"/>
+        <file src="gnulib-tests/windows-timedrecmutex.c"/>
+        <file src="gnulib-tests/windows-timedrecmutex.h"/>
+        <file src="gnulib-tests/windows-timedrwlock.c"/>
+        <file src="gnulib-tests/windows-timedrwlock.h"/>
+        <file src="gnulib-tests/windows-tls.c"/>
+        <file src="gnulib-tests/windows-tls.h"/>
+        <copyright-notice><![CDATA[
+1985, 1987-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-3+">
+        <file src="gnulib-tests/atoll.c"/>
+        <file src="gnulib-tests/c32tob.c"/>
+        <file src="gnulib-tests/mkfifo.c"/>
+        <file src="gnulib-tests/symlink.c"/>
+        <file src="gnulib-tests/tmpdir.h"/>
+        <file src="gnulib-tests/tmpfile.c"/>
+        <file src="gnulib-tests/trunc.c"/>
+        <file src="gnulib-tests/truncl.c"/>
+        <file src="gnulib-tests/wctob.c"/>
+        <copyright-notice><![CDATA[
+1991-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2.1+">
+        <file src="gnulib-tests/c-strcase.h"/>
+        <copyright-notice><![CDATA[
+1988, 1990-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-2.1+">
+        <file src="gnulib-tests/glthread/*"/>
+        <copyright-notice><![CDATA[
+1985, 1987-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="ISC or LGPL-2.1+">
+        <file src="gnulib-tests/inet_pton.c"/>
+        <copyright-notice><![CDATA[
+2006, 2008-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-3+">
+        <file src="gnulib-tests/putenv.c"/>
+        <file src="gnulib-tests/strtod.c"/>
+        <file src="gnulib-tests/strtol.c"/>
+        <copyright-notice><![CDATA[
+1991-2000, 2002-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-3-clause or LGPL-3+">
+        <file src="gnulib-tests/random.c"/>
+        <copyright-notice><![CDATA[
+1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-3-clause or LGPL-2.1+">
+        <file src="gnulib-tests/random_r.c"/>
+        <copyright-notice><![CDATA[
+1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-3+">
+        <file src="gnulib-tests/strtoll.c"/>
+        <file src="gnulib-tests/tmpdir.c"/>
+        <copyright-notice><![CDATA[
+1995-1997, 1999, 2001-2004, 2006, 2009-2026, Free Software Foundation
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-2+">
+        <file src="gnulib-tests/test-dynarray.c"/>
+        <copyright-notice><![CDATA[
+2004-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="LGPL-3">
+        <file src="gnulib-tests/unistr/u-set.h"/>
+        <file src="gnulib-tests/unistr/u32-set.c"/>
+        <copyright-notice><![CDATA[
+1999, 2002, 2005-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="public-domain">
+        <file src="gnulib-tests/windows-utf8.manifest"/>
+        <file src="gnulib-tests/windows-utf8.rc"/>
+        <copyright-notice><![CDATA[
+no-info-found
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="gnulib-tests/xgetcwd.c"/>
+        <copyright-notice><![CDATA[
+1989-1992, 1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="lib/*"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="locate/*"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="locate/locate.1"/>
+        <file src="locate/locatedb.5"/>
+        <file src="locate/updatedb.1"/>
+        <copyright-notice><![CDATA[
+Copyright (co 1994*(en2026 Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR or GPL or LGPL">
+        <file src="m4/mkinstalldirs.m4"/>
+        <file src="m4/noreturn.m4"/>
+        <copyright-notice><![CDATA[
+1995-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="m4/nullsort.m4"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFULLR">
+        <file src="po/Rules-quot"/>
+        <file src="po/boldquot.sed"/>
+        <file src="po/en@boldquot.header"/>
+        <file src="po/en@quot.header"/>
+        <file src="po/insert-header.sed"/>
+        <file src="po/quot.sed"/>
+        <copyright-notice><![CDATA[
+1992-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="FSFAP">
+        <file src="po/remove-potcdate.sed"/>
+        <copyright-notice><![CDATA[
+2002, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="tests/*"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="xargs/*"/>
+        <copyright-notice><![CDATA[
+1985-2026, Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="GPL-3+">
+        <file src="xargs/xargs.1"/>
+        <copyright-notice><![CDATA[
+Copyright (co 1990*(en2026 Free Software Foundation, Inc.
+        ]]></copyright-notice>
+    </files>
+    <license handle="BSD-3-clause"><![CDATA[
+The BSD License
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+
+  * Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from
+    this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    ]]></license>
+    <license handle="FSFAP"><![CDATA[
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.  This file is offered as-is,
+without warranty of any kind.
+    ]]></license>
+    <license handle="FSFULLR"><![CDATA[
+This file is free software; the Free Software Foundation
+gives unlimited permission to copy and/or distribute it,
+with or without modifications, as long as this notice is preserved.
+    ]]></license>
+    <license handle="GFDL-NIV-1.3+"><![CDATA[
+Permission is granted to copy, distribute and/or modify this
+document under the terms of the GNU Free Documentation License,
+Version 1.3 or any later version published by the Free Software
+Foundation; with no Invariant Sections, no Front-Cover Texts, and
+no Back-Cover Texts.  A copy of the license is included in the
+section entitled "GNU Free Documentation License".
+
+On Debian systems, the complete text of version 1.3 of the GNU Free
+Documentation License can be found in '/usr/share/common-licenses/GFDL-1.3'.
+    ]]></license>
+    <license handle="GPL"><![CDATA[
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; version 2 dated June, 1991, or (at
+your option) any later version.
+On Debian systems, the complete text of version 2 of the GNU General
+Public License can be found in '/usr/share/common-licenses/GPL-2'.
+    ]]></license>
+    <license handle="GPL with automake exception"><![CDATA[
+This file is free software, distributed under the terms of the GNU
+General Public License.  As a special exception to the GNU General
+Public License, this file may be distributed as part of a program
+that contains a configuration script generated by Automake, under
+the same distribution terms as the rest of that program.
+    ]]></license>
+    <license handle="GPL-2+"><![CDATA[
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; version 2 dated June, 1991, or (at
+your option) any later version.
+On Debian systems, the complete text of version 2 of the GNU General
+Public License can be found in '/usr/share/common-licenses/GPL-2'.
+    ]]></license>
+    <license handle="GPL-2+ with Autoconf-data exception"><![CDATA[
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2, or (at your option)
+any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+As a special exception to the GNU General Public License, if you
+distribute this file as part of a program that contains a
+configuration script generated by Autoconf, you may include it under
+the same distribution terms that you use for the rest of that program.
+    ]]></license>
+    <license handle="GPL-3+"><![CDATA[
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; version 3 dated June, 2007, or (at
+your option) any later version.
+On Debian systems, the complete text of version 3 of the GNU General
+Public License can be found in '/usr/share/common-licenses/GPL-3'.
+    ]]></license>
+    <license handle="GPL-3+ with Autoconf-data exception"><![CDATA[
+This file is free software; you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, see <https://www.gnu.org/licenses/>.
+
+As a special exception to the GNU General Public License, if you
+distribute this file as part of a program that contains a
+configuration script generated by Autoconf, you may include it under
+the same distribution terms that you use for the rest of that
+program.  This Exception is an additional permission under section 7
+of the GNU General Public License, version 3 ("GPLv3").
+    ]]></license>
+    <license handle="GPL-3+ with Bison-2.2 exception"><![CDATA[
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
+
+As a special exception, you may create a larger work that contains
+part or all of the Bison parser skeleton and distribute that work
+under terms of your choice, so long as that work isn't itself a
+parser generator using the skeleton or a modified version thereof
+as a parser skeleton.  Alternatively, if you modify or redistribute
+the parser skeleton itself, you may (at your option) remove this
+special exception, which will cause the skeleton and the resulting
+Bison output files to be licensed under the GNU General Public
+License without this special exception.
+
+This special exception was added by the Free Software Foundation in
+version 2.2 of Bison.
+    ]]></license>
+    <license handle="ISC"><![CDATA[
+The ISC License
+
+Copyright (c) 2023 by the copyright holder
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+    ]]></license>
+    <license handle="LGPL"><![CDATA[
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU Library General Public License as published by the
+Free Software Foundation; version 2 of the License, or (at
+your option) any later version.
+On Debian systems, the complete text of version 2 of the GNU Library
+General Public License can be found in '/usr/share/common-licenses/LGPL-2'.
+    ]]></license>
+    <license handle="LGPL-2+"><![CDATA[
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU Library General Public License as published by the
+Free Software Foundation; version 2 of the License, or (at
+your option) any later version.
+On Debian systems, the complete text of version 2 of the GNU Library
+General Public License can be found in '/usr/share/common-licenses/LGPL-2'.
+    ]]></license>
+    <license handle="LGPL-2.1+"><![CDATA[
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License as published by the
+Free Software Foundation; version 2.1 of the License, or (at
+your option) any later version.
+On Debian systems, the complete text of version 2.1 of the GNU Lesser
+General Public License can be found in '/usr/share/common-licenses/LGPL-2.1'.
+    ]]></license>
+    <license handle="LGPL-3"><![CDATA[
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License as published by the
+Free Software Foundation; version 3 of the License.
+On Debian systems, the complete text of version 3 of the GNU Lesser
+General Public License can be found in '/usr/share/common-licenses/LGPL-3'.
+    ]]></license>
+    <license handle="LGPL-3+"><![CDATA[
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License as published by the
+Free Software Foundation; version 3 of the License, or (at
+your option) any later version.
+On Debian systems, the complete text of version 3 of the GNU Lesser
+General Public License can be found in '/usr/share/common-licenses/LGPL-3'.
+    ]]></license>
+    <license handle="X11"><![CDATA[
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNEC-
+TION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Except as contained in this notice, the name of the X Consortium shall not
+be used in advertising or otherwise to promote the sale, use or other deal-
+ings in this Software without prior written authorization from the X Consor-
+tium.
+
+
+FSF changes to this file are in the public domain.
+    ]]></license>
+    <license handle="public-domain"><![CDATA[
+This file is in the public domain.
+    ]]></license>
+</copyright>

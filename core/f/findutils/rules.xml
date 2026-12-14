@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rules>
+    <prepare>
+    <![CDATA[
+
+# The options of Debian's rules. MAKEINFO=true as in its nodoc profile:
+# Debian's patch changes find.texi, the manual is not built again.
+cd "$AELTRA_BUILD_DIR"
+"$AELTRA_SOURCE_DIR/configure" \
+    --prefix="$AELTRA_INSTALL_PREFIX" \
+    --build="$AELTRA_HOST_TYPE" \
+    --host="$AELTRA_HOST_TYPE" \
+    --localstatedir=/var/cache/locate \
+    --enable-d_type-optimisation \
+    --disable-silent-rules \
+    --disable-nls
+
+    ]]>
+    </prepare>
+
+    <build>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make -j"$AELTRA_PARALLEL_JOBS" MAKEINFO=true
+
+    ]]>
+    </build>
+
+    <install>
+    <![CDATA[
+
+cd "$AELTRA_BUILD_DIR"
+make DESTDIR="$AELTRA_INSTALL_DIR" MAKEINFO=true install
+
+# locate is only packaged for the target. Debian names locate and updatedb
+# *.findutils for its alternatives, here they keep their names.
+install -d "$AELTRA_INSTALL_DIR/var/cache/locate"
+
+    ]]>
+    </install>
+</rules>
