@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<control xmlns:xi="http://www.w3.org/2001/XInclude">
+    <defines>
+        <def name="AELTRA_BUILD_DIR" value="build"/>
+    </defines>
+
+    <source name="libbsd" repo="core" architecture-independent="false" if="tools-build or target-build">
+        <description>
+            <summary>utility functions from BSD systems</summary>
+            <p>
+            This library provides some C functions that are commonly available on
+            BSD systems but not on others like GNU systems.
+            </p>
+        </description>
+
+        <xi:include href="copyright.xml"/>
+
+        <sources>
+            <file
+                subdir="sources"
+                src="libbsd-0.12.2.tar.xz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/libb/libbsd/libbsd_0.12.2.orig.tar.xz"
+                sha256sum="b88cc9163d0c652aaf39a99991d974ddba1c3a9711db8f1b5838af2a14731014"
+            />
+        </sources>
+
+        <requires>
+            <package name="libmd-dev"/>
+            <package name="bsd-compat-headers" if="musl"/>
+        </requires>
+
+        <xi:include href="rules.xml"/>
+    </source>
+
+    <xi:include href="libbsd0.xml"/>
+    <xi:include href="libbsd-dev.xml"/>
+
+    <xi:include href="changelog.xml"/>
+</control>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libbsd0" section="libs">
+    <description>
+        <summary>utility functions from BSD systems - shared library</summary>
+        <p>
+        This library provides some C functions that are commonly available on
+        BSD systems but not on others like GNU systems.
+        </p>
+        <p>
+        For a detailed list of the provided functions, please see the libbsd-dev
+        package description.
+        </p>
+    </description>
+    <contents>
+        <file src="${prefix}/lib/libbsd.so.*"/>
+    </contents>
+</package>

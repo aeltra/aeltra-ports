@@ -1,0 +1,574 @@
+<copyright>
+    <files license="BSD-3-clause">
+        <file src="*"/>
+        <copyright-notice><![CDATA[
+Copyright © 2004-2024 Guillem Jover <guillem@hadrons.org>
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-3-clause">
+        <file src="include/bsd/err.h"/>
+        <file src="include/bsd/stdlib.h"/>
+        <file src="include/bsd/sys/param.h"/>
+        <file src="include/bsd/unistd.h"/>
+        <file src="src/bsd_getopt.c"/>
+        <file src="src/err.c"/>
+        <file src="src/fgetln.c"/>
+        <file src="src/progname.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 2005, 2008-2012, 2019 Guillem Jover <guillem@hadrons.org>
+Copyright © 2005 Hector Garcia Alvarez
+Copyright © 2005 Aurelien Jarno
+Copyright © 2006 Robert Millan
+Copyright © 2018 Facebook, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-3-clause-Regents">
+        <file src="include/bsd/netinet/ip_icmp.h"/>
+        <file src="include/bsd/sys/bitstring.h"/>
+        <file src="include/bsd/sys/queue.h"/>
+        <file src="include/bsd/sys/time.h"/>
+        <file src="include/bsd/timeconv.h"/>
+        <file src="include/bsd/vis.h"/>
+        <file src="man/bitstring.3bsd"/>
+        <file src="man/errc.3bsd"/>
+        <file src="man/explicit_bzero.3bsd"/>
+        <file src="man/fgetln.3bsd"/>
+        <file src="man/fgetwln.3bsd"/>
+        <file src="man/fpurge.3bsd"/>
+        <file src="man/funopen.3bsd"/>
+        <file src="man/getbsize.3bsd"/>
+        <file src="man/heapsort.3bsd"/>
+        <file src="man/nlist.3bsd"/>
+        <file src="man/pwcache.3bsd"/>
+        <file src="man/queue.3bsd"/>
+        <file src="man/radixsort.3bsd"/>
+        <file src="man/reallocarray.3bsd"/>
+        <file src="man/reallocf.3bsd"/>
+        <file src="man/setmode.3bsd"/>
+        <file src="man/strmode.3bsd"/>
+        <file src="man/strnstr.3bsd"/>
+        <file src="man/strtoi.3bsd"/>
+        <file src="man/strtou.3bsd"/>
+        <file src="man/unvis.3bsd"/>
+        <file src="man/vis.3bsd"/>
+        <file src="man/wcslcpy.3bsd"/>
+        <file src="src/getbsize.c"/>
+        <file src="src/heapsort.c"/>
+        <file src="src/merge.c"/>
+        <file src="src/nlist.c"/>
+        <file src="src/pwcache.c"/>
+        <file src="src/radixsort.c"/>
+        <file src="src/setmode.c"/>
+        <file src="src/strmode.c"/>
+        <file src="src/strnstr.c"/>
+        <file src="src/strtoi.c"/>
+        <file src="src/strtou.c"/>
+        <file src="src/unvis.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 1980, 1982, 1986, 1989-1994
+The Regents of the University of California.  All rights reserved.
+Copyright © 1992 Keith Muller.
+Copyright © 2001 Mike Barcroft <mike@FreeBSD.org>
+.
+Some code is derived from software contributed to Berkeley by
+the American National Standards Committee X3, on Information
+Processing Systems.
+.
+Some code is derived from software contributed to Berkeley by
+Peter McIlroy.
+.
+Some code is derived from software contributed to Berkeley by
+Ronnie Kon at Mindcraft Inc., Kevin Lew and Elmer Yglesias.
+.
+Some code is derived from software contributed to Berkeley by
+Dave Borman at Cray Research, Inc.
+.
+Some code is derived from software contributed to Berkeley by
+Paul Vixie.
+.
+Some code is derived from software contributed to Berkeley by
+Chris Torek.
+.
+Copyright © UNIX System Laboratories, Inc.
+All or some portions of this file are derived from material licensed
+to the University of California by American Telephone and Telegraph
+Co. or Unix System Laboratories, Inc. and are reproduced herein with
+the permission of UNIX System Laboratories, Inc.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-3-clause-Regents and BSD-2-clause-NetBSD">
+        <file src="src/vis.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 1989, 1993
+The Regents of the University of California.  All rights reserved.
+.
+Copyright © 1999, 2005 The NetBSD Foundation, Inc.
+All rights reserved.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-3-clause-author">
+        <file src="include/bsd/libutil.h"/>
+        <copyright-notice><![CDATA[
+Copyright © 1996  Peter Wemm <peter@FreeBSD.org>.
+All rights reserved.
+Copyright © 2002 Networks Associates Technology, Inc.
+All rights reserved.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-3-clause-John-Birrell">
+        <file src="man/timeradd.3bsd"/>
+        <copyright-notice><![CDATA[
+Copyright © 2009 Jukka Ruohonen <jruohonen@iki.fi>
+Copyright © 1999 Kelly Yancey <kbyanc@posi.net>
+All rights reserved.
+        ]]></copyright-notice>
+        <license><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. Neither the name of the author nor the names of any co-contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY JOHN BIRRELL AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+        ]]></license>
+    </files>
+    <files license="BSD-5-clause-Peter-Wemm">
+        <file src="man/setproctitle.3bsd"/>
+        <copyright-notice><![CDATA[
+Copyright © 1995 Peter Wemm <peter@FreeBSD.org>
+All rights reserved.
+        ]]></copyright-notice>
+        <license><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, is permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice immediately at the beginning of the file, without modification,
+   this list of conditions, and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. This work was done expressly for inclusion into FreeBSD.  Other use
+   is permitted provided this notation is included.
+4. Absolutely no warranty of function or purpose is made by the author
+   Peter Wemm.
+5. Modifications may be freely made to this file providing the above
+   conditions are met.
+        ]]></license>
+    </files>
+    <files license="BSD-2-clause-NetBSD">
+        <file src="include/bsd/stringlist.h"/>
+        <file src="man/arc4random.3bsd"/>
+        <file src="man/fmtcheck.3bsd"/>
+        <file src="man/humanize_number.3bsd"/>
+        <file src="man/stringlist.3bsd"/>
+        <file src="src/fmtcheck.c"/>
+        <file src="src/humanize_number.c"/>
+        <file src="src/stringlist.c"/>
+        <file src="src/strtonum.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 1994, 1997-2000, 2002, 2008, 2010, 2014
+The NetBSD Foundation, Inc.
+Copyright © 2013 John-Mark Gurney <jmg@FreeBSD.org>
+All rights reserved.
+.
+Copyright © 2014 The NetBSD Foundation, Inc.
+All rights reserved.
+.
+Some code was derived from software contributed to The NetBSD Foundation
+by Taylor R. Campbell.
+.
+Some code was contributed to The NetBSD Foundation by Allen Briggs.
+.
+Some code was contributed to The NetBSD Foundation by Luke Mewburn.
+.
+Some code is derived from software contributed to The NetBSD Foundation
+by Jason R. Thorpe of the Numerical Aerospace Simulation Facility,
+NASA Ames Research Center, by Luke Mewburn and by Tomas Svensson.
+.
+Some code is derived from software contributed to The NetBSD Foundation
+by Julio M. Merino Vidal, developed as part of Google's Summer of Code
+2005 program.
+.
+Some code is derived from software contributed to The NetBSD Foundation
+by Christos Zoulas.
+.
+Some code is derived from software contributed to The NetBSD Foundation
+by Jukka Ruohonen.
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-2-clause">
+        <file src="include/bsd/sys/endian.h"/>
+        <file src="man/byteorder.3bsd"/>
+        <file src="man/closefrom.3bsd"/>
+        <file src="man/expand_number.3bsd"/>
+        <file src="man/flopen.3bsd"/>
+        <file src="man/getpeereid.3bsd"/>
+        <file src="man/pidfile.3bsd"/>
+        <file src="src/expand_number.c"/>
+        <file src="src/pidfile.c"/>
+        <file src="src/reallocf.c"/>
+        <file src="src/timeconv.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 1998, M. Warner Losh <imp@freebsd.org>
+All rights reserved.
+.
+Copyright © 2001 Dima Dorfman.
+All rights reserved.
+.
+Copyright © 2001 FreeBSD Inc.
+All rights reserved.
+.
+Copyright © 2002 Thomas Moestl <tmm@FreeBSD.org>
+All rights reserved.
+.
+Copyright © 2002 Mike Barcroft <mike@FreeBSD.org>
+All rights reserved.
+.
+Copyright © 2005 Pawel Jakub Dawidek <pjd@FreeBSD.org>
+All rights reserved.
+.
+Copyright © 2005 Colin Percival
+All rights reserved.
+.
+Copyright © 2007 Eric Anderson <anderson@FreeBSD.org>
+Copyright © 2007 Pawel Jakub Dawidek <pjd@FreeBSD.org>
+All rights reserved.
+.
+Copyright © 2007 Dag-Erling Coïdan Smørgrav
+All rights reserved.
+.
+Copyright © 2009 Advanced Computing Technologies LLC
+All rights reserved.
+.
+Copyright © 2011 Guillem Jover <guillem@hadrons.org>
+        ]]></copyright-notice>
+    </files>
+    <files license="BSD-2-clause-verbatim">
+        <file src="src/flopen.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 2007-2009 Dag-Erling Coïdan Smørgrav
+All rights reserved.
+        ]]></copyright-notice>
+        <license><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer
+   in this position and unchanged.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+        ]]></license>
+    </files>
+    <files license="BSD-2-clause-author">
+        <file src="include/bsd/sys/tree.h"/>
+        <file src="man/fparseln.3bsd"/>
+        <file src="man/tree.3bsd"/>
+        <file src="src/fparseln.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 1997 Christos Zoulas.
+All rights reserved.
+.
+Copyright © 2002 Niels Provos <provos@citi.umich.edu>
+All rights reserved.
+        ]]></copyright-notice>
+    </files>
+    <files license="ISC">
+        <file src="include/bsd/readpassphrase.h"/>
+        <file src="man/readpassphrase.3bsd"/>
+        <file src="man/strlcpy.3bsd"/>
+        <file src="man/strtonum.3bsd"/>
+        <file src="src/arc4random.c"/>
+        <file src="src/arc4random_linux.h"/>
+        <file src="src/arc4random_uniform.c"/>
+        <file src="src/arc4random_unix.h"/>
+        <file src="src/arc4random_win.h"/>
+        <file src="src/closefrom.c"/>
+        <file src="src/freezero.c"/>
+        <file src="src/getentropy_aix.c"/>
+        <file src="src/getentropy_bsd.c"/>
+        <file src="src/getentropy_hpux.c"/>
+        <file src="src/getentropy_hurd.c"/>
+        <file src="src/getentropy_linux.c"/>
+        <file src="src/getentropy_osx.c"/>
+        <file src="src/getentropy_solaris.c"/>
+        <file src="src/getentropy_win.c"/>
+        <file src="src/readpassphrase.c"/>
+        <file src="src/reallocarray.c"/>
+        <file src="src/recallocarray.c"/>
+        <file src="src/strlcat.c"/>
+        <file src="src/strlcpy.c"/>
+        <file src="test/explicit_bzero.c"/>
+        <file src="test/strtonum.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 2004 Ted Unangst and Todd Miller
+All rights reserved.
+.
+Copyright © 1996 David Mazieres <dm@uun.org>
+Copyright © 1998, 2000-2002, 2004-2005, 2007, 2010, 2012-2015
+Todd C. Miller <Todd.Miller@courtesan.com>
+Copyright © 2004 Ted Unangst
+Copyright © 2004 Otto Moerbeek <otto@drijf.net>
+Copyright © 2008 Damien Miller <djm@openbsd.org>
+Copyright © 2008, 2010-2011, 2016-2017 Otto Moerbeek <otto@drijf.net>
+Copyright © 2013 Markus Friedl <markus@openbsd.org>
+Copyright © 2014 Bob Beck <beck@obtuse.com>
+Copyright © 2014 Brent Cook <bcook@openbsd.org>
+Copyright © 2014 Pawel Jakub Dawidek <pjd@FreeBSD.org>
+Copyright © 2014 Theo de Raadt <deraadt@openbsd.org>
+Copyright © 2014 Google Inc.
+Copyright © 2015 Michael Felt <aixtools@gmail.com>
+Copyright © 2015, 2022 Guillem Jover <guillem@hadrons.org>
+        ]]></copyright-notice>
+        <license><![CDATA[
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+        ]]></license>
+    </files>
+    <files license="ISC-Original">
+        <file src="src/inet_net_pton.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 1996 by Internet Software Consortium.
+        ]]></copyright-notice>
+        <license><![CDATA[
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND INTERNET SOFTWARE CONSORTIUM DISCLAIMS
+ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES
+OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL INTERNET SOFTWARE
+CONSORTIUM BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS
+ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
+SOFTWARE.
+        ]]></license>
+    </files>
+    <files license="Expat">
+        <file src="src/setproctitle.c"/>
+        <copyright-notice><![CDATA[
+Copyright © 2010 William Ahern
+Copyright © 2012 Guillem Jover <guillem@hadrons.org>
+        ]]></copyright-notice>
+        <license><![CDATA[
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+        ]]></license>
+    </files>
+    <files license="public-domain">
+        <file src="src/explicit_bzero.c"/>
+        <file src="src/chacha_private.h"/>
+        <copyright-notice><![CDATA[
+None
+        ]]></copyright-notice>
+        <license><![CDATA[
+Public domain.
+        ]]></license>
+    </files>
+    <files license="Beerware">
+        <file src="man/mdX.3bsd"/>
+        <copyright-notice><![CDATA[
+None
+        ]]></copyright-notice>
+        <license><![CDATA[
+"THE BEER-WARE LICENSE" (Revision 42):
+<phk@login.dkuug.dk> wrote this file.  As long as you retain this notice you
+can do whatever you want with this stuff. If we meet some day, and you think
+this stuff is worth it, you can buy me a beer in return.   Poul-Henning Kamp
+        ]]></license>
+    </files>
+    <license handle="BSD-3-clause-Regents"><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. Neither the name of the University nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+    ]]></license>
+    <license handle="BSD-3-clause-author"><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, is permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of the author may not be used to endorse or promote
+   products derived from this software without specific prior written
+   permission.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+    ]]></license>
+    <license handle="BSD-3-clause"><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of the author may not be used to endorse or promote products
+   derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL
+THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    ]]></license>
+    <license handle="BSD-2-clause-NetBSD"><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
+``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+    ]]></license>
+    <license handle="BSD-2-clause-author"><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    ]]></license>
+    <license handle="BSD-2-clause"><![CDATA[
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+    ]]></license>
+</copyright>
