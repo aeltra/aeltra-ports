@@ -128,7 +128,8 @@ What goes into packages:
 * Put every source archive that a recipe names into the local archive
   too, also when the recipe has an `upstream-src` and for our own
   projects: `<letter>/<source name>/<version>/` below
-  `~/Aeltra/repo/pasteur/core/sources`. A bootstrap serves this folder
+  `~/Aeltra/repo/pasteur/core/sources`, with the letter of the recipe
+  folder (`c/libcap2`, not `l/libcap2`). A bootstrap serves this folder
   to aeltra-pack. Compare the checksum with the one in the recipe. If a
   file is missing, the build depends on the upstream server, and a
   single failed download stops it.
