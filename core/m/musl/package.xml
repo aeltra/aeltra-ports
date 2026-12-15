@@ -54,7 +54,6 @@
                 <file src="patches/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch"/>
                 <file src="patches/handle-aux-at_base.patch"/>
                 <!-- Ours. -->
-                <file src="patches/musl-cdefs.patch"/>
                 <file src="patches/add-libssp-nonshared.patch"/>
                 <file src="patches/no-stack-probing-in-build-box.patch"/>
             </patchset>
