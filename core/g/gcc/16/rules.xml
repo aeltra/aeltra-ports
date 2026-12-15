@@ -120,6 +120,21 @@ esac
     <build>
     <![CDATA[
 
+# The libraries of the target are configured while make runs. The top level
+# gives them the flags for the target, but not those for Fortran: libgfortran
+# would take the flags of the host from the environment, which are not those
+# of the target when building the cross tools. Same flags as for C.
+FCFLAGS="-g -O2 -ffile-prefix-map=$AELTRA_WORK_DIR=."
+
+case "$AELTRA_TARGET_TYPE" in
+    aarch64-*)
+        FCFLAGS="$FCFLAGS -mbranch-protection=standard"
+        ;;
+esac
+
+export FCFLAGS
+unset FFLAGS
+
 # HACK: to disable compilation of DFP support in libgcc
 case "$AELTRA_TARGET_TYPE" in
     powerpc*)

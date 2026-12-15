@@ -28,6 +28,8 @@
             in Alpine</li>
             <li>The cross tools build the C libraries of the target with the
             cross compiler, not with the cc of the target</li>
+            <li>libgfortran is built with the Fortran flags for the target,
+            the same as for C</li>
         </changeset>
     </release>
     <release version="10.2.1" revision="6bolt1" upstream-version="10.2.1-6"
