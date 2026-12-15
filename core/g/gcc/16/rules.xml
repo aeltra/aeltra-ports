@@ -7,6 +7,11 @@ if [ "$AELTRA_BUILD_FOR" = "cross-tools" ]; then
     EXTRA_OPTS="--build=$AELTRA_BUILD_TYPE --with-sysroot=/
         --with-ld=/tools/bin/${AELTRA_TARGET_TYPE}-ld
         --with-as=/tools/bin/${AELTRA_TARGET_TYPE}-as"
+
+    # The machine of the build is the target here, so configure would take
+    # the plain cc for the C libraries of the target, the compiler of the
+    # target that runs under emulation. The cross compiler does the same.
+    export CC_FOR_TARGET="${AELTRA_TARGET_TYPE}-gcc"
 elif [ "$AELTRA_BUILD_FOR" = "tools" ]; then
     EXTRA_OPTS="--build=$AELTRA_BUILD_TYPE --with-sysroot=/tools
         --with-ld=/tools/bin/${AELTRA_TARGET_TYPE}-ld
