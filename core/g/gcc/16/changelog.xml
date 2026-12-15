@@ -21,7 +21,8 @@
             <li>Branch protection on aarch64, as in Debian</li>
             <li>
                 Fortran: gfortran-16, libgfortran5, libgfortran-16-dev, and
-                libquadmath0 on x86_64 and powerpc64le
+                libquadmath0 on x86_64 and powerpc64le. Every build requires
+                the Fortran compiler for its target.
             </li>
             <li>On musl, look for the headers of fortify-headers first, as
             in Alpine</li>

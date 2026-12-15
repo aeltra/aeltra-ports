@@ -177,11 +177,13 @@
             <package name="libgmp-dev"/>
             <package name="pkg-config"/>
             <!--
-              - The libraries of the target are built with the compilers for
-              - the target that are installed, not with those just built. For
-              - Fortran that is this package, in a build box too.
+              - All three builds are cross builds: the libraries for the
+              - target are built with the compilers for it that are installed,
+              - not with those just built. For Fortran that is this package
+              - (tools-gfortran-16 when building for the tools folder), in a
+              - build box too.
              -->
-            <package name="gfortran-16" if="target-build"/>
+            <package name="gfortran-16"/>
         </requires>
 
         <xi:include href="rules.xml"/>
