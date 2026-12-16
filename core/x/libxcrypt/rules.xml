@@ -3,14 +3,20 @@
     <prepare>
     <![CDATA[
 
+# autogen.sh turns the warnings of autoreconf into errors.
 cd "$AELTRA_SOURCE_DIR"
-./autogen.sh
+autoreconf -fi
 
+# The options of Debian's rules: the interfaces of glibc's libcrypt, but no
+# xcrypt.h and libxcrypt.
 cd "$AELTRA_BUILD_DIR"
 "$AELTRA_SOURCE_DIR/configure" \
     --prefix="$AELTRA_INSTALL_PREFIX" \
     --build="$AELTRA_HOST_TYPE" \
     --host="$AELTRA_HOST_TYPE" \
+    --disable-werror \
+    --disable-xcrypt-compat-files \
+    --enable-obsolete-api=glibc \
     --disable-nls
 
     ]]>

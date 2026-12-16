@@ -19,21 +19,20 @@
         <sources>
             <file 
                 subdir="sources"
-                src="libxcrypt-4.4.18.tar.xz"
-                upstream-src="http://ftp.debian.org/debian/pool/main/libx/libxcrypt/libxcrypt_4.4.18.orig.tar.xz"
-                sha256sum="4cd2a06e98519d57a5572ee8885b6cc23c70a559d234c161d3f22c487edaa3fa"
+                src="libxcrypt-4.5.2+20251210.tar.xz"
+                upstream-src="http://ftp.debian.org/debian/pool/main/libx/libxcrypt/libxcrypt_4.5.2+20251210.orig.tar.xz"
+                sha256sum="86e09f99b5a55d922d9fbdd4107fbe8c9a9602022266b5f8bc5c50a86ff248d7"
             />
             <file 
                 subdir="patches"
-                src="debian-patches-4.tar.gz"
+                src="debian-patches-1.tar.gz"
                 upstream-src=""
-                sha256sum="a664841d0b5d8051e1fafa11de842a36b9ae69a257f46846f89fc5839fa173c1"
+                sha256sum="db873a38abae1b36118b2d4c86a3fbbfcec6282131f9aa986d1685c245a03109"
             />
         </sources>
 
         <patches>
             <patchset subdir="sources">
-                <file src="patches/commit-86d1e4e"/>
                 <file src="patches/include_ltdlm4"/>
             </patchset>
         </patches>
@@ -42,7 +41,7 @@
             <package name="autoconf"/>
             <package name="automake"/>
             <package name="libtool"/>
-            <package name="pkg-config"/>
+            <package name="pkgconf"/>
         </requires>
 
         <xi:include href="rules.xml"/>
