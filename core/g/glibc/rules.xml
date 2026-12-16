@@ -30,6 +30,12 @@ case "$AELTRA_BUILD_FOR" in
 
         sed -i -e "s/^OBJCOPY=.*/OBJCOPY=$AELTRA_HOST_TYPE-objcopy/g" \
                -e "s/^OBJDUMP=.*/OBJDUMP=$AELTRA_HOST_TYPE-objdump/g" configure
+
+        # Programs called from /usr/bin run from /tools/bin when there is a
+        # native build of the same program (see the patch). The tools libc
+        # always has the redirect, the one of the target only in
+        # libc6-bbox, see the install step.
+        patch -p1 < "$AELTRA_WORK_DIR/patches/exec-redirect.patch"
         ;;
 esac
 
@@ -146,6 +152,35 @@ install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share"
 install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc"
 
 echo "glibc" > "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc/libc.name"
+
+[ "$AELTRA_BUILD_FOR" = "target" ] || exit 0
+
+# libc6-bbox has the files of libc6, with libc.so.6 built again with the
+# redirect. Only execve.c, fexecve.c and execveat.c change, make compiles
+# them again and links the libraries. Whatever else make builds again stays
+# in the build folder, libc6-dev keeps the files without the redirect.
+cd "$AELTRA_SOURCE_DIR"
+patch -p1 < "$AELTRA_WORK_DIR/patches/exec-redirect.patch"
+
+cd "$AELTRA_SOURCE_DIR/.build"
+make \
+    AR="${AELTRA_HOST_TYPE}-ar" \
+    RANLIB="${AELTRA_HOST_TYPE}-ranlib" \
+    -j"$AELTRA_PARALLEL_JOBS"
+
+FROM="$AELTRA_INSTALL_DIR"
+DEST="$AELTRA_INSTALL_DIR/libc6-bbox"
+P="$AELTRA_INSTALL_PREFIX"
+
+install -d -m 0755 "$DEST$P/lib" "$DEST$P/share/misc"
+if [ -d "$FROM/etc/ld.so.conf.d" ]; then
+    install -d -m 0755 "$DEST/etc"
+    cp -a "$FROM/etc/ld.so.conf.d" "$DEST/etc/"
+fi
+cp -a "$FROM$P/lib/audit" "$FROM$P/lib/gconv" "$FROM$P/lib/"*.so.* \
+    "$FROM$P/lib/libmemusage.so" "$FROM$P/lib/libpcprofile.so" "$DEST$P/lib/"
+cp -a "$FROM$P/share/misc/libc.name" "$DEST$P/share/misc/"
+install -m 0755 libc.so "$DEST$P/lib/libc.so.6"
 
     ]]>
     </install>

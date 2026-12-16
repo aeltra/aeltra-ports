@@ -33,6 +33,14 @@
                 upstream-src=""
                 sha256sum="bbebfc6492c61b41ae5ec7fbaca10155424664b5e0df289466ab09dd5f0cc662"
             />
+            <!-- The exec redirect and its test. Not in the patches below,
+                 rules.xml applies it to the builds that have it. -->
+            <file
+                subdir="patches"
+                src="aeltra-patches-1.tar.gz"
+                upstream-src=""
+                sha256sum="3946cfb20c37077802d31b2a0a63c3400e280c58e5519505dcd3f17795a4501e"
+            />
         </sources>
 
         <patches>
@@ -162,6 +170,7 @@
     <xi:include href="libc-devtools.xml"/>
     <xi:include href="locales.xml"/>
     <xi:include href="libc6.xml"/>
+    <xi:include href="libc6-bbox.xml"/>
     <xi:include href="libc6-dev.xml"/>
 
     <!-- musl -->

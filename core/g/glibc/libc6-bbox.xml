@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="libc6-bbox" section="libs" if="glibc and target-build">
+    <description>
+        <summary>GNU C Library: Shared libraries</summary>
+        <p>
+        Contains the standard libraries that are used by nearly all programs on
+        the system. This package includes shared versions of the standard C library
+        and the standard math library, as well as many others.
+        </p>
+        <p>
+        Built with the exec redirect for build-box targets: a program run by
+        its path below /usr, for which the tools folder has a native build,
+        runs from there. aept installs it in place of libc6 in a build-box
+        target.
+        </p>
+    </description>
+
+    <provides>
+        <package name="libc6" version="=="/>
+        <package name="libc"/>
+    </provides>
+
+    <conflicts>
+        <package name="libc6"/>
+    </conflicts>
+
+    <replaces>
+        <package name="libc6"/>
+    </replaces>
+
+    <requires>
+        <package name="base-files"/>
+        <package name="libgcc"/>
+        <package name="libcrypt1"/>
+    </requires>
+
+    <contents subdir="libc6-bbox">
+        <file src="/etc/ld.so.conf.d/*.conf"/>
+        <file src="${prefix}/lib/audit"/>
+        <file src="${prefix}/lib/gconv"/>
+
+        <file src="${prefix}/lib/ld*.so.*" mode="0755"/>
+        <file src="${prefix}/lib/libc.so.6" mode="0755"/>
+
+        <file src="${prefix}/lib/*.so.*"/>
+
+        <file src="${prefix}/lib/libmemusage.so"/>
+        <file src="${prefix}/lib/libpcprofile.so"/>
+
+        <file src="${prefix}/share/misc/libc.name"/>
+    </contents>
+
+    <maintainer-scripts>
+        <postinst><![CDATA[
+if [ ! -f /etc/nsswitch.conf ]; then
+
+    cat << EOF > /etc/nsswitch.conf
+passwd:         files
+group:          files
+shadow:         files
+gshadow:        files
+
+hosts:          files dns
+networks:       files
+
+protocols:      db files
+services:       db files
+ethers:         db files
+rpc:            db files
+
+netgroup:       nis
+EOF
+
+fi
+        ]]></postinst>
+    </maintainer-scripts>
+</package>
