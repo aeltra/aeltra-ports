@@ -35,7 +35,13 @@ make DESTDIR="$AELTRA_INSTALL_DIR" MAKEINFO=true install
 
 # locate is only packaged for the target. Debian names locate and updatedb
 # *.findutils for its alternatives, here they keep their names.
-install -d "$AELTRA_INSTALL_DIR/var/cache/locate"
+if [ "$AELTRA_BUILD_FOR" = "tools" ]; then
+    rm -f "$AELTRA_INSTALL_DIR$AELTRA_INSTALL_PREFIX/bin/locate" \
+        "$AELTRA_INSTALL_DIR$AELTRA_INSTALL_PREFIX/bin/updatedb" \
+        "$AELTRA_INSTALL_DIR$AELTRA_INSTALL_PREFIX/libexec/frcode"
+else
+    install -d "$AELTRA_INSTALL_DIR/var/cache/locate"
+fi
 
     ]]>
     </install>

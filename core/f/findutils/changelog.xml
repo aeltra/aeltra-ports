@@ -5,6 +5,7 @@
         date="2026-12-14 01:04:28+03:00">
         <changeset>
             <li>New package, the version of Debian Forky, locate is a package of its own</li>
+            <li>The tools build leaves locate out</li>
         </changeset>
     </release>
 </changelog>
