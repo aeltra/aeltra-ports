@@ -24,6 +24,12 @@ else
         --with-as=/usr/bin/${AELTRA_TARGET_TYPE}-as"
 fi
 
+# The Fortran compiler for the target is the installed one. libgomp builds
+# its Fortran modules only if the first word of GFORTRAN is a file, a name
+# that is looked up in PATH is not enough.
+GFORTRAN_FOR_TARGET="`command -v ${AELTRA_TARGET_TYPE}-gfortran`"
+export GFORTRAN_FOR_TARGET
+
 cd "$AELTRA_SOURCE_DIR"
 
 if [ "$AELTRA_BUILD_FOR" = "tools" ]; then

@@ -30,6 +30,8 @@
             cross compiler, not with the cc of the target</li>
             <li>libgfortran is built with the Fortran flags for the target,
             the same as for C</li>
+            <li>libgomp is built with Fortran, gfortran-16 has the OpenMP and
+            OpenACC modules</li>
         </changeset>
     </release>
     <release version="10.2.1" revision="6bolt1" upstream-version="10.2.1-6"
