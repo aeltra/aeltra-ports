@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="0.12.2" revision="1" maintainer="Tobias Koch"
+        email="tobias.koch@gmail.com" date="2026-12-17 20:51:44+03:00">
+        <changeset>
+            <li>New upstream release</li>
+            <li>--force-depends installs a package whose dependency cannot
+                be met, instead of leaving the package out</li>
+        </changeset>
+    </release>
     <release version="0.12.1" revision="1" maintainer="Tobias Koch"
         email="tobias.koch@gmail.com" date="2026-12-10 17:42:05+03:00">
         <changeset>
