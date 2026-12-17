@@ -9,8 +9,8 @@
             perl-modules-5.44</li>
             <li>Build without Berkeley DB</li>
             <li>The Configure answers for the perl of the tools folder come
-            as a file of their own, with the script that generates
-            them</li>
+            as files of their own, one per C library, with the script that
+            generates them</li>
             <li>
                 Build with the compiler flags of the distribution, also the
                 extensions of other packages

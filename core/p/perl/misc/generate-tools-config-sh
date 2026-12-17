@@ -1,10 +1,10 @@
 #!/bin/sh -e
 #
-# Generates extra/config.sh-tools, the answers of Configure for the perl of
-# the tools folder. The bootstrap (scripts/2/tools-perl in aeltra-bootstrap)
-# cross-compiles that perl and cannot run Configure, because the programs
-# Configure builds ask for the loader in /tools/lib, which does not exist on
-# the bootstrap host.
+# Generates extra/config.sh-tools-<musl|gnu>, the answers of Configure for
+# the perl of the tools folder. The bootstrap (scripts/2/tools-perl in
+# aeltra-bootstrap) cross-compiles that perl and cannot run Configure,
+# because the programs Configure builds ask for the loader in /tools/lib,
+# which does not exist on the bootstrap host.
 #
 # This script runs Configure anyway. The tools are built for the machine the
 # bootstrap runs on, so the test programs do start once they are linked with
@@ -14,11 +14,13 @@
 # Run it in a perl source tree with all patches of the recipe applied, with a
 # bootstrap that has finished stage 1:
 #
-#   generate-tools-config-sh <bootstrap work dir> <musl|gnu> > config.sh-tools
+#   generate-tools-config-sh <bootstrap work dir> <musl|gnu> \
+#       > config.sh-tools-<musl|gnu>
 #
-# Pack the result as extra/config.sh-tools into aeltra-files-<n>.tar.gz. It
-# is measured against one C library: check it against the other one before
-# it is used there.
+# The bootstrap work dir is one of that C library. Pack the result into
+# aeltra-files-<n>.tar.gz, next to the file of the other C library. The
+# answers differ between the two in many places (LC_ALL, signals, the
+# reentrant functions), one file cannot serve both.
 #
 
 if [ $# -ne 2 ] || [ ! -x ./Configure ]; then
@@ -54,8 +56,9 @@ case "$LIBC_VENDOR" in
         ln -s "$SYSROOT_DIR/tools/lib/libc.so" "$LOADER"
         ;;
     *)
-        LOADER="`"$TRIPLET-gcc" -print-file-name=ld.so`"
-        LOADER="`readlink -f "$LOADER"`"
+        # The name of the loader depends on the machine
+        # (ld-linux-x86-64.so.2, ld-linux-aarch64.so.1).
+        LOADER="`ls "$SYSROOT_DIR"/tools/lib/ld-linux*.so.* | head -n 1`"
         ;;
 esac
 
