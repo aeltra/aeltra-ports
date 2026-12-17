@@ -7,7 +7,6 @@
         Library.
         </p>
         <ul>
-            <li>memusage, memusagestat: profile a program's memory usage</li>
             <li>mtrace: interpret the malloc trace log</li>
             <li>sotruss: trace shared library calls</li>
             <li>sprof: display shared object profiling data</li>
@@ -15,7 +14,6 @@
     </description>
 
     <contents>
-        <file src="${prefix}/bin/memusage"/>
         <file src="${prefix}/bin/mtrace"/>
         <file src="${prefix}/bin/sotruss"/>
         <file src="${prefix}/bin/sprof"/>

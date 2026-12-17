@@ -137,9 +137,6 @@ if [ -d "$AELTRA_INSTALL_DIR/sbin" ]; then
     rmdir "$AELTRA_INSTALL_DIR/sbin"
 fi
 
-mv "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/sbin/zdump" \
-    "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/bin/zdump"
-
 export I18NPATH="$AELTRA_SOURCE_DIR/localedata"
 export GCONV_PATH="$AELTRA_SOURCE_DIR/.build/iconvdata"
 

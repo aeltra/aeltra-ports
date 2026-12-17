@@ -15,6 +15,8 @@
             <li>The new exec redirect: in the tools build, and for the
             target in libc6-bbox, which aept installs in place of libc6 in
             a build-box target.</li>
+            <li>zdump is installed into /usr/bin by glibc itself. Drop
+            memusage from libc-devtools, it needs libgd.</li>
         </changeset>
     </release>
     <release version="2.31" revision="13+deb11u2bolt1" upstream-version="2.31-13+deb11u2"
