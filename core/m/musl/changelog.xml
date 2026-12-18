@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="1.2.6" revision="6"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-18 10:45:55+03:00">
+        <changeset>
+            <li>Take the newer exec-redirect-test.c of glibc</li>
+            <li>Drop musl-cdefs.patch from the patch tarball</li>
+        </changeset>
+    </release>
     <release version="1.2.6" revision="5"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-12-15 23:02:06+03:00">
