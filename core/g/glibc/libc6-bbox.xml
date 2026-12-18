@@ -47,6 +47,9 @@
         <file src="${prefix}/lib/libmemusage.so"/>
         <file src="${prefix}/lib/libpcprofile.so"/>
 
+        <!-- the default locale of the system, see the rules -->
+        <file src="${prefix}/lib/locale/C.UTF-8"/>
+
         <file src="${prefix}/share/misc/libc.name"/>
     </contents>
 

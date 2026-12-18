@@ -140,6 +140,9 @@ fi
 export I18NPATH="$AELTRA_SOURCE_DIR/localedata"
 export GCONV_PATH="$AELTRA_SOURCE_DIR/.build/iconvdata"
 
+# C.UTF-8 is the default locale of the system (LANG in /etc/locale.conf).
+# glibc does not have it built in. libc6 and libc6-bbox ship it
+# compiled, so that it is there without libc-bin and locales.
 install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/lib/locale/"
 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/bin/localedef" \
     --quiet -c -f UTF-8 -i C \
@@ -169,13 +172,14 @@ FROM="$AELTRA_INSTALL_DIR"
 DEST="$AELTRA_INSTALL_DIR/libc6-bbox"
 P="$AELTRA_INSTALL_PREFIX"
 
-install -d -m 0755 "$DEST$P/lib" "$DEST$P/share/misc"
+install -d -m 0755 "$DEST$P/lib" "$DEST$P/lib/locale" "$DEST$P/share/misc"
 if [ -d "$FROM/etc/ld.so.conf.d" ]; then
     install -d -m 0755 "$DEST/etc"
     cp -a "$FROM/etc/ld.so.conf.d" "$DEST/etc/"
 fi
 cp -a "$FROM$P/lib/audit" "$FROM$P/lib/gconv" "$FROM$P/lib/"*.so.* \
     "$FROM$P/lib/libmemusage.so" "$FROM$P/lib/libpcprofile.so" "$DEST$P/lib/"
+cp -a "$FROM$P/lib/locale/C.UTF-8" "$DEST$P/lib/locale/"
 cp -a "$FROM$P/share/misc/libc.name" "$DEST$P/share/misc/"
 install -m 0755 libc.so "$DEST$P/lib/libc.so.6"
 

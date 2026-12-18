@@ -27,8 +27,6 @@
         <file src="${prefix}/bin/tzselect"/>
         <file src="${prefix}/bin/zdump"/>
 
-        <file src="${prefix}/lib/locale/C.UTF-8"/>
-
         <file src="${prefix}/sbin/iconvconfig"/>
         <file src="${prefix}/sbin/ldconfig"/>
         <file src="${prefix}/sbin/zic"/>

@@ -17,6 +17,8 @@
             a build-box target.</li>
             <li>zdump is installed into /usr/bin by glibc itself. Drop
             memusage from libc-devtools, it needs libgd.</li>
+            <li>C.UTF-8, the default locale, moves from libc-bin to libc6
+            and libc6-bbox.</li>
         </changeset>
     </release>
     <release version="2.31" revision="13+deb11u2bolt1" upstream-version="2.31-13+deb11u2"
