@@ -138,15 +138,49 @@ if [ -d "$AELTRA_INSTALL_DIR/sbin" ]; then
 fi
 
 export I18NPATH="$AELTRA_SOURCE_DIR/localedata"
-export GCONV_PATH="$AELTRA_SOURCE_DIR/.build/iconvdata"
+
+# The compiled locales belong to the version of glibc, and are written in
+# the byte order of the machine localedef runs on. The localedef that was
+# just built runs under emulation when building for another architecture,
+# the one in the tools folder natively. It is used if it is of the same
+# version, the byte order is that of the target.
+GLIBC_VERSION="$(sed -n 's/^#define VERSION "\(.*\)"$/\1/p' \
+    "$AELTRA_SOURCE_DIR/version.h")"
+TOOLS_LOCALEDEF_VERSION="$(/tools/bin/localedef --version 2>/dev/null | \
+    sed -n '1s/.* //p')" || true
+
+if [ -n "$GLIBC_VERSION" ] && \
+        [ "$TOOLS_LOCALEDEF_VERSION" = "$GLIBC_VERSION" ]; then
+    LOCALEDEF="/tools/bin/localedef"
+else
+    LOCALEDEF="$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/bin/localedef"
+    # only the localedef that was just built can load these
+    export GCONV_PATH="$AELTRA_SOURCE_DIR/.build/iconvdata"
+fi
+
+if "$AELTRA_HOST_TYPE-gcc" -dM -E - < /dev/null | \
+        grep -q "__BYTE_ORDER__ __ORDER_BIG_ENDIAN__"; then
+    LOCALEDEF_BYTE_ORDER="--big-endian"
+else
+    LOCALEDEF_BYTE_ORDER="--little-endian"
+fi
 
 # C.UTF-8 is the default locale of the system (LANG in /etc/locale.conf).
 # glibc does not have it built in. libc6 and libc6-bbox ship it
-# compiled, so that it is there without libc-bin and locales.
-install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/lib/locale/"
-"$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/bin/localedef" \
-    --quiet -c -f UTF-8 -i C \
-        "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/lib/locale/C.UTF-8"
+# compiled, so that it is there without libc-bin and locales. localedef
+# is given the path of the folder, a name would be put below the locale
+# folder of that localedef, which for the one of the tools is in /tools.
+# The folder has the codeset normalized, C.utf8, as glibc names it, which
+# it finds for "C.UTF-8" and "C.utf8" alike.
+LOCALE_DIR="$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/lib/locale"
+install -d -m 0755 "$LOCALE_DIR"
+"$LOCALEDEF" --quiet -c --no-archive "$LOCALEDEF_BYTE_ORDER" \
+    -f UTF-8 -i C "$LOCALE_DIR/C.utf8"
+
+# Only UTF-8 locales: of the character maps, only UTF-8 is kept.
+for f in "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/i18n/charmaps"/*; do
+    [ "${f##*/}" = "UTF-8.gz" ] || rm -f "$f"
+done
 
 install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share"
 install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc"
@@ -154,6 +188,51 @@ install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc"
 echo "glibc" > "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc/libc.name"
 
 [ "$AELTRA_BUILD_FOR" = "target" ] || exit 0
+
+# The language packs, locales-<language> (misc/generate-language-packs
+# writes their package files from the same list): every UTF-8 locale of
+# SUPPORTED but C.UTF-8. The entry "<base>.UTF-8<modifier>" becomes the
+# folder "<base>.utf8<modifier>", from the locale source "<base><modifier>".
+# localedef makes hard links to the same files in the other folders. The
+# jobs run in the background, where a failure does not stop the shell, so a
+# failed one leaves its name in a file.
+LOCALEDEF_FAILED="$AELTRA_SOURCE_DIR/.build/localedef-failed"
+rm -f "$LOCALEDEF_FAILED"
+
+compile_locale()
+{
+    "$LOCALEDEF" --quiet --no-archive "$LOCALEDEF_BYTE_ORDER" \
+        -i "$2" -f UTF-8 "$LOCALE_DIR/$1" || \
+        echo "$1" >> "$LOCALEDEF_FAILED"
+}
+
+running=0
+for entry in $(sed -n 's|^\([^#][^/ ]*\)/UTF-8 *\\*$|\1|p' \
+        "$AELTRA_SOURCE_DIR/localedata/SUPPORTED"); do
+    base="${entry%%[.@]*}"
+    case "$entry" in
+        *@*) modifier="@${entry#*@}" ;;
+        *)   modifier="" ;;
+    esac
+
+    if [ "$base" = "C" ]; then
+        continue
+    fi
+
+    compile_locale "$base.utf8$modifier" "$base$modifier" &
+
+    running=$((running + 1))
+    if [ "$running" -ge "$AELTRA_PARALLEL_JOBS" ]; then
+        wait
+        running=0
+    fi
+done
+wait
+
+if [ -f "$LOCALEDEF_FAILED" ]; then
+    echo "localedef failed for:" $(cat "$LOCALEDEF_FAILED") >&2
+    exit 1
+fi
 
 # libc6-bbox has the files of libc6, with libc.so.6 built again with the
 # redirect. Only execve.c, fexecve.c and execveat.c change, make compiles
@@ -179,7 +258,7 @@ if [ -d "$FROM/etc/ld.so.conf.d" ]; then
 fi
 cp -a "$FROM$P/lib/audit" "$FROM$P/lib/gconv" "$FROM$P/lib/"*.so.* \
     "$FROM$P/lib/libmemusage.so" "$FROM$P/lib/libpcprofile.so" "$DEST$P/lib/"
-cp -a "$FROM$P/lib/locale/C.UTF-8" "$DEST$P/lib/locale/"
+cp -a "$FROM$P/lib/locale/C.utf8" "$DEST$P/lib/locale/"
 cp -a "$FROM$P/share/misc/libc.name" "$DEST$P/share/misc/"
 install -m 0755 libc.so "$DEST$P/lib/libc.so.6"
 

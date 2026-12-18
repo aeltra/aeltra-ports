@@ -18,7 +18,10 @@
             <li>zdump is installed into /usr/bin by glibc itself. Drop
             memusage from libc-devtools, it needs libgd.</li>
             <li>C.UTF-8, the default locale, moves from libc-bin to libc6
-            and libc6-bbox.</li>
+            and libc6-bbox, as C.utf8.</li>
+            <li>locales ships only the UTF-8 character map.</li>
+            <li>New language packs locales-&lt;language&gt;, with the
+            compiled UTF-8 locales of each language.</li>
         </changeset>
     </release>
     <release version="2.31" revision="13+deb11u2bolt1" upstream-version="2.31-13+deb11u2"
