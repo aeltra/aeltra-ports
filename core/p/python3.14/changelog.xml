@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release version="3.14.10" revision="1aeltra2" upstream-version="3.14.10-1"
+        maintainer="Tobias Koch" email="tobias.koch@gmail.com"
+        date="2026-12-19 00:14:30+03:00">
+        <changeset>
+            <li>ctypes.util.find_library searches the library folders of the
+            prefix on both C libraries, also for the tools on glibc, in place
+            of the patch of Alpine for musl</li>
+        </changeset>
+    </release>
     <release version="3.14.10" revision="1aeltra1" upstream-version="3.14.10-1"
         maintainer="Tobias Koch" email="tobias.koch@gmail.com"
         date="2026-11-20 16:31:44+03:00">

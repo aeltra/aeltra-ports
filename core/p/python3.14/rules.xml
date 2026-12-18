@@ -9,13 +9,6 @@ cd "$AELTRA_SOURCE_DIR"
 # autoconf-archive and pkgconf.
 autoreconf -vfi
 
-# The patch for musl searches the library folders itself, point it at
-# those of the tools.
-if [ "$AELTRA_BUILD_FOR" = "tools" ]; then
-    sed -i "s@paths = \['/lib', '/usr/local/lib', '/usr/lib'\]@paths = ['/tools/local/lib', '/tools/lib']@" \
-        Lib/ctypes/util.py
-fi
-
 # --without-ensurepip only means that "make install" does not install pip. The
 # module is there, python3 -m venv needs it. As in Debian, it takes the wheel
 # of python3-pip-whl (see the recipe of python-pip).

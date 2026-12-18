@@ -21,8 +21,8 @@
                 sha256sum="de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"/>
             <file src="debian-patches-1.tar.gz" subdir="patches"
                 sha256sum="4fcbb105bace5372144e295b9ad3843057d109f16ad2b0d0f4cf3b0d8394c7fd"/>
-            <file src="aeltra-patches-1.tar.gz" subdir="patches"
-                sha256sum="13dd21254cbf4a27699888d1788e14dd0f261ca618d0294d6aecff30ad696f31"/>
+            <file src="aeltra-patches-2.tar.gz" subdir="patches"
+                sha256sum="30dc67950558fe544b70f6b0c7d98d8af575efe6146569d890237d9cee414a3c"/>
         </sources>
 
         <patches>
@@ -75,7 +75,7 @@
                 <file src="patches/python314-openssl4-4.patch"/>
                 <file src="patches/python314-openssl4-5.patch"/>
                 <!-- Aeltra OS -->
-                <file src="patches/musl-find-library.diff" if="musl"/>
+                <file src="patches/ctypes-find-library.diff"/>
             </patchset>
         </patches>
 
