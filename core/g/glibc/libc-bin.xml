@@ -30,5 +30,17 @@
         <file src="${prefix}/sbin/iconvconfig"/>
         <file src="${prefix}/sbin/ldconfig"/>
         <file src="${prefix}/sbin/zic"/>
+
+        <!-- the default of /etc/nsswitch.conf, see the rules -->
+        <file src="${prefix}/share/libc-bin/nsswitch.conf"/>
     </contents>
+
+    <maintainer-scripts>
+        <postinst><![CDATA[
+# Not for the tools folder: /etc belongs to the system.
+if [ "$AELTRA_INSTALL_PREFIX" = "/usr" ] && [ ! -e /etc/nsswitch.conf ]; then
+    cp /usr/share/libc-bin/nsswitch.conf /etc/nsswitch.conf
+fi
+        ]]></postinst>
+    </maintainer-scripts>
 </package>

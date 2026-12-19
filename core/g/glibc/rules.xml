@@ -187,6 +187,27 @@ install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc"
 
 echo "glibc" > "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/misc/libc.name"
 
+# The default of /etc/nsswitch.conf, which the postinst of libc-bin copies
+# there if there is none, as in Debian. libc6 has no maintainer script: it
+# would need the shell, which needs libc6.
+install -d -m 0755 "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/libc-bin"
+cat << EOF > "$AELTRA_INSTALL_DIR/$AELTRA_INSTALL_PREFIX/share/libc-bin/nsswitch.conf"
+passwd:         files
+group:          files
+shadow:         files
+gshadow:        files
+
+hosts:          files dns
+networks:       files
+
+protocols:      db files
+services:       db files
+ethers:         db files
+rpc:            db files
+
+netgroup:       nis
+EOF
+
 [ "$AELTRA_BUILD_FOR" = "target" ] || exit 0
 
 # The language packs, locales-<language> (misc/generate-language-packs
