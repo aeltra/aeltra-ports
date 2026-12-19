@@ -8,7 +8,8 @@
 # name of each language from the locale sources.
 #
 # Run it on the sources of the glibc version of the recipe, whenever it is
-# updated:
+# updated, with the patches of the recipe applied (aeltra-pack --unpack):
+# they add locales to SUPPORTED, such as eu_FR.
 #
 #   generate-language-packs <glibc source dir> > language-packs.xml
 #
@@ -120,7 +121,7 @@ def glibc_version(source_dir):
 def main():
     if len(sys.argv) != 2:
         sys.stderr.write(
-            "usage: generate-language-packs <glibc source dir>\n"
+            "usage: generate-language-packs <patched glibc source dir>\n"
         )
         return 1
 

@@ -941,7 +941,8 @@ glibc 2.43. Do not edit, run the script again instead.
         <description>
             <summary>GNU C Library: locales for Basque</summary>
             <p>
-            The compiled UTF-8 locales of Basque (eu): eu_ES.UTF-8.
+            The compiled UTF-8 locales of Basque (eu): eu_ES.UTF-8,
+            eu_FR.UTF-8.
             </p>
         </description>
 
@@ -951,6 +952,7 @@ glibc 2.43. Do not edit, run the script again instead.
 
         <contents>
             <file src="${prefix}/lib/locale/eu_ES.utf8"/>
+            <file src="${prefix}/lib/locale/eu_FR.utf8"/>
         </contents>
     </package>
 
