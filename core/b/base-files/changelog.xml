@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <release epoch="1" version="99.99.1" revision="1" maintainer="Tobias Koch"
+      email="tobias.koch@gmail.com" date="2026-12-22 01:42:59+03:00">
+        <changeset>
+            <li>Update /etc/services and add /etc/protocols, /etc/rpc and
+            /etc/ethertypes, from netbase 6.6 of Debian forky</li>
+        </changeset>
+    </release>
     <release epoch="1" version="99.99" revision="1" maintainer="Tobias Koch"
      email="tobias.koch@gmail.com" date="2026-11-17 23:00:00+03:00">
         <changeset>

@@ -5,8 +5,8 @@
         <xi:include href="description.xml"/>
 
         <sources>
-            <file src="base-files-99.99.tar.gz" subdir="sources"
-                sha256sum="a4bbfc1e400c9cdcf03007b78e4438def220699877d685f257e8ad3a3a849b65"/>
+            <file src="base-files-99.99.1.tar.gz" subdir="sources"
+                sha256sum="a0ec78d4b868177cdfcff14ff0ff7fc48745ffa0ca661cdec5766d2c53570823"/>
         </sources>
 
         <xi:include href="rules.xml"/>
