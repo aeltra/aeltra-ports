@@ -22,6 +22,12 @@ else
     EXTRA_OPTS="--build=`bh_spoof_target_triplet $AELTRA_BUILD_TYPE` --with-sysroot=/
         --with-ld=/usr/bin/${AELTRA_TARGET_TYPE}-ld
         --with-as=/usr/bin/${AELTRA_TARGET_TYPE}-as"
+
+    # Link the compilers one after another. Linking a compiler of the target
+    # with its debug information can take several GB, on riscv64 with its
+    # relocations for linker relaxation about 5 GB, and with all of them at
+    # once a build on a host with 16 GB ran out of memory.
+    EXTRA_OPTS="$EXTRA_OPTS --enable-link-serialization=1"
 fi
 
 # The Fortran compiler for the target is the installed one. libgomp builds

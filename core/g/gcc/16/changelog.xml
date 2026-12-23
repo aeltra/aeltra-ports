@@ -32,6 +32,8 @@
             the same as for C</li>
             <li>libgomp is built with Fortran, gfortran-16 has the OpenMP and
             OpenACC modules</li>
+            <li>The build for the target links the compilers one after
+            another, so that it does not run out of memory</li>
         </changeset>
     </release>
     <release version="10.2.1" revision="6bolt1" upstream-version="10.2.1-6"
