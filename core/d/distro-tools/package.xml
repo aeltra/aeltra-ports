@@ -19,9 +19,9 @@
         <sources>
             <file
                 subdir="sources"
-                src="distro-tools-1.20.14.tar.gz"
-                upstream-src="https://github.com/aeltra/distro-tools/archive/refs/tags/1.20.14.tar.gz"
-                sha256sum="acf583b52b03c5d970ff90f502ab38bcbba9b4032b01e1c547a2d3961781b065"/>
+                src="distro-tools-1.20.15.tar.gz"
+                upstream-src="https://github.com/aeltra/distro-tools/archive/refs/tags/1.20.15.tar.gz"
+                sha256sum="bc7333be028d4ab1548f69e40f65af1781e5d9a6d5009193263b33a8476f4862"/>
         </sources>
 
         <requires>
