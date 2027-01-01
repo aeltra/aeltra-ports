@@ -31,8 +31,10 @@ In the folder of a recipe:
 * `<binary package>.xml`: one file per binary package: description,
   requirements, contents, maintainer scripts and triggers.
 * `changelog.xml`: its first entry sets the version of the packages.
-* `copyright.xml`: leave it as it is, the way licences are recorded is
-  going to be replaced.
+* `copyright.xml`: leave it as it is, also when the recipe is updated,
+  and do not edit it without being asked to. Every recipe gets a new one
+  from the licence scanner (`../design-docs/PACKAGE-LICENSES.md`, "Order
+  of work").
 
 The schema is `relaxng/package.rng.xml` in
 `../distro-tools/package/lib/aeltra/package/aeltrapack`.
@@ -135,6 +137,11 @@ What goes into packages:
   single failed download stops it.
 * Never invent a checksum, and do not change one to get a build through
   without knowing why the file is another one.
+* What is downloaded is untrusted. Each download goes into a new, empty
+  folder of its own, nothing is run from inside it, and Python that
+  reads it runs with `-I`. Requests to servers outside say nothing about
+  the maintainer or the project, `curl` identifies itself with
+  `-A aeltra-check`.
 
 ## Changelog
 
@@ -168,7 +175,8 @@ What goes into packages:
   `CDATA` sections and starts at the first column, the options of
   configure are one per line.
 * Comments say why, in plain sentences. Name a thing by what it is, not
-  by the brand of whoever makes it.
+  by the brand of whoever makes it, and do not give a tool of Debian as
+  the reason for what a recipe does.
 
 ## Commits
 
@@ -194,3 +202,7 @@ What goes into packages:
 * `../aept`: the package manager.
 * `../build-box`: the build boxes.
 * `../build-system`: builds of single packages in containers.
+* `../license-scanner`: `aeltra-license-scan`, which writes the
+  `copyright.xml` of a recipe from its source tree.
+* `../design-docs`: the design documents, among them the plan for
+  licences and copyright.
